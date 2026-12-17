@@ -1,0 +1,24 @@
+name: Form-first capture
+on:
+  push:
+    branches: [video/form-first]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install playwright install --only-shell chromium
+      - run: node tests/form-film.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: form-take
+          path: form-take/
+          retention-days: 4
