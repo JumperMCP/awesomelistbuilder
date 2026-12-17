@@ -1,0 +1,151 @@
+[
+  {
+    "event": "Chromium",
+    "value": "156.0.8078.4"
+  },
+  {
+    "event": "declarative seeds",
+    "value": [
+      "ROS 2",
+      "MoveIt",
+      "Gazebo",
+      "OpenCV"
+    ]
+  },
+  {
+    "event": "declarative sources",
+    "value": [
+      "https://github.com/jslee02/awesome-robotics-libraries",
+      "https://github.com/ps-micro/awesome-ros",
+      "https://github.com/Exokern/awesome-ros2-robot-drivers",
+      "https://github.com/kiloreux/awesome-robotics",
+      "https://github.com/mjyc/awesome-robotics-projects"
+    ]
+  },
+  {
+    "event": "declarative candidates",
+    "value": [
+      "Franka ROS 2",
+      "Universal Robots ROS 2 Driver",
+      "Webots",
+      "MuJoCo"
+    ]
+  },
+  {
+    "event": "declarative decision",
+    "value": {
+      "Simulation": [
+        "Gazebo",
+        "MuJoCo",
+        "Webots"
+      ],
+      "Deployment": [
+        "Universal Robots ROS 2 Driver",
+        "Franka ROS 2"
+      ],
+      "revision": 2
+    }
+  },
+  {
+    "event": "declarative proposed",
+    "value": {
+      "evidence": "https://gazebosim.org/",
+      "registered": true,
+      "unchanged": {
+        "revision": 3,
+        "evidence": ""
+      }
+    }
+  },
+  {
+    "event": "receipt",
+    "value": {
+      "ok": true,
+      "revision": 4
+    }
+  },
+  {
+    "event": "declarative readback",
+    "value": {
+      "revision": 4,
+      "evidence": "https://gazebosim.org/docs/harmonic/sensors/"
+    }
+  },
+  {
+    "event": "declarative history",
+    "value": "r4 · 2026-12-17 · Edited Gazebo · Agent proposal reviewed"
+  },
+  {
+    "event": "ordinary seeds",
+    "value": [
+      "ROS 2",
+      "MoveIt",
+      "Gazebo",
+      "OpenCV"
+    ]
+  },
+  {
+    "event": "ordinary sources",
+    "value": [
+      "https://github.com/jslee02/awesome-robotics-libraries",
+      "https://github.com/ps-micro/awesome-ros",
+      "https://github.com/Exokern/awesome-ros2-robot-drivers",
+      "https://github.com/kiloreux/awesome-robotics",
+      "https://github.com/mjyc/awesome-robotics-projects"
+    ]
+  },
+  {
+    "event": "ordinary candidates",
+    "value": [
+      "Franka ROS 2",
+      "Universal Robots ROS 2 Driver",
+      "Webots",
+      "MuJoCo"
+    ]
+  },
+  {
+    "event": "ordinary decision",
+    "value": {
+      "Simulation": [
+        "Gazebo",
+        "MuJoCo",
+        "Webots"
+      ],
+      "Deployment": [
+        "Universal Robots ROS 2 Driver",
+        "Franka ROS 2"
+      ],
+      "revision": 2
+    }
+  },
+  {
+    "event": "ordinary proposed",
+    "value": {
+      "evidence": "https://gazebosim.org/",
+      "registered": false,
+      "unchanged": {
+        "revision": 3,
+        "evidence": ""
+      }
+    }
+  },
+  {
+    "event": "ordinary readback",
+    "value": {
+      "revision": 4,
+      "evidence": "https://gazebosim.org/docs/harmonic/sensors/"
+    }
+  },
+  {
+    "event": "ordinary history",
+    "value": "r4 · 2026-12-17 · Edited Gazebo · Edited by you"
+  },
+  {
+    "event": "reader",
+    "value": {
+      "url": "https://jumpermcp.github.io/webmcplet/robotics/",
+      "name": "Gazebo",
+      "evidence": "https://gazebosim.org/docs/harmonic/sensors/"
+    }
+  }
+]

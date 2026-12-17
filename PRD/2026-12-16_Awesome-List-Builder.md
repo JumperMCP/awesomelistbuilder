@@ -323,7 +323,11 @@ The Builder generated both editions from a fresh robotics brief and the hardware
 
 ## 9. Delivery and acceptance
 
-**Status on 17 December.** The [standalone checks](https://github.com/JumperMCP/awesomelistbuilder/actions/runs/49984819995) cover the one-page editor, manual and native corrections, undo, cancellation, preview and export. The hosted Builder produced the four-seed draft, eight-project split and searchable preview. The 10/100-entry tests check the number of decisions in the model. Count actual clicks and interruptions with people. Outstanding work includes the second publication cycle, provider rollback, an autonomous end-to-end trial, the practitioner comparison and the supplier case. Use the table as acceptance criteria.
+**17 December · Showcase checks.** The [form-first take](2026-12-17_Form-First-Video.md) follows a correction to the reader. [Private-field protection](https://github.com/JumperMCP/awesomelistbuilder/pull/1) passed the approved blank-field replay. The [second-edition rehearsal](https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50122416879) uses two complete Pages exports in an isolated Git repository. Reopening eight included projects and one excluded project required zero decisions. A fixture changed a pinned source section. A contributor changed Webots and Gazebo, while the maintainer independently corrected Gazebo. The comparison selected Webots, protected Gazebo and left YARP excluded. A single Undo reversed the batch. Four fresh WebMCPlet reader contexts verified the original, update, Git revert and restoration. The hashes matched in both directions. The published robotics page passed its independent read-only check.
+
+The private draft retains up to eight export and verification records. Compare the current README to the selected baseline by entry ID in the draft and matching project name and URL in Builder Markdown. Review unmatched rows and changes outside recommendation text in GitHub. A Pages download records a checksum. Only a matching live response records a verified deployment.
+
+Keep the guided showcase bounded to this evidence. Live provider rollback needs an isolated authorized target. Independent audience review, practitioner effort, unassisted end-to-end completion and a supplier quote remain separate studies.
 
 | Milestone | Exit test |
 | --- | --- |
@@ -365,9 +369,9 @@ Measure both parties on the same task. Count usable submissions on the first pas
 
 ### Sequence of work
 
-1. Use the form-first brief for the next film. Keep the live workbench focused on the existing editorial job.
+1. The form-first cut is complete. Test comprehension with the three audiences in the film brief.
 2. Isolate declarative entry in the controlled comparison below. Keep the broader frontier-agent pilot separate.
-3. Reopen a saved edition. Confirm zero prompts on unchanged inputs. Change a pinned source, a community README entry and a person’s correction independently. Show the diff, preserve exclusions, resolve only genuine conflicts and verify the next edition with a fresh reader. Rehearse provider rollback and restore on an isolated, authorized destination.
+3. The isolated Git rehearsal passed. Repeat rollback and restoration with an authorized provider test deployment before promising hosted recovery.
 4. Try a supplier quote as a second case. Prefill part numbers, change quantity once, recalculate against the edited value and require the buyer to approve the exact order. Use test data. Measure the vendor’s record quality and the buyer’s effort.
 
 ### One continuous take

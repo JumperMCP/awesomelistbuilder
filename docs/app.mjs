@@ -1,3 +1,4 @@
+import {compareRecommendations,applyRecommendations} from './reconcile.mjs'
 import {pagesPlan,verifyPages} from './pages.mjs'
 import {editorial} from './guides.mjs'
 import {xray} from './xray.mjs'
@@ -97,8 +98,59 @@ function menu(){
     <p class="muted">Saved in this browser</p>
     ${recent().map(x=>`<div class="row divide">${button('load',x.title,'folder','link',x.id)}<small>Revision ${x.rev}</small></div>`).join('')||'<p>No saved drafts yet.</p>'}
     ${button('import','Open a draft file','folder','outline')}
+    ${d?.history.length&&!editing?button('compare-readme','Compare README','repeat','outline'):''}
     ${d?`<details><summary>Changes and exports</summary>${[...d.audit,...d.history].sort((a,b)=>b.rev-a.rev).slice(0,40).map(a=>`<p>r${h(a.rev)} · ${h(a.label)} · ${h(editingMark(a.actor)||a.date)}</p>`).join('')||'<p>First draft</p>'}</details>`:''}
     ${button('help','How it works','help','link')}`)
+}
+function compareReadme(){
+  const snapshot=d,rev=d.rev
+  const options=d.history.map((x,i)=>[String(i),['r'+x.rev,x.date,x.target,x.label].filter(Boolean).join(' · ')]).reverse()
+  show('Compare README',`<p>Compare recommendations by project name and URL. Check additions and other changes in GitHub.</p>
+    ${select('baseline','Previous export',options[0][0],options)}
+    ${area('markdown','Paste the current README from GitHub','',5,2000000)}
+    <button type="button" class="outline" id="compareText">Show changes</button>
+    <div id="readmeDiff" class="stack" aria-live="polite"></div>`)
+  const base=$('#panel [name=baseline]'),text=$('#panel [name=markdown]'),diff=$('#readmeDiff')
+  base.onchange=text.oninput=()=>diff.replaceChildren()
+  const guard=()=>{
+    if(d!==snapshot||d.rev!==rev||!diff.isConnected)throw Error('The draft changed. Compare again.')
+  }
+  $('#compareText').onclick=()=>{
+    try{
+      guard()
+      diff.replaceChildren()
+      $('#panel [role=alert]').textContent=''
+      const {changes,skipped,matched}=compareRecommendations(d,d.history[base.value],text.value)
+      diff.innerHTML=`<p>${matched} matched · ${changes.length} changed recommendations</p>
+        ${skipped.length?`<details><summary>Check separately · ${skipped.length}</summary><p>Missing, renamed, ambiguous or unsupported rows stay as drafted. Check the repository diff for new projects and other fields.</p><p>${skipped.map(h).join(', ')}</p></details>`:''}
+        ${changes.map((x,i)=>`<section class="divide stack">
+          <h3>${h(x.name)}${x.conflict?' · Both versions changed':''}</h3>
+          ${x.conflict?'<div><small>Previous export</small><p>'+h(x.previous)+'</p></div>':''}
+          <div><small>My draft</small><p>${h(x.local)}</p></div>
+          <div><small>README</small><p>${h(x.incoming)}</p></div>
+          ${yn('pick'+i,'Use README for '+x.name,!x.conflict)}
+        </section>`).join('')}
+        ${changes.length?'<small>Unchecked recommendations keep your draft text.</small><button type="button" class="primary" id="applyReadme">Apply selected changes</button>':''}`
+      diff.scrollIntoView({block:'nearest'})
+      if(!changes.length)return
+      const apply=$('#applyReadme')
+      const boxes=diff.querySelectorAll('input[type=checkbox]')
+      const selected=()=>changes.filter((x,i)=>boxes[i].checked)
+      diff.onchange=()=>{apply.disabled=!selected().length}
+      diff.onchange()
+      apply.onclick=e=>{
+        if(!e.isTrusted)return
+        try{
+          guard()
+          const rows=selected()
+          if(!rows.length)return
+          change('README · '+rows.length+' recommendations',()=>applyRecommendations(d,rev,rows))
+          close()
+          notify('Recommendations updated. Undo is available.')
+        }catch(err){problem(err)}
+      }
+    }catch(err){problem(err)}
+  }
 }
 function guard(action){
   if(dirty()&&!confirm('Leave this draft and discard unsaved changes?'))return
@@ -1115,6 +1167,7 @@ async function act(a,v,focusField){
       if(query){$('#filter').value='';filter()}
       return notify(label+'. Undo is available.')
     }
+    case 'compare-readme':return compareReadme()
     case 'refresh':return refresh()
     case 'keep':case 'rebase':{
       const c=freshness(d,index)[Number(v)]
@@ -1167,10 +1220,10 @@ async function act(a,v,focusField){
     }
     case 'download':{
       if(!prepared||prepared.rev!==d.rev)throw Error('Review this edition again.')
-      const {payload,filename,hash,items,destination,checksum,target,plan}=prepared
+      const {payload,filename,hash,items,destination,checksum,target,plan,pageHash}=prepared
       prepared=null
       download(filename,payload)
-      d.history.push({date:today(),rev:d.rev,label:'Export · '+filename,destination,target,...plan,hash,items,checksum})
+      d.history.push({date:today(),rev:d.rev,label:'Export · '+filename,destination,target,...plan,hash,items,checksum,pageHash})
       d.history=d.history.slice(-8);markSaved('Save')
       close();return notify('ZIP prepared. Save the private draft to keep export history.')
     }

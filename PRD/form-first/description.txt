@@ -1,0 +1,41 @@
+WebMCP brings forms back to life
+
+I gave you the project link. Why do I have to fill in another box?
+
+Because the next engineer wants to simulate a sensor. The homepage tells them what Gazebo is. The guide shows them how to do it.
+
+Watch one decision sort five robotics projects, then follow a corrected link from an ordinary HTML field to the published Awesome List.
+
+Try the Builder
+https://jumpermcp.github.io/awesomelistbuilder/
+
+Search the robotics list
+https://jumpermcp.github.io/webmcplet/robotics/
+
+Add WebMCPlet to a list
+https://jumpermcp.dev/webmcplet/
+
+00:00 Two links for every project
+00:15 What the reader loses
+00:32 Four tools I already know
+00:45 Finding the gaps
+00:54 One decision affects five projects
+01:01 Ordinary automation and WebMCP
+01:17 Checking the saved link
+01:23 X-Ray and the edit history
+01:35 The engineer's view
+
+Under the hood
+
+This edited demonstration uses Chromium 156 with WebMCP enabled. A test driver makes prepared queries and carries out the maintainer's choices. The Builder supplies the source index and grouping logic. The browser exposes the annotated form and passes the submitted revision back. WebMCPlet retrieves the entry on the existing public edition.
+
+Both runs start with the same brief and an empty citation. In the ordinary run we remove the active entry's WebMCP annotations. In both runs we deliberately propose the homepage, replace it with the sensor guide, then check the saved link. “Edited by you” describes the ordinary submission path even when automation filled the form. The controlled capture uses stills, camera moves and edited timing. The reader check uses the previously published edition.
+
+Capture and results
+https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50120377199
+https://github.com/JumperMCP/awesomelistbuilder/blob/main/PRD/2026-12-17_Form-Comparison.md
+
+Gazebo sensor guide
+https://gazebosim.org/docs/harmonic/sensors/
+
+Awesome glasses from sindresorhus/awesome. Jumper mark and original soundtrack by the Jumper MCP production.
