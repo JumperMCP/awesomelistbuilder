@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.github.io">
+<title>Awesome List Builder</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script defer src="vendor/webmcplet.js"></script><script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><div class="bar">
+<button class="brand" data-act="home" title="Your drafts"><span class="logo"><i data-i="sheet"></i></span><span>Awesome List <b>Builder</b></span></button>
+<nav id="nav" aria-label="Draft controls"></nav>
+</div></header>
+<main id="desk">
+<aside id="research" aria-label="Research instruments"></aside>
+<div class="center">
+  <div class="toolbar">
+    <div class="zoom" role="group" aria-label="Sheet view and inspection">
+      <button data-act="zoom" data-v="list" aria-pressed="false"><i data-i="list"></i>List</button>
+      <button data-act="zoom" data-v="form" aria-pressed="true"><i data-i="sheet"></i>Form</button>
+      <span class="separator" aria-hidden="true"></span>
+      <button id="xrayToggle" aria-expanded="false" aria-controls="xray"><i data-i="code"></i>X-Ray</button>
+    </div>
+    <section id="xray" aria-label="WebMCP X-Ray" hidden>
+      <div class="row inspected">
+        <div><strong id="mapping"></strong><span id="origin"></span></div>
+        <button type="button" id="pair" class="link">Inspect expert insight (user input)</button>
+      </div>
+      <div class="traces">
+        <div class="lookupTrace">
+          <strong>Imperative · JavaScript</strong>
+          <code id="lookup"></code><span id="registry"></span>
+        </div>
+        <div class="formTrace">
+          <strong id="fieldRole">Declarative · HTML</strong>
+          <code id="markup"></code><span id="contract"></span>
+        </div>
+      </div>
+      <div class="row rayActions">
+        <button type="button" id="compare" aria-controls="explain" aria-expanded="false">How it works</button>
+        <div class="nativeAction">
+          <span id="nativeCue">Open a Gazebo proposal to edit<small id="nativeReason"></small></span>
+          <button class="compact yes" id="native" type="button" aria-describedby="nativeCue" disabled><i data-i="play"></i>Run native</button>
+          <button type="button" data-act="run-help" aria-label="About Run native" aria-haspopup="dialog" title="How the browser runs the proposal"><i data-i="help"></i></button>
+        </div>
+        <span id="trace" role="status"></span>
+      </div>
+      <div id="explain" hidden>
+        <div id="recentCalls" hidden><h3>Recent activity</h3><ol></ol></div>
+        <h3 id="fieldHeading">Form contract</h3>
+        <p id="fieldExplanation"></p>
+        <pre id="declaration"></pre>
+        <p id="parameters"></p>
+        <pre id="arguments"></pre>
+        <h3>Imperative WebMCP</h3>
+        <p id="operation"></p>
+        <pre id="registration"></pre>
+        <h3>DOM scripting</h3>
+        <p>A script has to find the control, change its value and trigger the events this page expects.</p>
+        <pre id="domExample"></pre>
+      </div>
+    </section>
+  </div>
+  <article id="workspace" aria-label="Editable Awesome List">
+    <div class="register"></div>
+    <div class="sheethead"><span>FORM <b>AL–01</b></span><span id="edition">Awesome List</span><span id="stamp" hidden></span></div>
+    <div id="start">
+      <form id="create" toolname="builder_start" tooldescription="Prepare a private Awesome List. Supply the brief and optionally title and seed links. The Expert reviews the visible form.">
+        <div class="identity">
+          <label>1a &nbsp; Publication title<input name="title" maxlength="180" autocomplete="off" aria-label="Publication title"></label>
+          <label>1b &nbsp; Audience and brief<textarea name="brief" aria-label="Describe your Awesome List" maxlength="5000" rows="1"></textarea></label>
+        </div>
+        <div id="personal" hidden>
+          <label>2 &nbsp; Seed projects<textarea name="links" rows="4" maxlength="20000" placeholder="Project names, HTTPS URLs or Markdown links, one per line"></textarea></label>
+          <div class="actions"><button type="button" data-act="examples">Try an example</button><button class="primary" type="submit">Build list</button></div>
+        </div>
+      </form>
+    </div>
+    <p id="startError" role="alert"></p>
+    <div id="document"></div>
+  </article>
+  <div class="under"><span id="activity" role="status"></span><span id="local"><i data-i="lock"></i>Local draft</span></div>
+</div>
+<aside id="forms" aria-label="Form instruments and decisions"></aside>
+</main>
+<footer><a href="https://github.com/JumperMCP/webmcplet" rel="noreferrer" target="_blank">Powered by WebMCPlet <i data-i="code"></i></a></footer>
+<div id="notice" role="status" aria-live="polite"></div>
+<dialog id="panel" aria-labelledby="dialogTitle"></dialog>
+<dialog id="reader" aria-label="Reader preview">
+  <div class="readerbar"><strong>Reader preview</strong><button type="button" data-act="preview" aria-label="Exit preview"><img src="mark.svg" alt="">Back to workbench</button></div>
+  <div id="publicPage"></div>
+</dialog>
+<input hidden type="file" accept=".json" id="file">
+<noscript>Enable JavaScript to build a list in this browser.</noscript>
+</body></html>
