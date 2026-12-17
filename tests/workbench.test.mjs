@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {specimen,deploymentChoice,decideDeployment,personal,decisions,sheetRow,subjects,entryFields} from '../docs/workbench.mjs'
 import {validate,add,revisitHint,rankSources,suggest,sourceEvidence} from '../docs/model.mjs'
-import {project,publication} from '../docs/output.mjs'
+import {project,publication,confirmGuide} from '../docs/output.mjs'
 
 const index=JSON.parse(fs.readFileSync(new URL('../docs/sources.json',import.meta.url),'utf8'))
 test('source evidence compares current visible projects with pinned lines in the index',()=>{
@@ -187,4 +187,55 @@ test('featured title-only lists offer specific advice and separate evidence',()=
       assert.doesNotMatch(x.description,/Listed under/)
     }
   }
+})
+
+test('hardware decision survives changes, reopen and bulk inclusion without losing unrelated work',()=>{
+  for(const d of [specimen('robotics',index),personal({brief:'Robotics for factories. Include ROS 2, MoveIt, Gazebo and OpenCV.'},index)]){
+    decideDeployment(d,true,index)
+    const x=d.items.find(x=>x.name==='Franka ROS 2')
+    const other=d.items.find(y=>y.section===x.section&&y!==x)
+    const original=x.evidence
+    x.insight='Preserve this note'
+    d.sections.find(s=>s.id===x.section).title='Hardware'
+    const before=project(d)
+    for(const link of ['',x.url,'https://example.org/',other.evidence,d.items.find(y=>y.name==='Gazebo').evidence]){
+      x.evidence=link
+      const copy=validate(JSON.parse(JSON.stringify(d)))
+      assert.equal(decisions(copy).count,1)
+      assert.deepEqual(decisions(copy).guides.map(y=>y.id),[x.id])
+      assert.throws(()=>confirmGuide(copy,copy.items.find(y=>y.id===x.id)))
+      assert.deepEqual(project(copy).doc.items,before.doc.items.filter(y=>y.id!==x.id))
+      assert.deepEqual(project(copy).credits,before.credits.filter(y=>y.id!==x.id))
+      assert.doesNotMatch(publication(project(copy)).body,/Preserve this note/)
+    }
+    x.status='excluded'
+    assert.equal(decisions(d).count,0)
+    x.status='included'
+    assert.equal(decisions(d).count,1)
+    x.evidence=original
+    assert.deepEqual(project(d),before)
+    assert.equal(decisions(d).count,0)
+  }
+})
+
+test('a replacement guide needs one explicit decision bound to this project and section',()=>{
+  const d=specimen('robotics',index)
+  decideDeployment(d,true,index)
+  const x=d.items.find(x=>x.name==='Franka ROS 2')
+  x.evidence='https://example.org/setup'
+  assert.equal(decisions(d).count,1)
+  confirmGuide(d,x)
+  assert.equal(decisions(validate(JSON.parse(JSON.stringify(d)))).count,0)
+  assert.equal(project(d).doc.items.length,9)
+  assert.doesNotMatch(JSON.stringify(project(d)),/hardwareApproval/)
+  x.url='https://example.org/other'
+  assert.equal(decisions(d).count,1)
+  x.evidence='https://example.org/other-guide'
+  assert.equal(decisions(d).count,1)
+  x.section=d.sections[0].id
+  x.evidence=''
+  assert.equal(decisions(d).count,0)
+  const extra=add(d,{name:'New driver',url:'https://example.com/driver'},'Deployment')
+  assert.deepEqual(decisions(d).guides,[extra])
+  assert.equal(project(d).doc.items.length,9)
 })

@@ -1,7 +1,7 @@
 import {editorial} from './guides.mjs'
 import {bindReaderSearch} from './bridge.mjs'
 import {esc as h,add,canonical,section,ref,draft,suggest,candidate,examples,validate,safe,manualFields,revisitHint} from './model.mjs'
-import {available,publication,project} from './output.mjs'
+import {available,hardwareRule,guideIssue,publishable,publication,project} from './output.mjs'
 import {icon} from './icons.mjs'
 
 export const subjects={robotics:'Industrial robotics',video:'Video editing',data:'Data engineering'}
@@ -96,14 +96,14 @@ export function decideDeployment(d,split,index){
     d.deploymentPolicy=split?'hardware':'declined'
     if(!split)return
     for(const row of choice.additions)candidate(d,{...row,group:row.kind==='hardware'?'Deployment':'Simulation'})
-    d.sections.find(s=>s.title==='Deployment').rule='Require setup instructions for real hardware.'
+    d.sections.find(s=>s.title==='Deployment').rule=hardwareRule
     return
   }
   d.deploymentPolicy=split?'hardware':'combined'
   if(!split)return
   const {group,hardware,simulation}=choice
   const sim=section(d,'Simulation'),deploy=section(d,'Deployment')
-  d.sections.find(s=>s.id===deploy).rule='Require setup instructions for real hardware.'
+  d.sections.find(s=>s.id===deploy).rule=hardwareRule
   const added=d.sections.splice(-2)
   for(const x of simulation)x.section=sim
   for(const x of hardware)x.section=deploy
@@ -139,7 +139,8 @@ export function decisions(d){
   const review=d.items.filter(x=>x.status==='review')
   const missing=review.filter(x=>!x.url)
   const ready=review.filter(x=>x.url)
-  return {review,missing,ready,count:missing.length+Number(ready.length>0)}
+  const guides=d.items.filter(x=>guideIssue(d,x))
+  return {review,missing,ready,guides,count:guides.length+missing.length+Number(ready.length>0)}
 }
 // The sheet and its active form share field order, numbering and labels.
 const columns=[
@@ -194,10 +195,11 @@ export function instruments({d,index,locked,starter,changes,ranks,needs}){
   const edit='Apply or cancel your edit first.'
   const disabled=locked?edit:!d?first:''
   const block=(name,label,i)=>`<div class="railhead">${icon(i)}<h2>${name}</h2></div><p>${label}</p>`
-  const jump=needs?.count===1&&needs.review.length===1?needs.review[0]:undefined
-  const included=d?.items.filter(available).length||0
+  const jump=needs?.review.length===1?needs.review[0]:undefined
+  const included=d?.items.filter(x=>publishable(d,x)).length||0
   const summary=!starter&&d?.items.length?[
     included+' included',
+    ...(needs.guides.length?[needs.guides.length+' awaiting evidence']:[]),
     ...['review','excluded','deferred','unavailable'].flatMap(key=>{
       const n=d.items.filter(x=>(x.status==='included'&&!available(x)?'unavailable':x.status)===key).length
       return n?[n+' '+(key==='review'?'pending':key)]:[]
@@ -222,7 +224,8 @@ export function instruments({d,index,locked,starter,changes,ranks,needs}){
      ${!starter&&d?`<div class="issues">
        ${deploymentChoice(d,index)?tool('scope','Deployment rule','help',disabled):''}
        ${changes?tool('refresh',changes+' source change'+(changes===1?'':'s'),'repeat',disabled):''}
-       ${needs.count?tool('resolve',jump?'Review '+h(jump.name):'Review '+needs.review.length+' entries','help',disabled,jump?.id||''):''}
+       ${needs.guides.length?tool('check-guide','Check guide · '+h(needs.guides[0].name),'help',disabled,needs.guides[0].id):''}
+       ${needs.review.length?tool('resolve',jump?'Review '+h(jump.name):'Review '+needs.review.length+' entries','help',disabled,jump?.id||''):''}
      </div>`:''}
      ${summary?`<div class="decisions" aria-live="polite">
        ${last?`<strong>${h(last)}</strong>`:''}
@@ -238,8 +241,8 @@ export function instruments({d,index,locked,starter,changes,ranks,needs}){
 export function readerView(root,doc){
   const p=project(doc)
   if(!p.doc.items.length){
-    const {missing,ready}=decisions(doc)
-    const hint=ready.length?'Open Entries to include projects marked as pending.':
+    const {missing,ready,guides}=decisions(doc)
+    const hint=guides.length?'Check the hardware setup guide in the workbench.':ready.length?'Open Entries to include projects marked as pending.':
       missing.length?'Add the missing project URL in the workbench.':
       doc.items.some(x=>x.misses===2)?'Check the unavailable links in the workbench.':
       doc.items.length?'Use Edit selection to bring a project back.':'Add a project in the workbench to start this list.'

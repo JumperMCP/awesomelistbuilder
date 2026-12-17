@@ -35,10 +35,14 @@ async function main(){
       console.log('Verified',path,digest)
     }
     console.log('Public HTML',page.url(),hash,browser.version())
-    await page.waitForFunction(async()=> (await document.modelContext.getTools()).some(t=>t.name==='list_find'))
+    console.log('Registered',await page.evaluate(async()=>{
+      const {provider,registered,failed}=await WebMCPlet.ready
+      return {provider,registered,failed,names:(await document.modelContext.getTools()).map(t=>t.name)}
+    }))
     const use=(name,args={})=>page.evaluate(async({name,args})=>{
       const registry=document.modelContext
       const tool=(await registry.getTools()).find(t=>t.name===name)
+      if(!tool)throw Error('Missing tool '+name)
       const result=await registry.executeTool(tool,args)
       return typeof result==='string'?JSON.parse(result):result
     },{name,args})

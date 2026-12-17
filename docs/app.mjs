@@ -5,7 +5,7 @@ import {xray} from './xray.mjs'
 import {entryDescription,specimen,personal,applyGroup,deploymentChoice,decideDeployment,subjects,sheetRow,entryFields,decisions,instruments,readerView} from './workbench.mjs'
 import {esc as h,safe,canonical,slug,today,validate,add,section,merge,suggest,candidate,rankSources,freshness,rowUrl,sourceEvidence,entryKeys,manualFields} from './model.mjs'
 import {icon,paint} from './icons.mjs'
-import {project,available,assets,output,publication} from './output.mjs'
+import {project,publishable,guideIssue,replacementGuide,confirmGuide,assets,output,publication} from './output.mjs'
 import {register,readTool,signalReady,eventTarget} from './bridge.mjs'
 import {createHandoff} from './handoff.mjs'
 import {zip,digest} from './archive.mjs'
@@ -198,6 +198,17 @@ function top(a,label,i){
 function titleEdit(tag,text,act,key='',cls=''){
   return `<${tag} class="${cls}"><span tabindex="0" class="editable" role="button" data-act="${act}" data-v="${key}" aria-label="Edit ${h(text)}">${h(text)}${icon('edit')}</span></${tag}>`
 }
+function guideQuestion(x){
+  const issue=guideIssue(d,x)
+  if(!issue)return ''
+  const check=issue===replacementGuide
+  return `<div class="question" id="guide-${x.id}">
+    <b>${h(x.name)} · Held from publication</b>
+    <span>${issue} ${check?anchor(x.evidence,'Open guide'):''}</span>
+    <div class="line">${check?button('confirm-guide','I checked the hardware instructions','','compact yes',x.id):''}
+    ${button('entry','Edit entry','','compact',x.id)}${button('exclude','Leave out','','compact',x.id)}</div>
+  </div>`
+}
 function entry(x,s,n){
   return `<div class="record entry" id="p-${x.id}" data-n="${n}">
     ${sheetRow(x,s,n,false)}
@@ -212,6 +223,7 @@ function entry(x,s,n){
         <button data-act="exclude" data-v="${x.id}" aria-label="Exclude" title="Exclude ${h(x.name)}">${icon('close')}</button>
       </div>
     </div>
+    ${guideQuestion(x)}
     <div id="slot-${x.id}"></div></div>`
 }
 function block(s,counter){
@@ -328,7 +340,7 @@ function controls(){
     <button data-act="publish" class="ink" ${personal?'disabled':''}>Publish</button>`
   $('#stamp').hidden=!!sampleName()
   $('#stamp').textContent=d?'Draft · r'+d.rev:'New draft'
-  $('#edition').textContent=starter==='example'?sampleName():d?d.items.filter(available).length+' included · '+d.sections.length+' sections':'Awesome List'
+  $('#edition').textContent=starter==='example'?sampleName():d?d.items.filter(x=>publishable(d,x)).length+' included · '+d.sections.length+' sections':'Awesome List'
   channels()
 }
 function identity(){
@@ -736,6 +748,7 @@ function apply(values,actor){
       key=x.id
       if(actor!=='The Expert')Object.assign(values,protectedDetails())
       if(x.url!==values.url){x.misses=0;delete x.lastCheck;delete x.checked}
+      if(['url','section','evidence'].some(field=>x[field]!==values[field]))delete x.hardwareApproval
       const manual=new Set(k?manualFields(x):[])
       for(const name of entryKeys){
         if(editing.manual.has(name))manual.add(name)
@@ -793,7 +806,7 @@ function discover(repo='',url=''){
   results()
 }
 function groupProjects(){
-  const rows=d.items.filter(available)
+  const rows=d.items.filter(x=>publishable(d,x))
   show('Group projects',`<form class="stack" id="groupProjects" data-rev="${d.rev}" toolname="builder_group" tooldescription="Propose a new section for at least two included projects. Match project IDs from builder_draft to evidence. The Expert reviews and applies the group.">
     ${field('title','New section','','required maxlength="110"')}
     ${area('rule','What belongs here?','',2,500)}
@@ -822,7 +835,7 @@ function review(mode='review'){
     ${yn('all','Select all with a project URL')}
     <p id="decisionCount" class="muted" aria-live="polite"></p><div class="line"><button class="primary" name="action" value="included">Include selected</button><button class="outline" name="action" value="excluded">Exclude selected</button></div>
     ${items.map(x=>`<div class="divide">${yn(x.id,x.name,mode==='review'&&pending.includes(x))}
-      <small>${h(findSection(x.section).title)} · ${options[x.status]} · ${button('entry',visible().includes(x)?'Edit':'Reconsider','','link',x.id)}</small>
+      <small>${h(findSection(x.section).title)} · ${guideIssue(d,x)?'Awaiting evidence':options[x.status]} · ${button('entry',visible().includes(x)?'Edit':'Reconsider','','link',x.id)}</small>
       <p>${h(x.description)}</p>${x.insight?'<p><b>Expert insight</b> '+h(x.insight)+'</p>':''}
       <details><summary>Evidence and private notes</summary>${anchor(x.url,x.url||'URL needed')}
         ${x.evidence?' · '+anchor(x.evidence,'Evidence'):''}${refs(x)}
@@ -831,7 +844,7 @@ function review(mode='review'){
   $('#batch [name=all]').onchange=e=>items.forEach(x=>$('#batch [name='+x.id+']').checked=!!x.url&&e.target.checked)
   $('#batch').onchange=()=>{
     const n=items.filter(x=>x.url&&$('#batch [name='+x.id+']').checked).length
-    $('#decisionCount').textContent=n+' selected · Include adds them to the public edition. Exclude keeps them private.'
+    $('#decisionCount').textContent=n+' selected · Include keeps eligible projects in the public edition. Exclude keeps them private.'
     all('#batch button[name=action]').forEach(b=>b.disabled=!n)
   }
   $('#batch').onchange()
@@ -881,12 +894,12 @@ function githubReview(plan,pageHash){
   </section>`
 }
 function publish(){
-  const included=d.items.filter(available)
-  const held=d.items.filter(x=>x.status==='review'||x.misses===2)
+  const included=d.items.filter(x=>publishable(d,x))
+  const held=d.items.filter(x=>x.status==='review'||x.misses===2||guideIssue(d,x))
   const missing=included.filter(x=>!x.description)
   const check=included.filter(x=>x.misses===1)
   show('Publish',`<div class="line"><b>${included.length} included</b> · ${d.items.length-included.length} omitted · r${d.rev}</div>
-   ${held.length?`<details><summary>Pending or unavailable · ${held.length}</summary>${held.map(x=>h(x.name)).join(', ')}</details>`:''}
+   ${held.length?`<details><summary>Held from publication · ${held.length}</summary>${held.map(x=>h(x.name)).join(', ')}</details>`:''}
    ${missing.length?`<p class="muted">Missing summaries · ${missing.map(x=>h(x.name)).join(', ')}</p>`:''}
    ${check.length?`<p class="danger">Provisional · ${check.map(x=>h(x.name)).join(', ')}</p>`:''}
    <form class="stack" id="publication" toolname="builder_settings" tooldescription="Prepare a local publication review. Settings are editable. Only the Expert can export.">
@@ -1125,6 +1138,18 @@ async function act(a,v,focusField){
       $('#policy').scrollIntoView({block:'center'})
       return $('#policy button').focus({preventScroll:true})
     }
+    case 'check-guide':{
+      query=''
+      $('#filter').value=''
+      filter()
+      const target=$('#guide-'+v)
+      target.scrollIntoView({block:'center'})
+      return target.querySelector('a,button').focus({preventScroll:true})
+    }
+    case 'confirm-guide':{
+      const x=findItem(v)
+      return change('Checked hardware guide · '+x.name,()=>confirmGuide(d,x),'The Expert',v)
+    }
     case 'resolve':{
       if(v&&findItem(v)&&!findItem(v).url)return edit('entry',v)
       if(!v)return review()
@@ -1133,7 +1158,7 @@ async function act(a,v,focusField){
     }
     case 'group-projects':return groupProjects()
     case 'outline':return show('Sections',button('section','Add section','add','outline')+
-      (d.items.filter(available).length>=2?button('group-projects','Group projects','tree','outline'):'')+d.sections.map(s=>`<div class="row divide">${button('jump',s.title,'','link',s.id)}${button('section','Edit','edit','compact',s.id)}</div>`).join(''))
+      (d.items.filter(x=>publishable(d,x)).length>=2?button('group-projects','Group projects','tree','outline'):'')+d.sections.map(s=>`<div class="row divide">${button('jump',s.title,'','link',s.id)}${button('section','Edit','edit','compact',s.id)}</div>`).join(''))
     case 'entries':return review()
     case 'decisions':return review('decisions')
     case 'jump':close();return zoom('list',v)
@@ -1304,7 +1329,7 @@ const reads=[
   readTool('builder_draft','Read the visible draft by name or section with revision, current selection, exclusions and evidence. Read again before proposing a form change.',q=>({
     title:d?.title,edition:d?.id,revision:d?.rev,selection:editing?.k||selected||undefined,sections:d?.sections.slice(0,35).map(s=>({id:s.id,title:s.title,rule:s.rule})),
     rows:(d?.items||[]).filter(x=>(x.name+' '+x.description+' '+(x.insight||'')+' '+findSection(x.section).title).toLowerCase().includes(q.toLowerCase())).map(x=>({
-      id:x.id,name:x.name,url:x.url,description:x.description,insight:x.insight||'',status:x.status,section:x.section,evidence:x.evidence,observed:x.date,refs:x.refs.slice(0,2)
+      id:x.id,name:x.name,url:x.url,description:x.description,insight:x.insight||'',status:x.status,publicationHold:guideIssue(d,x),section:x.section,evidence:x.evidence,observed:x.date,refs:x.refs.slice(0,2)
     }))
   }))
 ]
@@ -1312,7 +1337,7 @@ function displayReadback(){
   if(!d)return
   const rows=d.items
   show('Read draft',`<p>Revision ${d.rev} · ${rows.length} projects · Applied decisions</p>
-    ${rows.map(x=>`<div class="divide"><b>${h(x.name)}</b> · ${h(findSection(x.section).title)} · ${h(options[x.status])}<p>${h(x.description)}</p>${x.insight?'<p>Expert insight · '+h(x.insight)+'</p>':''}${x.evidence?anchor(x.evidence,'Evidence · '+x.evidence):''}</div>`).join('')}`)
+    ${rows.map(x=>`<div class="divide"><b>${h(x.name)}</b> · ${h(findSection(x.section).title)} · ${h(guideIssue(d,x)||options[x.status])}<p>${h(x.description)}</p>${x.insight?'<p>Expert insight · '+h(x.insight)+'</p>':''}${x.evidence?anchor(x.evidence,'Evidence · '+x.evidence):''}</div>`).join('')}`)
 }
 
 const ray=xray(

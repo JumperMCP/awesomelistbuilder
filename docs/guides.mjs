@@ -52,6 +52,10 @@ const evidenceTypes=new Map([
   ['github.com/universalrobots/universal_robots_ros2_driver','hardware'],
   ['github.com/frankarobotics/franka_ros2','hardware']
 ])
+// A reviewed URL already attached to another project cannot serve as a replacement.
+export function knownGuide(url){
+  return [...guides.keys(),...picks.keys()].some(key=>editorial(key).evidence===url)
+}
 export function editorial(key){
   const pick=picks.get(key)
   const destination=pick?.[1]||guides.get(key)

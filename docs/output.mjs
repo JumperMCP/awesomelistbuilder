@@ -1,4 +1,5 @@
-import {validate,esc as h,safe,slug} from './model.mjs'
+import {editorial,knownGuide} from './guides.mjs'
+import {validate,canonical,esc as h,safe,slug} from './model.mjs'
 import {icon} from './icons.mjs'
 import {digest} from './archive.mjs'
 
@@ -6,9 +7,30 @@ const md=s=>String(s).replace(/[\r\n]/g,' ').replace(/[\\*_\x60<>\[\]#!|&~]/g,'\
 const href=s=>safe(s).replaceAll('(','%28').replaceAll(')','%29')
 const link=(label,url)=>`<a rel="noreferrer" href="${h(safe(url))}">${h(label)}</a>`
 export const available=x=>x.status==='included'&&x.misses!==2
+// Recheck the original decision on every projection, including imported drafts.
+// Keep the selection intact so correcting a link restores just that entry.
+export const hardwareRule='Require setup instructions for real hardware.'
+const binding=x=>JSON.stringify([x.id,x.section,x.url,x.evidence])
+export const replacementGuide='Check the replacement guide.'
+export function guideIssue(d,x){
+  if(d.deploymentPolicy!=='hardware'||!available(x)||
+     !d.sections.some(s=>s.id===x.section&&s.rule===hardwareRule))return
+  const guide=editorial(canonical(x.url))
+  const url=safe(x.evidence)
+  if(guide.kind==='hardware'&&url===guide.evidence)return
+  if(!url||canonical(url)===canonical(x.url)||new URL(url).pathname==='/')
+    return 'Add a direct hardware setup guide.'
+  if(knownGuide(url))return 'Choose a hardware setup guide for this project.'
+  if(x.hardwareApproval!==binding(x))return replacementGuide
+}
+export function confirmGuide(d,x){
+  if(guideIssue(d,x)!==replacementGuide)throw Error('Check the current project and guide first.')
+  x.hardwareApproval=binding(x)
+}
+export const publishable=(d,x)=>available(x)&&!guideIssue(d,x)
 export function project(d){
   validate(d)
-  const items=d.items.filter(available)
+  const items=d.items.filter(x=>publishable(d,x))
   const sections=d.sections.filter(s=>items.some(x=>x.section===s.id))
   const records=sections.flatMap(s=>items.filter(x=>x.section===s.id).map(x=>({
     id:x.id,name:x.name,url:safe(x.url),description:x.description,sections:[s.id],
