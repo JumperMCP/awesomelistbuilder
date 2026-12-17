@@ -59,15 +59,32 @@ async function trial(browser,n,task,mode){
     const form=page.locator('#edit')
     await form.waitFor()
     const read=()=>use('builder_draft',{query:task.name})
+    const cell=name=>form.getByLabel(name,{exact:true})
+    // Remove the fixture's answers so an old value cannot pass as a saved correction.
+    assert.equal(await cell('Evidence URL').inputValue(),task.guide)
+    await cell('Evidence URL').fill('')
+    await cell('Recommendation').fill('')
+    await button('Apply changes').click()
     const before=await read()
     const item=before.rows.find(r=>r.name===task.name)
-    assert.equal(item.evidence,task.guide)
+    assert.equal(item.evidence,'')
+    assert.equal(item.description,'')
     assert.equal(item.status,'included')
-    if(!native)await form.evaluate(el=>{
-      for(const a of ['toolname','tooldescription'])el.removeAttribute(a)
-      for(const p of el.querySelectorAll('[toolparamdescription]'))p.removeAttribute('toolparamdescription')
+    const open=async()=>{
+      await button('Edit '+task.name).click()
+      if(!native)await form.evaluate(el=>{
+        for(const a of ['toolname','tooldescription'])el.removeAttribute(a)
+        for(const p of el.querySelectorAll('[toolparamdescription]'))p.removeAttribute('toolparamdescription')
+      })
+      await page.waitForFunction(async expected=>(await document.modelContext.getTools()).some(t=>t.name==='builder_entry')===expected,native)
+    }
+    await open()
+    await page.evaluate(()=>{
+      window.submissions=[]
+      document.addEventListener('submit',e=>{
+        if(e.target.id==='edit')window.submissions.push(!!e.agentInvoked)
+      },true)
     })
-    await page.waitForFunction(async expected=>(await document.modelContext.getTools()).some(t=>t.name==='builder_entry')===expected,native)
     const tools=await page.evaluate(async()=> (await document.modelContext.getTools()).map(t=>t.name))
     assert(tools.includes('builder_sources')&&tools.includes('builder_draft'))
     assert.equal(tools.includes('builder_entry'),native)
@@ -90,7 +107,6 @@ async function trial(browser,n,task,mode){
     if(!Array.isArray(fields)||fields.length!==2||fields.some(k=>!menu.includes(k))||fields[0]===fields[1])throw Error('Invalid field choice')
     // No navigation, arbitrary selectors or generated executable code.
     const proposal={[fields[0]]:task.text,[fields[1]]:item.url}
-    const cell=name=>form.getByLabel(name,{exact:true})
     const started=performance.now()
     let pending
     if(native){
@@ -122,11 +138,13 @@ async function trial(browser,n,task,mode){
     stat.readbackMs=Math.round(performance.now()-applied)
     assert.equal(after.revision,before.revision+1)
     if(native)assert.equal(response.revision,after.revision)
-    const check=d=>{
+    const check=(d,description=task.text)=>{
       const x=d.rows.find(r=>r.id===item.id)
-      for(const [key,v] of Object.entries({description:task.text,evidence:task.guide,insight,url:item.url,status:item.status,section:item.section}))assert.equal(x[key],v,key)
+      for(const [key,v] of Object.entries({description,evidence:task.guide,insight,url:item.url,status:item.status,section:item.section}))assert.equal(x[key],v,key)
     }
     check(after)
+    stat.submissions=await page.evaluate(()=>window.submissions)
+    assert.deepEqual(stat.submissions,[native])
     stat.corrected=true
     stat.receipt=!!response?.ok
     await button('Save').click()
@@ -139,6 +157,29 @@ async function trial(browser,n,task,mode){
     check(reopened)
     assert.equal(reopened.revision,after.revision)
     stat.reopened=true
+    // Request a description-only revision after reload. Omit evidence, private
+    // rationale and the unnamed Expert field so persistence is exercised.
+    await open()
+    const revised=task.text+' See the guide.'
+    let follow
+    if(native){
+      follow=use('builder_entry',{name:item.name,url:item.url,section:item.section,status:item.status,description:revised}).catch(e=>({error:e.message}))
+      await form.locator('.agent-note').waitFor()
+    }else await cell('Recommendation').fill(revised)
+    assert.equal(await cell('Recommendation').inputValue(),revised)
+    assert.equal(await cell('Evidence URL').inputValue(),task.guide)
+    assert.equal(await form.locator('[data-insight]').inputValue(),insight)
+    assert.equal(await form.locator('[name=reason]').inputValue(),secret)
+    const waiting=await read()
+    check(waiting)
+    assert.equal(waiting.revision,reopened.revision)
+    await button('Apply changes').click()
+    const ack=await follow
+    const updated=await read()
+    check(updated,revised)
+    assert.equal(updated.revision,reopened.revision+1)
+    if(native)assert(ack?.ok&&ack.revision===updated.revision)
+    stat.revised=true
     await button('Publish').click()
     await page.getByRole('combobox',{name:'Destination'}).selectOption('zip')
     await button('Review files').click()
@@ -148,7 +189,7 @@ async function trial(browser,n,task,mode){
     const doc=JSON.parse(raw)
     const x=doc.items.find(r=>r.name===task.name)
     assert.equal(doc.items.length,9)
-    assert.equal(x.description,task.text)
+    assert.equal(x.description,revised)
     assert.equal(x.fields.insight,insight)
     assert.equal(x.fields.evidence,task.guide)
     assert(!raw.includes(secret))
