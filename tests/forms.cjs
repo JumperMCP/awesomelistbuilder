@@ -160,6 +160,13 @@ async function trial(browser,n,task,mode){
     // Request a description-only revision after reload. Omit evidence, private
     // rationale and the unnamed Expert field so persistence is exercised.
     await open()
+    await button('Project details').click()
+    const history=await form.locator('#support p').allTextContents()
+    const entry=history.find(line=>line.startsWith('r'+after.revision+' · '))
+    assert(entry,'missing saved history row')
+    stat.history=entry.split(' · ').at(-1)
+    assert.equal(stat.history,native?'Agent proposal reviewed':'Edited by you')
+    await button('Close details').click()
     const revised=task.text+' See the guide.'
     let follow
     if(native){
