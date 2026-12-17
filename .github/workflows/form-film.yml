@@ -16,6 +16,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx --no-install playwright install --only-shell chromium
       - run: node tests/expert-film.cjs
+        env:
+          CHECK_HASH: af6502d4fba12e907e2e930204c3761e306489c19a8f0b2c1c0c79249ceb38d0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
