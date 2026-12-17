@@ -8,6 +8,8 @@
 
 That last question is where an Expert earns a reader’s trust. The [Builder](https://jumpermcp.github.io/awesomelistbuilder/) puts the evidence, recommendations and publishing details on one sheet. WebMCP lets a browser agent look up sources and propose changes in the fields you use. The published guide carries its own WebMCPlet search so a reader or their agent can find the answer.
 
+[Do good forms make good agent tools?](DO-GOOD-FORMS-MAKE-GOOD-AGENT-TOOLS.md) · [Research results](PRD/2026-12-17_Agent-Usability-Results.md) · [Audit PRD](PRD/2026-12-17_Agent-Usability-Audit.md)
+
 ## Try one decision on five projects
 
 The robotics draft opens with nine projects. Under **Source index**, choose **Inspect 16 source rows**. Twelve references match a project URL after normalization, including four Gazebo and OpenCV links that the [indexer](scripts/refresh.py) upgrades to HTTPS. Four references match by name and point to another URL. Open a line number to compare the original entry at its pinned GitHub revision. Those references explain where a project appeared. The recommendation and its evidence come from a separate editorial record.

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Gazebo",
+    "home": "https://gazebosim.org/",
+    "proof": "https://gazebosim.org/docs/harmonic/sensors/",
+    "question": "how to simulate a sensor",
+    "copy": "Follow the sensor tutorial before connecting hardware.",
+    "topic": "robotics"
+  },
+  {
+    "name": "Franka ROS 2",
+    "home": "https://github.com/frankarobotics/franka_ros2",
+    "proof": "https://frankarobotics.github.io/docs/doc/franka_ros2_jazzy/franka_bringup/doc/index.html",
+    "question": "how to bring up a robot",
+    "copy": "Check the robot bringup instructions.",
+    "topic": "robotics"
+  },
+  {
+    "name": "OpenCV",
+    "home": "https://opencv.org/",
+    "proof": "https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html",
+    "question": "how to calibrate a camera",
+    "copy": "Use the calibration tutorial when setting up a camera.",
+    "topic": "robotics"
+  },
+  {
+    "name": "Greenpoint Tattoo Co",
+    "home": "https://www.greenpointtattoo.com/",
+    "proof": "https://www.greenpointtattoo.com/faqs",
+    "question": "how walk-ins work",
+    "copy": "Check the FAQ for how walk-ins are handled.",
+    "topic": "brooklyn"
+  },
+  {
+    "name": "Electric Lotus Tattoo",
+    "home": "https://www.electriclotustattoo.com/",
+    "proof": "https://www.electriclotustattoo.com/faq",
+    "question": "whether to call ahead for a walk-in",
+    "copy": "Check availability before heading over for a walk-in.",
+    "topic": "brooklyn"
+  }
+]

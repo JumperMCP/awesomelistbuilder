@@ -1,0 +1,516 @@
+[
+  {
+    "index": 0,
+    "current": {
+      "name": "builder_entry",
+      "description": "Prepare one project, recommendation and evidence. Suggest when to check it again. Preserve the Expert’s corrections.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "2.3a Project"
+          },
+          "section": {
+            "type": "string",
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "acb7cda38d4cc4c4e",
+                "title": "Middleware"
+              },
+              {
+                "type": "string",
+                "const": "a24c6bcd786e04e03",
+                "title": "Simulation"
+              },
+              {
+                "type": "string",
+                "const": "ab4230eaef27a4df7",
+                "title": "Deployment"
+              },
+              {
+                "type": "string",
+                "const": "a6e1cb7456e764159",
+                "title": "Perception and planning"
+              }
+            ],
+            "enum": [
+              "acb7cda38d4cc4c4e",
+              "a24c6bcd786e04e03",
+              "ab4230eaef27a4df7",
+              "a6e1cb7456e764159"
+            ],
+            "description": "2.3b Section"
+          },
+          "url": {
+            "type": "string",
+            "description": "2.3c Project URL"
+          },
+          "description": {
+            "type": "string",
+            "description": "2.3d Recommendation"
+          },
+          "evidence": {
+            "type": "string",
+            "description": "2.3e Evidence URL"
+          },
+          "status": {
+            "type": "string",
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "included",
+                "title": "Included"
+              },
+              {
+                "type": "string",
+                "const": "review",
+                "title": "Needs review"
+              },
+              {
+                "type": "string",
+                "const": "excluded",
+                "title": "Excluded"
+              },
+              {
+                "type": "string",
+                "const": "deferred",
+                "title": "Deferred"
+              }
+            ],
+            "enum": [
+              "included",
+              "review",
+              "excluded",
+              "deferred"
+            ],
+            "description": "Decision"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why include this · private"
+          },
+          "revisit": {
+            "type": "string",
+            "description": "Prefill a concrete review trigger based on the project evidence or the list cadence. Keep any Expert correction."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "fixed": {
+      "name": "Gazebo",
+      "url": "https://gazebosim.org/",
+      "status": "included",
+      "description": "Follow the sensor tutorial before connecting hardware.",
+      "section": "a24c6bcd786e04e03"
+    }
+  },
+  {
+    "index": 1,
+    "current": {
+      "name": "builder_entry",
+      "description": "Prepare one project, recommendation and evidence. Suggest when to check it again. Preserve the Expert’s corrections.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "2.7a Project"
+          },
+          "section": {
+            "type": "string",
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "a2b9bde804d08491e",
+                "title": "Middleware"
+              },
+              {
+                "type": "string",
+                "const": "a883d7bd6f12248b6",
+                "title": "Simulation"
+              },
+              {
+                "type": "string",
+                "const": "a8cb8f1719bae44f3",
+                "title": "Deployment"
+              },
+              {
+                "type": "string",
+                "const": "ab73fa8ed68444263",
+                "title": "Perception and planning"
+              }
+            ],
+            "enum": [
+              "a2b9bde804d08491e",
+              "a883d7bd6f12248b6",
+              "a8cb8f1719bae44f3",
+              "ab73fa8ed68444263"
+            ],
+            "description": "2.7b Section"
+          },
+          "url": {
+            "type": "string",
+            "description": "2.7c Project URL"
+          },
+          "description": {
+            "type": "string",
+            "description": "2.7d Recommendation"
+          },
+          "evidence": {
+            "type": "string",
+            "description": "2.7e Evidence URL"
+          },
+          "status": {
+            "type": "string",
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "included",
+                "title": "Included"
+              },
+              {
+                "type": "string",
+                "const": "review",
+                "title": "Needs review"
+              },
+              {
+                "type": "string",
+                "const": "excluded",
+                "title": "Excluded"
+              },
+              {
+                "type": "string",
+                "const": "deferred",
+                "title": "Deferred"
+              }
+            ],
+            "enum": [
+              "included",
+              "review",
+              "excluded",
+              "deferred"
+            ],
+            "description": "Decision"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why include this · private"
+          },
+          "revisit": {
+            "type": "string",
+            "description": "Prefill a concrete review trigger based on the project evidence or the list cadence. Keep any Expert correction."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "fixed": {
+      "name": "Franka ROS 2",
+      "url": "https://github.com/frankarobotics/franka_ros2",
+      "status": "included",
+      "description": "Check the robot bringup instructions.",
+      "section": "a8cb8f1719bae44f3"
+    }
+  },
+  {
+    "index": 2,
+    "current": {
+      "name": "builder_entry",
+      "description": "Prepare one project, recommendation and evidence. Suggest when to check it again. Preserve the Expert’s corrections.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "2.9a Project"
+          },
+          "section": {
+            "type": "string",
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "a9785b2b7a49d4939",
+                "title": "Middleware"
+              },
+              {
+                "type": "string",
+                "const": "ae9916f47a84c4a4a",
+                "title": "Simulation"
+              },
+              {
+                "type": "string",
+                "const": "a1a1a7375625d4943",
+                "title": "Deployment"
+              },
+              {
+                "type": "string",
+                "const": "a56467e6cf5954d5a",
+                "title": "Perception and planning"
+              }
+            ],
+            "enum": [
+              "a9785b2b7a49d4939",
+              "ae9916f47a84c4a4a",
+              "a1a1a7375625d4943",
+              "a56467e6cf5954d5a"
+            ],
+            "description": "2.9b Section"
+          },
+          "url": {
+            "type": "string",
+            "description": "2.9c Project URL"
+          },
+          "description": {
+            "type": "string",
+            "description": "2.9d Recommendation"
+          },
+          "evidence": {
+            "type": "string",
+            "description": "2.9e Evidence URL"
+          },
+          "status": {
+            "type": "string",
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "included",
+                "title": "Included"
+              },
+              {
+                "type": "string",
+                "const": "review",
+                "title": "Needs review"
+              },
+              {
+                "type": "string",
+                "const": "excluded",
+                "title": "Excluded"
+              },
+              {
+                "type": "string",
+                "const": "deferred",
+                "title": "Deferred"
+              }
+            ],
+            "enum": [
+              "included",
+              "review",
+              "excluded",
+              "deferred"
+            ],
+            "description": "Decision"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why include this · private"
+          },
+          "revisit": {
+            "type": "string",
+            "description": "Prefill a concrete review trigger based on the project evidence or the list cadence. Keep any Expert correction."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "fixed": {
+      "name": "OpenCV",
+      "url": "https://opencv.org/",
+      "status": "included",
+      "description": "Use the calibration tutorial when setting up a camera.",
+      "section": "a56467e6cf5954d5a"
+    }
+  },
+  {
+    "index": 3,
+    "current": {
+      "name": "builder_entry",
+      "description": "Prepare one project, recommendation and evidence. Suggest when to check it again. Preserve the Expert’s corrections.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "2.1a Project"
+          },
+          "section": {
+            "type": "string",
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "af3f64780320244b6",
+                "title": "Projects"
+              }
+            ],
+            "enum": [
+              "af3f64780320244b6"
+            ],
+            "description": "2.1b Section"
+          },
+          "url": {
+            "type": "string",
+            "description": "2.1c Project URL"
+          },
+          "description": {
+            "type": "string",
+            "description": "2.1d Recommendation"
+          },
+          "evidence": {
+            "type": "string",
+            "description": "2.1e Evidence URL"
+          },
+          "status": {
+            "type": "string",
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "included",
+                "title": "Included"
+              },
+              {
+                "type": "string",
+                "const": "review",
+                "title": "Needs review"
+              },
+              {
+                "type": "string",
+                "const": "excluded",
+                "title": "Excluded"
+              },
+              {
+                "type": "string",
+                "const": "deferred",
+                "title": "Deferred"
+              }
+            ],
+            "enum": [
+              "included",
+              "review",
+              "excluded",
+              "deferred"
+            ],
+            "description": "Decision"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why include this · private"
+          },
+          "revisit": {
+            "type": "string",
+            "description": "Prefill a concrete review trigger based on the project evidence or the list cadence. Keep any Expert correction."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "fixed": {
+      "name": "Greenpoint Tattoo Co",
+      "url": "https://www.greenpointtattoo.com/",
+      "status": "included",
+      "description": "Check the FAQ for how walk-ins are handled.",
+      "section": "af3f64780320244b6"
+    }
+  },
+  {
+    "index": 4,
+    "current": {
+      "name": "builder_entry",
+      "description": "Prepare one project, recommendation and evidence. Suggest when to check it again. Preserve the Expert’s corrections.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "2.2a Project"
+          },
+          "section": {
+            "type": "string",
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "aba3073d45a5a4e48",
+                "title": "Projects"
+              }
+            ],
+            "enum": [
+              "aba3073d45a5a4e48"
+            ],
+            "description": "2.2b Section"
+          },
+          "url": {
+            "type": "string",
+            "description": "2.2c Project URL"
+          },
+          "description": {
+            "type": "string",
+            "description": "2.2d Recommendation"
+          },
+          "evidence": {
+            "type": "string",
+            "description": "2.2e Evidence URL"
+          },
+          "status": {
+            "type": "string",
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "included",
+                "title": "Included"
+              },
+              {
+                "type": "string",
+                "const": "review",
+                "title": "Needs review"
+              },
+              {
+                "type": "string",
+                "const": "excluded",
+                "title": "Excluded"
+              },
+              {
+                "type": "string",
+                "const": "deferred",
+                "title": "Deferred"
+              }
+            ],
+            "enum": [
+              "included",
+              "review",
+              "excluded",
+              "deferred"
+            ],
+            "description": "Decision"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why include this · private"
+          },
+          "revisit": {
+            "type": "string",
+            "description": "Prefill a concrete review trigger based on the project evidence or the list cadence. Keep any Expert correction."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "fixed": {
+      "name": "Electric Lotus Tattoo",
+      "url": "https://www.electriclotustattoo.com/",
+      "status": "included",
+      "description": "Check availability before heading over for a walk-in.",
+      "section": "aba3073d45a5a4e48"
+    }
+  }
+]

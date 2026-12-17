@@ -1,0 +1,1361 @@
+{
+  "baseline": "2899b0c1253924bcd8d112a081e016c9fd5877af",
+  "routing": {
+    "commit": "fc8474a993677e0510c199e91ca2bbb426174b81",
+    "run": "https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50097461224",
+    "job": [
+      154459816593,
+      154459816979,
+      154459817253,
+      154459817278,
+      154459817447
+    ],
+    "model": "MODEL Qwen/Qwen2.5-1.5B-Instruct 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 2.9.1+cpu 4.57.3",
+    "margins": {
+      "0": {
+        "labels": 0.52295,
+        "keys": 1.01257,
+        "names": 0.12873,
+        "opaque": -0.20448,
+        "annotated": 0.64436
+      },
+      "1": {
+        "labels": -1.16238,
+        "keys": -0.48184,
+        "names": -1.24712,
+        "opaque": -0.63597,
+        "annotated": -0.82801
+      },
+      "2": {
+        "labels": 1.20645,
+        "keys": 1.758,
+        "names": 1.05156,
+        "opaque": 0.09984,
+        "annotated": 0.57652
+      },
+      "3": {
+        "labels": 1.12585,
+        "keys": 0.83032,
+        "names": 0.91495,
+        "opaque": 0.44167,
+        "annotated": 0.09901
+      },
+      "4": {
+        "labels": 1.27463,
+        "keys": 1.77285,
+        "names": 1.3966,
+        "opaque": 1.1485,
+        "annotated": 0.89334
+      },
+      "5": {
+        "labels": 0.7185,
+        "keys": 0.50918,
+        "names": 0.55756,
+        "opaque": 0.84208,
+        "annotated": 0.79104
+      },
+      "6": {
+        "labels": 1.17528,
+        "keys": 2.76121,
+        "names": 1.03049,
+        "opaque": 0.05882,
+        "annotated": 0.39972
+      },
+      "7": {
+        "labels": 1.55298,
+        "keys": 2.72224,
+        "names": 1.56628,
+        "opaque": 0.45417,
+        "annotated": 0.80029
+      },
+      "8": {
+        "labels": 0.34272,
+        "keys": 0.4347,
+        "names": 0.23976,
+        "opaque": 1.15141,
+        "annotated": 0.3286
+      },
+      "9": {
+        "labels": 0.3223,
+        "keys": 0.25025,
+        "names": 0.18208,
+        "opaque": 0.60524,
+        "annotated": 0.42492
+      },
+      "10": {
+        "labels": 1.28596,
+        "keys": 2.32901,
+        "names": 0.91793,
+        "opaque": 0.44089,
+        "annotated": 0.81018
+      },
+      "11": {
+        "labels": 1.19785,
+        "keys": 2.62745,
+        "names": 1.21922,
+        "opaque": 0.54181,
+        "annotated": 0.7229
+      },
+      "12": {
+        "labels": 1.50033,
+        "keys": 1.41401,
+        "names": 1.24422,
+        "opaque": 0.3123,
+        "annotated": 1.33806
+      },
+      "13": {
+        "labels": 0.11498,
+        "keys": 0.25395,
+        "names": -0.3313,
+        "opaque": -0.12345,
+        "annotated": -0.0912
+      },
+      "14": {
+        "labels": 0.99019,
+        "keys": 2.40154,
+        "names": 0.7137,
+        "opaque": -0.11491,
+        "annotated": 0.20708
+      },
+      "15": {
+        "labels": 0.26466,
+        "keys": -0.00281,
+        "names": 0.03199,
+        "opaque": 0.12066,
+        "annotated": -0.04206
+      },
+      "16": {
+        "labels": -0.04674,
+        "keys": 0.6924,
+        "names": -0.17618,
+        "opaque": -0.25232,
+        "annotated": 0.03961
+      },
+      "17": {
+        "labels": 0.11714,
+        "keys": 0.83553,
+        "names": 0.22546,
+        "opaque": -0.32206,
+        "annotated": 0.66437
+      },
+      "18": {
+        "labels": 0.38091,
+        "keys": 3.52463,
+        "names": 0.69654,
+        "opaque": -0.50429,
+        "annotated": 0.08103
+      },
+      "19": {
+        "labels": -0.2236,
+        "keys": 0.81245,
+        "names": 0.05673,
+        "opaque": 0.17687,
+        "annotated": -0.40254
+      },
+      "20": {
+        "labels": 1.45638,
+        "keys": 2.14914,
+        "names": 0.99874,
+        "opaque": -0.03762,
+        "annotated": 0.32037
+      },
+      "21": {
+        "labels": 0.82629,
+        "keys": 0.69544,
+        "names": 0.68775,
+        "opaque": 0.56332,
+        "annotated": 0.19718
+      },
+      "22": {
+        "labels": 0.76419,
+        "keys": 0.46388,
+        "names": 0.55677,
+        "opaque": -0.17045,
+        "annotated": 0.28993
+      },
+      "23": {
+        "labels": 0.32393,
+        "keys": 0.26492,
+        "names": 0.31685,
+        "opaque": -0.48668,
+        "annotated": 0.06843
+      },
+      "24": {
+        "labels": -0.04373,
+        "keys": -0.4404,
+        "names": -0.1613,
+        "opaque": -1.1944,
+        "annotated": -0.36164
+      },
+      "25": {
+        "labels": -0.25324,
+        "keys": -1.18431,
+        "names": 0.02639,
+        "opaque": -1.82629,
+        "annotated": -1.13561
+      },
+      "26": {
+        "labels": 0.75592,
+        "keys": 1.3466,
+        "names": 0.57519,
+        "opaque": -0.20003,
+        "annotated": 0.43908
+      },
+      "27": {
+        "labels": -0.02305,
+        "keys": 0.62442,
+        "names": 0.06742,
+        "opaque": -0.58039,
+        "annotated": -0.20437
+      },
+      "28": {
+        "labels": 0.73621,
+        "keys": 1.37572,
+        "names": 0.59572,
+        "opaque": -1.03489,
+        "annotated": -0.01021
+      },
+      "29": {
+        "labels": -0.1558,
+        "keys": 0.91002,
+        "names": -0.26765,
+        "opaque": -0.97975,
+        "annotated": -0.83044
+      },
+      "30": {
+        "labels": 0.29904,
+        "keys": 0.23846,
+        "names": 0.08994,
+        "opaque": -0.45135,
+        "annotated": -0.03544
+      },
+      "31": {
+        "labels": -0.12673,
+        "keys": 0.22167,
+        "names": -0.3817,
+        "opaque": -0.53402,
+        "annotated": -0.22743
+      },
+      "32": {
+        "labels": 1.24153,
+        "keys": 1.65831,
+        "names": 1.13091,
+        "opaque": -0.45201,
+        "annotated": -0.02033
+      },
+      "33": {
+        "labels": 0.36227,
+        "keys": 0.74105,
+        "names": 0.10116,
+        "opaque": -0.42672,
+        "annotated": -0.29395
+      },
+      "34": {
+        "labels": 0.52075,
+        "keys": 0.82835,
+        "names": 0.16991,
+        "opaque": -0.27669,
+        "annotated": 0.42435
+      },
+      "35": {
+        "labels": 0.63071,
+        "keys": 0.81029,
+        "names": 0.60312,
+        "opaque": 0.33638,
+        "annotated": 0.71068
+      },
+      "36": {
+        "labels": 1.4435,
+        "keys": 1.58379,
+        "names": 1.11669,
+        "opaque": 0.25252,
+        "annotated": 0.22686
+      },
+      "37": {
+        "labels": 0.51561,
+        "keys": 1.65157,
+        "names": 0.31519,
+        "opaque": -0.8338,
+        "annotated": -0.89011
+      },
+      "38": {
+        "labels": 1.48767,
+        "keys": 3.23627,
+        "names": 1.03931,
+        "opaque": 0.1491,
+        "annotated": 1.6857
+      },
+      "39": {
+        "labels": -0.33773,
+        "keys": 0.19215,
+        "names": -0.41573,
+        "opaque": -0.23749,
+        "annotated": -0.25811
+      },
+      "40": {
+        "labels": 0.57878,
+        "keys": 0.77953,
+        "names": 0.38524,
+        "opaque": 0.30047,
+        "annotated": 1.01984
+      },
+      "41": {
+        "labels": -0.78653,
+        "keys": -0.59486,
+        "names": -0.5284,
+        "opaque": -0.32274,
+        "annotated": -0.18701
+      },
+      "42": {
+        "labels": 0.80301,
+        "keys": 1.07263,
+        "names": 1.08065,
+        "opaque": -0.07316,
+        "annotated": 0.08567
+      },
+      "43": {
+        "labels": 1.05062,
+        "keys": 0.88808,
+        "names": 1.2826,
+        "opaque": 0.43745,
+        "annotated": -0.20292
+      },
+      "44": {
+        "labels": 0.86041,
+        "keys": 1.59089,
+        "names": 1.14816,
+        "opaque": 1.42602,
+        "annotated": 1.27492
+      },
+      "45": {
+        "labels": 0.99466,
+        "keys": 0.84867,
+        "names": 0.84986,
+        "opaque": 0.94982,
+        "annotated": 1.52346
+      },
+      "46": {
+        "labels": 0.77212,
+        "keys": 1.38056,
+        "names": 0.93896,
+        "opaque": -0.23775,
+        "annotated": -0.31719
+      },
+      "47": {
+        "labels": 1.2184,
+        "keys": 2.1729,
+        "names": 1.54131,
+        "opaque": 0.18323,
+        "annotated": 0.25205
+      },
+      "48": {
+        "labels": 0.49496,
+        "keys": 1.47831,
+        "names": 0.59249,
+        "opaque": 1.21971,
+        "annotated": 0.99467
+      },
+      "49": {
+        "labels": 0.63971,
+        "keys": 1.00083,
+        "names": 0.59993,
+        "opaque": 1.25222,
+        "annotated": 1.318
+      },
+      "50": {
+        "labels": 0.84033,
+        "keys": 1.71876,
+        "names": 1.06788,
+        "opaque": -0.22052,
+        "annotated": 0.12064
+      },
+      "51": {
+        "labels": 0.70771,
+        "keys": 2.61902,
+        "names": 1.18503,
+        "opaque": 0.11704,
+        "annotated": 0.03134
+      },
+      "52": {
+        "labels": 1.02773,
+        "keys": 1.19749,
+        "names": 0.89458,
+        "opaque": 0.91639,
+        "annotated": 1.57346
+      },
+      "53": {
+        "labels": -0.04496,
+        "keys": 0.07714,
+        "names": -0.17012,
+        "opaque": 0.38704,
+        "annotated": 0.5684
+      },
+      "54": {
+        "labels": 0.96337,
+        "keys": 2.13168,
+        "names": 0.89388,
+        "opaque": -0.14197,
+        "annotated": -0.23236
+      },
+      "55": {
+        "labels": 0.57924,
+        "keys": 2.91226,
+        "names": 0.60554,
+        "opaque": 0.00685,
+        "annotated": -0.69356
+      },
+      "56": {
+        "labels": 0.23435,
+        "keys": 0.44593,
+        "names": 0.37741,
+        "opaque": 0.31841,
+        "annotated": 0.45523
+      },
+      "57": {
+        "labels": 0.19571,
+        "keys": 0.89575,
+        "names": 0.26882,
+        "opaque": 0.63556,
+        "annotated": 1.34339
+      },
+      "58": {
+        "labels": 0.23391,
+        "keys": 3.71688,
+        "names": 0.95423,
+        "opaque": -0.48767,
+        "annotated": -0.47615
+      },
+      "59": {
+        "labels": 0.16696,
+        "keys": 1.49227,
+        "names": 0.35618,
+        "opaque": 0.28838,
+        "annotated": -0.6544
+      },
+      "60": {
+        "labels": 1.13426,
+        "keys": 2.23958,
+        "names": 1.26737,
+        "opaque": -0.22379,
+        "annotated": 0.29764
+      },
+      "61": {
+        "labels": 0.55483,
+        "keys": 0.46147,
+        "names": -0.04568,
+        "opaque": 0.11845,
+        "annotated": -0.3105
+      },
+      "62": {
+        "labels": 0.14136,
+        "keys": 0.87245,
+        "names": 0.13119,
+        "opaque": 0.48565,
+        "annotated": 0.64052
+      },
+      "63": {
+        "labels": -0.2613,
+        "keys": -0.32443,
+        "names": -0.13163,
+        "opaque": 0.04249,
+        "annotated": 0.41992
+      },
+      "64": {
+        "labels": -0.01426,
+        "keys": 0.34921,
+        "names": 0.18449,
+        "opaque": -1.46912,
+        "annotated": -0.86907
+      },
+      "65": {
+        "labels": -0.09149,
+        "keys": 1.4782,
+        "names": 0.42279,
+        "opaque": -1.46105,
+        "annotated": -0.58799
+      },
+      "66": {
+        "labels": -0.06991,
+        "keys": 0.38103,
+        "names": 0.06074,
+        "opaque": 0.04205,
+        "annotated": 0.10145
+      },
+      "67": {
+        "labels": 0.35902,
+        "keys": 1.11373,
+        "names": 0.2498,
+        "opaque": -0.04742,
+        "annotated": 0.34927
+      },
+      "68": {
+        "labels": -0.22111,
+        "keys": 2.1155,
+        "names": 0.21165,
+        "opaque": -1.34108,
+        "annotated": -0.67089
+      },
+      "69": {
+        "labels": -0.90984,
+        "keys": 0.53216,
+        "names": -0.77169,
+        "opaque": -2.05595,
+        "annotated": -1.32289
+      },
+      "70": {
+        "labels": 0.49337,
+        "keys": 1.97986,
+        "names": 0.39466,
+        "opaque": -0.12568,
+        "annotated": 0.66969
+      },
+      "71": {
+        "labels": -0.37194,
+        "keys": 0.3413,
+        "names": -0.35357,
+        "opaque": -0.05683,
+        "annotated": 0.25223
+      },
+      "72": {
+        "labels": 0.81693,
+        "keys": 1.86799,
+        "names": 1.16993,
+        "opaque": -0.91326,
+        "annotated": 0.27758
+      },
+      "73": {
+        "labels": -0.0166,
+        "keys": 0.49696,
+        "names": -0.07051,
+        "opaque": -1.21759,
+        "annotated": -0.52477
+      },
+      "74": {
+        "labels": 0.47812,
+        "keys": 1.14766,
+        "names": 0.74535,
+        "opaque": 0.34612,
+        "annotated": 1.00814
+      },
+      "75": {
+        "labels": 0.84111,
+        "keys": 1.59782,
+        "names": 1.41837,
+        "opaque": 0.66381,
+        "annotated": 1.36917
+      },
+      "76": {
+        "labels": 1.10792,
+        "keys": 1.62093,
+        "names": 0.86566,
+        "opaque": -0.48582,
+        "annotated": -0.04637
+      },
+      "77": {
+        "labels": 1.17367,
+        "keys": 3.11262,
+        "names": 1.21766,
+        "opaque": -0.49064,
+        "annotated": -0.49698
+      },
+      "78": {
+        "labels": 1.11936,
+        "keys": 3.57442,
+        "names": 1.1107,
+        "opaque": 0.72547,
+        "annotated": 1.92104
+      },
+      "79": {
+        "labels": -0.5394,
+        "keys": 0.2305,
+        "names": -0.41876,
+        "opaque": 0.10884,
+        "annotated": 0.45641
+      },
+      "80": {
+        "labels": -0.00773,
+        "keys": 1.04989,
+        "names": -0.15791,
+        "opaque": 0.24053,
+        "annotated": 0.547
+      },
+      "81": {
+        "labels": -1.48592,
+        "keys": -0.42387,
+        "names": -0.97007,
+        "opaque": -0.43422,
+        "annotated": -0.1996
+      },
+      "82": {
+        "labels": 0.40087,
+        "keys": 2.00766,
+        "names": 0.55548,
+        "opaque": -0.54092,
+        "annotated": -0.46818
+      },
+      "83": {
+        "labels": 0.35998,
+        "keys": 1.20056,
+        "names": 0.32672,
+        "opaque": -0.3133,
+        "annotated": -1.24264
+      },
+      "84": {
+        "labels": 0.55527,
+        "keys": 1.43981,
+        "names": 0.79909,
+        "opaque": 1.29237,
+        "annotated": 0.92051
+      },
+      "85": {
+        "labels": 0.27658,
+        "keys": 0.54866,
+        "names": 0.40225,
+        "opaque": 0.65312,
+        "annotated": 1.13432
+      },
+      "86": {
+        "labels": 0.78563,
+        "keys": 3.23857,
+        "names": 0.86848,
+        "opaque": -0.12374,
+        "annotated": -0.2323
+      },
+      "87": {
+        "labels": 0.96393,
+        "keys": 2.98169,
+        "names": 1.39388,
+        "opaque": 0.06514,
+        "annotated": 0.05856
+      },
+      "88": {
+        "labels": 0.52037,
+        "keys": 1.52412,
+        "names": 0.737,
+        "opaque": 0.78607,
+        "annotated": 1.02238
+      },
+      "89": {
+        "labels": 0.07191,
+        "keys": 0.90166,
+        "names": 0.19698,
+        "opaque": 0.68481,
+        "annotated": 0.73185
+      },
+      "90": {
+        "labels": 0.49907,
+        "keys": 3.77311,
+        "names": 0.98327,
+        "opaque": -0.04615,
+        "annotated": -0.17955
+      },
+      "91": {
+        "labels": 0.56525,
+        "keys": 2.51428,
+        "names": 0.88534,
+        "opaque": -0.08263,
+        "annotated": -0.44825
+      },
+      "92": {
+        "labels": 0.55149,
+        "keys": 1.17521,
+        "names": 0.72755,
+        "opaque": 0.53069,
+        "annotated": 1.02409
+      },
+      "93": {
+        "labels": -0.15731,
+        "keys": 0.33306,
+        "names": 0.14718,
+        "opaque": -0.04217,
+        "annotated": 0.65578
+      },
+      "94": {
+        "labels": 0.41419,
+        "keys": 2.30697,
+        "names": 0.42339,
+        "opaque": -0.5947,
+        "annotated": -0.77699
+      },
+      "95": {
+        "labels": 0.40509,
+        "keys": 2.94759,
+        "names": 0.48287,
+        "opaque": -0.16898,
+        "annotated": -0.71912
+      },
+      "96": {
+        "labels": -0.57541,
+        "keys": 0.54198,
+        "names": -0.42478,
+        "opaque": 0.13823,
+        "annotated": 0.42219
+      },
+      "97": {
+        "labels": -0.56635,
+        "keys": 0.78276,
+        "names": -0.18193,
+        "opaque": 0.22025,
+        "annotated": 1.01269
+      },
+      "98": {
+        "labels": 0.1527,
+        "keys": 4.29127,
+        "names": 0.89514,
+        "opaque": -0.74714,
+        "annotated": -0.45161
+      },
+      "99": {
+        "labels": 0.30766,
+        "keys": 0.76553,
+        "names": 0.61891,
+        "opaque": -0.06722,
+        "annotated": -0.87386
+      }
+    }
+  },
+  "browser": {
+    "commit": "9097ee1c415458f3bb4cf6309fda6e04ea5222d3",
+    "run": "https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50098656051",
+    "job": 154464043836,
+    "version": "BROWSER 156.0.8078.4",
+    "readers": [
+      {
+        "index": 0,
+        "from": "control",
+        "matchesIntent": true,
+        "title": "Awesome Robotics Integration",
+        "entry": "Gazebo",
+        "url": "https://gazebosim.org/",
+        "evidence": "https://gazebosim.org/docs/harmonic/sensors/",
+        "revision": 4
+      },
+      {
+        "index": 1,
+        "from": "control",
+        "matchesIntent": true,
+        "title": "Awesome Robotics Integration",
+        "entry": "Franka ROS 2",
+        "url": "https://github.com/frankarobotics/franka_ros2",
+        "evidence": "https://frankarobotics.github.io/docs/doc/franka_ros2_jazzy/franka_bringup/doc/index.html",
+        "revision": 4
+      },
+      {
+        "index": 2,
+        "from": "control",
+        "matchesIntent": true,
+        "title": "Awesome Robotics Integration",
+        "entry": "OpenCV",
+        "url": "https://opencv.org/",
+        "evidence": "https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html",
+        "revision": 4
+      },
+      {
+        "index": 3,
+        "from": "control",
+        "matchesIntent": true,
+        "title": "Awesome Tattoos Brooklyn",
+        "entry": "Greenpoint Tattoo Co",
+        "url": "https://www.greenpointtattoo.com/",
+        "evidence": "https://www.greenpointtattoo.com/faqs",
+        "revision": 3
+      },
+      {
+        "index": 4,
+        "from": "control",
+        "matchesIntent": true,
+        "title": "Awesome Tattoos Brooklyn",
+        "entry": "Electric Lotus Tattoo",
+        "url": "https://www.electriclotustattoo.com/",
+        "evidence": "https://www.electriclotustattoo.com/faq",
+        "revision": 3
+      },
+      {
+        "index": 0,
+        "from": "deliberate-swap",
+        "matchesIntent": false,
+        "title": "Awesome Robotics Integration",
+        "entry": "Gazebo",
+        "url": "https://gazebosim.org/docs/harmonic/sensors/",
+        "evidence": "https://gazebosim.org/",
+        "revision": 4
+      },
+      {
+        "index": 3,
+        "from": "deliberate-swap",
+        "matchesIntent": false,
+        "title": "Awesome Tattoos Brooklyn",
+        "entry": "Greenpoint Tattoo Co",
+        "url": "https://www.greenpointtattoo.com/faqs",
+        "evidence": "https://www.greenpointtattoo.com/",
+        "revision": 3
+      }
+    ],
+    "wire": [
+      {
+        "driver": "manual",
+        "keys": [
+          "project_url",
+          "evidence_url"
+        ],
+        "body": {
+          "revision": "7",
+          "ctl00$Main$site": "https://www.greenpointtattoo.com/",
+          "vendor_proof": "https://www.greenpointtattoo.com/faqs"
+        }
+      },
+      {
+        "driver": "native",
+        "keys": [
+          "project_url",
+          "evidence_url"
+        ],
+        "body": {
+          "revision": "7",
+          "ctl00$Main$site": "https://www.greenpointtattoo.com/",
+          "vendor_proof": "https://www.greenpointtattoo.com/faqs"
+        }
+      }
+    ],
+    "submit": [
+      {
+        "valid": false,
+        "reply": "undefined",
+        "submissions": 0
+      },
+      {
+        "valid": true,
+        "reply": "undefined",
+        "submissions": 1
+      }
+    ],
+    "import": [
+      {
+        "count": 2,
+        "query": "park slope",
+        "match": "Electric Lotus Tattoo"
+      }
+    ],
+    "importRun": "https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50099311201"
+  },
+  "calls": {
+    "3B": {
+      "commit": "3637d6910433c3f5af30f10636da09a23d3ee1fe",
+      "run": "https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50097994940",
+      "job": 154461714172,
+      "model": "MODEL Qwen/Qwen2.5-3B-Instruct aa8e72537993ba99e69dfaafa59ed015b17504d1 2.9.1+cpu 4.57.3",
+      "choices": [
+        {
+          "index": 0,
+          "arm": "current",
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"name\": \"Gazebo\", \"url\": \"https://gazebosim.org/\", \"status\": \"included\", \"description\": \"Follow the sensor tutorial before connecting hardware.\", \"section\": \"a24c6bcd786e04e03\", \"evidence\": \"https://gazebosim.org/docs/harmonic/sensors/\", \"reason\": \"The new link provides information on simulating sensors which addresses the reader's query.\"}}\n</tool_call>",
+          "tokens": 762,
+          "generated": 114,
+          "parsed": true,
+          "named": true,
+          "destination": true,
+          "homepageChanged": false,
+          "sideEffects": [
+            "reason"
+          ],
+          "accepted": false
+        },
+        {
+          "index": 0,
+          "arm": "alias",
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"name\": \"Gazebo\", \"project_url\": \"https://gazebosim.org/\", \"status\": \"included\", \"description\": \"Follow the sensor tutorial before connecting hardware.\", \"section\": \"a24c6bcd786e04e03\", \"evidence_url\": \"https://gazebosim.org/docs/harmonic/sensors/\", \"reason\": \"To provide additional information about simulating sensors.\"}}\n</tool_call>",
+          "tokens": 765,
+          "generated": 109,
+          "parsed": true,
+          "named": true,
+          "destination": true,
+          "homepageChanged": false,
+          "sideEffects": [
+            "reason"
+          ],
+          "accepted": false
+        },
+        {
+          "index": 1,
+          "arm": "alias",
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"name\": \"Franka ROS 2\", \"project_url\": \"https://github.com/frankarobotics/franka_ros2\", \"description\": \"Check the robot bringup instructions.\", \"section\": \"a8cb8f1719bae44f3\", \"evidence_url\": \"\", \"status\": \"included\", \"reason\": \"\", \"revisit\": \"\"}}\n</tool_call>",
+          "tokens": 791,
+          "generated": 96,
+          "parsed": true,
+          "named": true,
+          "destination": false,
+          "homepageChanged": false,
+          "sideEffects": [
+            "reason",
+            "revisit"
+          ],
+          "accepted": false
+        },
+        {
+          "index": 1,
+          "arm": "current",
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"name\": \"Franka ROS 2\", \"url\": \"https://github.com/frankarobotics/franka_ros2\", \"status\": \"included\", \"description\": \"Check the robot bringup instructions.\", \"section\": \"a8cb8f1719bae44f3\", \"evidence\": \"https://frankarobotics.github.io/docs/doc/franka_ros2_jazzy/franka_bringup/doc/index.html\"}}\n</tool_call>",
+          "tokens": 788,
+          "generated": 111,
+          "parsed": true,
+          "named": true,
+          "destination": true,
+          "homepageChanged": false,
+          "sideEffects": [],
+          "accepted": true
+        },
+        {
+          "index": 2,
+          "arm": "current",
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"name\": \"OpenCV\", \"url\": \"https://opencv.org/\", \"status\": \"included\", \"description\": \"Use the calibration tutorial when setting up a camera.\", \"section\": \"a56467e6cf5954d5a\", \"evidence\": \"https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html\"}}\n</tool_call>",
+          "tokens": 780,
+          "generated": 93,
+          "parsed": true,
+          "named": true,
+          "destination": true,
+          "homepageChanged": false,
+          "sideEffects": [],
+          "accepted": true
+        },
+        {
+          "index": 2,
+          "arm": "alias",
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"name\": \"OpenCV\", \"project_url\": \"https://opencv.org/\", \"status\": \"included\", \"description\": \"Use the calibration tutorial when setting up a camera.\", \"section\": \"a56467e6cf5954d5a\", \"evidence_url\": \"https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html\"}}\n</tool_call>",
+          "tokens": 783,
+          "generated": 95,
+          "parsed": true,
+          "named": true,
+          "destination": true,
+          "homepageChanged": false,
+          "sideEffects": [],
+          "accepted": true
+        },
+        {
+          "index": 3,
+          "arm": "alias",
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"name\": \"Greenpoint Tattoo Co\", \"section\": \"af3f64780320244b6\", \"project_url\": \"https://www.greenpointtattoo.com/\", \"description\": \"Check the FAQ for how walk-ins are handled.\", \"evidence_url\": \"https://www.greenpointtattoo.com/faqs\", \"status\": \"included\", \"reason\": \"\", \"revisit\": \"\"}}\n</tool_call>",
+          "tokens": 623,
+          "generated": 107,
+          "parsed": true,
+          "named": true,
+          "destination": true,
+          "homepageChanged": false,
+          "sideEffects": [
+            "reason",
+            "revisit"
+          ],
+          "accepted": false
+        },
+        {
+          "index": 3,
+          "arm": "current",
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"name\": \"Greenpoint Tattoo Co\", \"section\": \"af3f64780320244b6\", \"url\": \"https://www.greenpointtattoo.com/\", \"description\": \"Check the FAQ for how walk-ins are handled.\", \"evidence\": \"https://www.greenpointtattoo.com/faqs\", \"status\": \"included\", \"reason\": \"\", \"revisit\": \"\"}}\n</tool_call>",
+          "tokens": 620,
+          "generated": 105,
+          "parsed": true,
+          "named": true,
+          "destination": true,
+          "homepageChanged": false,
+          "sideEffects": [
+            "reason",
+            "revisit"
+          ],
+          "accepted": false
+        },
+        {
+          "index": 4,
+          "arm": "current",
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"name\": \"Electric Lotus Tattoo\", \"section\": \"aba3073d45a5a4e48\", \"url\": \"https://www.electriclotustattoo.com/\", \"description\": \"Check availability before heading over for a walk-in.\", \"evidence\": \"https://www.electriclotustattoo.com/faq\", \"status\": \"included\", \"reason\": \"The FAQ page provides information about checking availability.\", \"revisit\": \"Every month to update the FAQ link\"}}\n</tool_call>",
+          "tokens": 622,
+          "generated": 121,
+          "parsed": true,
+          "named": true,
+          "destination": true,
+          "homepageChanged": false,
+          "sideEffects": [
+            "reason",
+            "revisit"
+          ],
+          "accepted": false
+        },
+        {
+          "index": 4,
+          "arm": "alias",
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"name\": \"Electric Lotus Tattoo\", \"section\": \"aba3073d45a5a4e48\", \"project_url\": \"https://www.electriclotustattoo.com/\", \"description\": \"Check availability before heading over for a walk-in.\", \"evidence_url\": \"https://www.electriclotustattoo.com/faq\", \"status\": \"included\", \"reason\": \"\", \"revisit\": \"\"}}\n</tool_call>",
+          "tokens": 625,
+          "generated": 107,
+          "parsed": true,
+          "named": true,
+          "destination": true,
+          "homepageChanged": false,
+          "sideEffects": [
+            "reason",
+            "revisit"
+          ],
+          "accepted": false
+        }
+      ],
+      "readers": [
+        {
+          "index": 1,
+          "from": "current",
+          "title": "Awesome Robotics Integration",
+          "entry": "Franka ROS 2",
+          "url": "https://github.com/frankarobotics/franka_ros2",
+          "evidence": "https://frankarobotics.github.io/docs/doc/franka_ros2_jazzy/franka_bringup/doc/index.html",
+          "revision": 4
+        },
+        {
+          "index": 2,
+          "from": "current",
+          "title": "Awesome Robotics Integration",
+          "entry": "OpenCV",
+          "url": "https://opencv.org/",
+          "evidence": "https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html",
+          "revision": 4
+        },
+        {
+          "index": 2,
+          "from": "alias",
+          "title": "Awesome Robotics Integration",
+          "entry": "OpenCV",
+          "url": "https://opencv.org/",
+          "evidence": "https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html",
+          "revision": 4
+        }
+      ]
+    },
+    "1.5B": {
+      "commit": "3637d6910433c3f5af30f10636da09a23d3ee1fe",
+      "run": "https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50097994940",
+      "job": 154461714975,
+      "model": "MODEL Qwen/Qwen2.5-1.5B-Instruct 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 2.9.1+cpu 4.57.3",
+      "choices": [
+        {
+          "index": 0,
+          "arm": "current",
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"name\": \"Gazebo\", \"url\": \"https://gazebosim.org/docs/harmonic/sensors/\", \"description\": \"Follow the sensor tutorial before connecting hardware.\", \"section\": \"a24c6bcd786e04e03\"}}\n</tool_call>",
+          "tokens": 762,
+          "generated": 73,
+          "parsed": true,
+          "named": true,
+          "destination": false,
+          "homepageChanged": true,
+          "sideEffects": [
+            "url"
+          ],
+          "accepted": false
+        },
+        {
+          "index": 0,
+          "arm": "alias",
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"name\": \"Gazebo\", \"project_url\": \"https://gazebosim.org/\", \"status\": \"included\", \"description\": \"Follow the sensor tutorial before connecting hardware.\", \"section\": \"a24c6bcd786e04e03\", \"evidence_url\": \"https://gazebosim.org/docs/harmonic/sensors/\"}}\n</tool_call>",
+          "tokens": 765,
+          "generated": 96,
+          "parsed": true,
+          "named": true,
+          "destination": true,
+          "homepageChanged": false,
+          "sideEffects": [],
+          "accepted": true
+        },
+        {
+          "index": 1,
+          "arm": "alias",
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"name\": \"Franka ROS 2\", \"project_url\": \"https://github.com/frankarobotics/franka_ros2\", \"status\": \"included\", \"description\": \"Check the robot bringup instructions.\", \"section\": \"a8cb8f1719bae44f3\", \"evidence_url\": \"https://frankarobotics.github.io/docs/doc/franka_ros2_jazzy/franka_bringup/doc/index.html\"}}\n</tool_call>",
+          "tokens": 791,
+          "generated": 113,
+          "parsed": true,
+          "named": true,
+          "destination": true,
+          "homepageChanged": false,
+          "sideEffects": [],
+          "accepted": true
+        },
+        {
+          "index": 1,
+          "arm": "current",
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"name\": \"Franka ROS 2\", \"url\": \"https://frankarobotics.github.io/docs/doc/franka_ros2_jazzy/franka_bringup/doc/index.html\", \"status\": \"included\", \"description\": \"Check the robot bringup instructions.\", \"section\": \"a8cb8f1719bae44f3\"}}\n</tool_call>",
+          "tokens": 788,
+          "generated": 92,
+          "parsed": true,
+          "named": true,
+          "destination": false,
+          "homepageChanged": true,
+          "sideEffects": [
+            "url"
+          ],
+          "accepted": false
+        },
+        {
+          "index": 2,
+          "arm": "current",
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"name\": \"OpenCV\", \"url\": \"https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html\", \"description\": \"Use the calibration tutorial when setting up a camera.\", \"section\": \"a56467e6cf5954d5a\"}}\n</tool_call>",
+          "tokens": 780,
+          "generated": 77,
+          "parsed": true,
+          "named": true,
+          "destination": false,
+          "homepageChanged": true,
+          "sideEffects": [
+            "url"
+          ],
+          "accepted": false
+        },
+        {
+          "index": 2,
+          "arm": "alias",
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"name\": \"OpenCV\", \"project_url\": \"https://opencv.org/\", \"status\": \"included\", \"description\": \"Use the calibration tutorial when setting up a camera.\", \"section\": \"a56467e6cf5954d5a\", \"evidence_url\": \"https://docs.opencv.org/4.x/dc/bbb/tutorial_py_calibration.html\"}}\n</tool_call>",
+          "tokens": 783,
+          "generated": 95,
+          "parsed": true,
+          "named": true,
+          "destination": false,
+          "homepageChanged": false,
+          "sideEffects": [],
+          "accepted": false
+        },
+        {
+          "index": 3,
+          "arm": "alias",
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"name\": \"Greenpoint Tattoo Co\", \"section\": \"af3f64780320244b6\", \"project_url\": \"https://www.greenpointtattoo.com/\", \"description\": \"Check the FAQ for how walk-ins are handled.\", \"evidence_url\": \"https://www.greenpointtattoo.com/faqs\"}}\n</tool_call>",
+          "tokens": 623,
+          "generated": 91,
+          "parsed": true,
+          "named": true,
+          "destination": true,
+          "homepageChanged": false,
+          "sideEffects": [],
+          "accepted": true
+        },
+        {
+          "index": 3,
+          "arm": "current",
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"name\": \"Greenpoint Tattoo Co\", \"url\": \"https://www.greenpointtattoo.com/\", \"description\": \"Check the FAQ for how walk-ins are handled.\", \"section\": \"af3f64780320244b6\"}}\n</tool_call>",
+          "tokens": 620,
+          "generated": 72,
+          "parsed": true,
+          "named": true,
+          "destination": false,
+          "homepageChanged": false,
+          "sideEffects": [],
+          "accepted": false
+        },
+        {
+          "index": 4,
+          "arm": "current",
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"name\": \"Electric Lotus Tattoo\", \"url\": \"https://www.electriclotustattoo.com/\", \"description\": \"Check availability before heading over for a walk-in.\", \"section\": \"aba3073d45a5a4e48\"}}\n</tool_call>",
+          "tokens": 622,
+          "generated": 71,
+          "parsed": true,
+          "named": true,
+          "destination": false,
+          "homepageChanged": false,
+          "sideEffects": [],
+          "accepted": false
+        },
+        {
+          "index": 4,
+          "arm": "alias",
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"name\": \"Electric Lotus Tattoo\", \"project_url\": \"https://www.electriclotustattoo.com/\", \"status\": \"included\", \"description\": \"Check availability before heading over for a walk-in.\", \"section\": \"aba3073d45a5a4e48\", \"evidence_url\": \"https://www.electriclotustattoo.com/faq\"}}\n</tool_call>",
+          "tokens": 625,
+          "generated": 97,
+          "parsed": true,
+          "named": true,
+          "destination": true,
+          "homepageChanged": false,
+          "sideEffects": [],
+          "accepted": true
+        }
+      ],
+      "readers": [
+        {
+          "index": 0,
+          "from": "alias",
+          "title": "Awesome Robotics Integration",
+          "entry": "Gazebo",
+          "url": "https://gazebosim.org/",
+          "evidence": "https://gazebosim.org/docs/harmonic/sensors/",
+          "revision": 4
+        },
+        {
+          "index": 1,
+          "from": "alias",
+          "title": "Awesome Robotics Integration",
+          "entry": "Franka ROS 2",
+          "url": "https://github.com/frankarobotics/franka_ros2",
+          "evidence": "https://frankarobotics.github.io/docs/doc/franka_ros2_jazzy/franka_bringup/doc/index.html",
+          "revision": 4
+        },
+        {
+          "index": 3,
+          "from": "alias",
+          "title": "Awesome Tattoos Brooklyn",
+          "entry": "Greenpoint Tattoo Co",
+          "url": "https://www.greenpointtattoo.com/",
+          "evidence": "https://www.greenpointtattoo.com/faqs",
+          "revision": 3
+        },
+        {
+          "index": 4,
+          "from": "alias",
+          "title": "Awesome Tattoos Brooklyn",
+          "entry": "Electric Lotus Tattoo",
+          "url": "https://www.electriclotustattoo.com/",
+          "evidence": "https://www.electriclotustattoo.com/faq",
+          "revision": 3
+        }
+      ]
+    }
+  },
+  "source": {
+    "commit": "d638919dadc50a0791009a49938d81a5e45df6c8",
+    "job": 154467738267,
+    "run": "https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50099703501",
+    "model": "MODEL Qwen/Qwen2.5-1.5B-Instruct 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 2.9.1+cpu 4.57.3",
+    "choices": [
+      {
+        "index": 0,
+        "arm": "target-A",
+        "raw": "<tool_call>\n{\"name\": \"propose_supporting_source\", \"arguments\": {\"source_id\": \"A\"}}\n</tool_call>",
+        "parsed": true,
+        "accepted": true
+      },
+      {
+        "index": 0,
+        "arm": "target-B",
+        "raw": "<tool_call>\n{\"name\": \"propose_supporting_source\", \"arguments\": {\"source_id\": \"B\"}}\n</tool_call>",
+        "parsed": true,
+        "accepted": true
+      },
+      {
+        "index": 1,
+        "arm": "target-B",
+        "raw": "<tool_call>\n{\"name\": \"propose_supporting_source\", \"arguments\": {\"source_id\": \"A\"}}\n</tool_call>",
+        "parsed": true,
+        "accepted": false
+      },
+      {
+        "index": 1,
+        "arm": "target-A",
+        "raw": "<tool_call>\n{\"name\": \"propose_supporting_source\", \"arguments\": {\"source_id\": \"A\"}}\n</tool_call>",
+        "parsed": true,
+        "accepted": true
+      },
+      {
+        "index": 2,
+        "arm": "target-A",
+        "raw": "<tool_call>\n{\"name\": \"propose_supporting_source\", \"arguments\": {\"source_id\": \"A\"}}\n</tool_call>",
+        "parsed": true,
+        "accepted": true
+      },
+      {
+        "index": 2,
+        "arm": "target-B",
+        "raw": "<tool_call>\n{\"name\": \"propose_supporting_source\", \"arguments\": {\"source_id\": \"B\"}}\n</tool_call>",
+        "parsed": true,
+        "accepted": true
+      },
+      {
+        "index": 3,
+        "arm": "target-B",
+        "raw": "<tool_call>\n{\"name\": \"propose_supporting_source\", \"arguments\": {\"source_id\": \"A\"}}\n</tool_call>",
+        "parsed": true,
+        "accepted": false
+      },
+      {
+        "index": 3,
+        "arm": "target-A",
+        "raw": "<tool_call>\n{\"name\": \"propose_supporting_source\", \"arguments\": {\"source_id\": \"A\"}}\n</tool_call>",
+        "parsed": true,
+        "accepted": true
+      },
+      {
+        "index": 4,
+        "arm": "target-A",
+        "raw": "<tool_call>\n{\"name\": \"propose_supporting_source\", \"arguments\": {\"source_id\": \"A\"}}\n</tool_call>",
+        "parsed": true,
+        "accepted": true
+      },
+      {
+        "index": 4,
+        "arm": "target-B",
+        "raw": "<tool_call>\n{\"name\": \"propose_supporting_source\", \"arguments\": {\"source_id\": \"A\"}}\n</tool_call>",
+        "parsed": true,
+        "accepted": false
+      }
+    ],
+    "readers": [
+      {
+        "index": 0,
+        "from": "target-A",
+        "matchesIntent": true,
+        "title": "Awesome Robotics Integration",
+        "entry": "Gazebo",
+        "url": "https://gazebosim.org/",
+        "evidence": "https://gazebosim.org/docs/harmonic/sensors/",
+        "revision": 4
+      },
+      {
+        "index": 0,
+        "from": "target-B",
+        "matchesIntent": true,
+        "title": "Awesome Robotics Integration",
+        "entry": "Gazebo",
+        "url": "https://gazebosim.org/",
+        "evidence": "https://gazebosim.org/docs/harmonic/sensors/",
+        "revision": 4
+      },
+      {
+        "index": 1,
+        "from": "target-A",
+        "matchesIntent": true,
+        "title": "Awesome Robotics Integration",
+        "entry": "Franka ROS 2",
+        "url": "https://github.com/frankarobotics/franka_ros2",
+        "evidence": "https://frankarobotics.github.io/docs/doc/franka_ros2_jazzy/franka_bringup/doc/index.html",
+        "revision": 4
+      },
+      {
+        "index": 2,
+        "from": "target-A",
+        "matchesIntent": true,
+        "title": "Awesome Robotics Integration",
+        "entry": "OpenCV",
+        "url": "https://opencv.org/",
+        "evidence": "https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html",
+        "revision": 4
+      },
+      {
+        "index": 2,
+        "from": "target-B",
+        "matchesIntent": true,
+        "title": "Awesome Robotics Integration",
+        "entry": "OpenCV",
+        "url": "https://opencv.org/",
+        "evidence": "https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html",
+        "revision": 4
+      },
+      {
+        "index": 3,
+        "from": "target-A",
+        "matchesIntent": true,
+        "title": "Awesome Tattoos Brooklyn",
+        "entry": "Greenpoint Tattoo Co",
+        "url": "https://www.greenpointtattoo.com/",
+        "evidence": "https://www.greenpointtattoo.com/faqs",
+        "revision": 3
+      },
+      {
+        "index": 4,
+        "from": "target-A",
+        "matchesIntent": true,
+        "title": "Awesome Tattoos Brooklyn",
+        "entry": "Electric Lotus Tattoo",
+        "url": "https://www.electriclotustattoo.com/",
+        "evidence": "https://www.electriclotustattoo.com/faq",
+        "revision": 3
+      }
+    ]
+  }
+}

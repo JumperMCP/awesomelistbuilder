@@ -397,6 +397,8 @@ Close with a business question. “If an agent prepared a supplier quote and you
 
 ### Controlled form comparison
 
+The [agent usability audit](2026-12-17_Agent-Usability-Audit.md) extends this comparison with a reader task in robotics and Brooklyn tattoo studios. See the [paired results](2026-12-17_Agent-Usability-Results.md) before proposing any changes to the shipped form.
+
 **[17 December results](2026-12-17_Form-Comparison.md)** · Eight paired browser trials yielded equivalent public records. On reopening, the same Builder showed **Edited by you** for ordinary input and **Agent proposal reviewed** after a declarative call. Film the pending proposal, the response, the independent read and the history. Keep the ordinary success in the story. These tests establish submission behavior. The participant and autonomous workflow studies remain open.
 
 **Field naming test.** In the small Qwen probe, the ordinary labels worked on both projects. The parameter menu led to a homepage mix-up and formatting errors. Adding the same URL explanations to both interfaces left the ambiguity unresolved. Next, compare `project_url` and `evidence_url` with the current `url` and `evidence` on fresh projects. Use schema-constrained output on both sides and measure routing separately from formatting. Preserve the existing contract while evaluating compatibility.
