@@ -8,7 +8,8 @@ const origin='https://builder.example.test'
 const entries=require('./entries.json')
 const replay=process.argv[2]?JSON.parse(fs.readFileSync(process.argv[2])):null
 const captures=[]
-async function trial(browser,index,plan){
+async function trial(browser,index,plan,swap=false){
+  assert(!swap||!plan)
   const x=entries[index]
   const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce',serviceWorkers:'block'})
   try{
@@ -74,12 +75,13 @@ async function trial(browser,index,plan){
     captures.push({current,fixed})
     if(!plan) console.log('SCHEMA',JSON.stringify({index,current,fixed}))
     // Replay a validated single-field patch. The driver copies the existing row.
-    const link=plan?plan.link:x.proof
-    assert.equal(link,x.proof)
-    const pending=use('builder_entry',{...fixed,evidence:link}).catch(e=>({error:e.message}))
+    if(plan)assert.equal(plan.link,x.proof)
+    const link=swap?item.url:(plan?plan.link:x.proof)
+    const address=swap?x.proof:item.url
+    const pending=use('builder_entry',{...fixed,url:address,evidence:link}).catch(e=>({error:e.message}))
     await el.locator('.agent-note').waitFor()
     assert.equal(await field('evidence').inputValue(),link)
-    assert.equal(await field('url').inputValue(),item.url)
+    assert.equal(await field('url').inputValue(),address)
     assert.equal(await field('reason').inputValue(),note)
     assert.equal((await read()).revision,before.revision)
     await button('Apply changes').click()
@@ -88,20 +90,22 @@ async function trial(browser,index,plan){
     const saved=await read()
     assert.equal(ack.revision,saved.revision)
     assert.equal(saved.revision,before.revision+1)
-    assert.equal(row(saved).evidence,x.proof)
+    assert.equal(row(saved).evidence,link)
     await button('Save').click()
     await page.reload()
     await button('Open draft').click()
     await button(before.title).click()
     await page.waitForFunction(async()=> (await document.modelContext.getTools()).some(t=>t.name==='builder_draft'))
     const reopened=row(await read())
-    assert.equal(reopened.evidence,x.proof)
-    assert.equal(reopened.url,item.url)
+    assert.equal(reopened.evidence,link)
+    assert.equal(reopened.url,address)
     await button('Preview').click()
     const reader=page.locator('li').filter({hasText:x.name}).filter({visible:true}).first()
     await reader.waitFor()
     const urls=await reader.locator('a').evaluateAll(as=>as.map(a=>a.href))
     assert(urls.includes(item.url)&&urls.includes(x.proof),JSON.stringify(urls))
+    assert.equal(await reader.getByRole('link',{name:x.name,exact:true}).getAttribute('href'),address)
+    assert.equal(await reader.getByRole('link',{name:'Evidence',exact:true}).getAttribute('href'),link)
     await button('Exit preview').click()
     await button('Publish').click()
     await page.getByRole('combobox',{name:'Destination'}).selectOption('zip')
@@ -110,12 +114,12 @@ async function trial(browser,index,plan){
     await button('site/list.json').click()
     const raw=await page.locator('#textfile').textContent()
     const record=JSON.parse(raw).items.find(r=>r.name===x.name)
-    assert.equal(record.url,item.url)
-    assert.equal(record.fields.evidence,x.proof)
+    assert.equal(record.url,address)
+    assert.equal(record.fields.evidence,link)
     assert.equal(record.fields.insight,insight)
     assert(!raw.includes(note))
     assert.deepEqual(errors,[])
-    console.log('READER',JSON.stringify({index,from:plan?plan.arm:'control',title:before.title,entry:x.name,url:record.url,evidence:record.fields.evidence,revision:saved.revision}))
+    console.log('READER',JSON.stringify({index,from:swap?'deliberate-swap':plan?plan.arm:'control',matchesIntent:record.url===item.url&&record.fields.evidence===x.proof,title:before.title,entry:x.name,url:record.url,evidence:record.fields.evidence,revision:saved.revision}))
   }finally{await context.close()}
 }
 
@@ -130,20 +134,54 @@ async function main(){
         const form=document.createElement('form')
         form.innerHTML='<input required name="topic">'
         document.body.append(form)
-        let submissions=0, writes=0
+        let submissions=0
         form.addEventListener('submit',e=>{submissions++;e.preventDefault()})
         function attempt(value){
           form.elements.topic.value=value
           const reply=form.requestSubmit()
-          return {valid:form.checkValidity(),reply:typeof reply,submissions,writes}
+          return {valid:form.checkValidity(),reply:typeof reply,submissions}
         }
         return [attempt(''),attempt('hello')]
       })
       assert.deepEqual(probe.map(p=>[p.valid,p.submissions,p.reply]),[[false,0,'undefined'],[true,1,'undefined']])
       console.log('SUBMIT',JSON.stringify(probe))
+      // A site controls the markup but the receiving service needs legacy keys.
+      // Intercept the actual POST on a test origin and verify the serialized body.
+      const origin='https://mapping.example.test'
+      let body=null
+      await page.route('**/*',route=>{
+        if(route.request().url()===origin+'/save'){
+          body=Object.fromEntries(new URLSearchParams(route.request().postData()))
+          return route.fulfill({status:204})
+        }
+        if(route.request().url()!==origin+'/')return route.abort()
+        return route.fulfill({contentType:'text/html',body:`<form method="post" action="/save" toolname="propose_links" tooldescription="Prepare two links for review">
+          <label>Homepage<input type="url" required name="project_url"></label>
+          <label>Evidence<input type="url" required name="evidence_url"></label>
+          <input type="hidden" name="revision" value="7">
+          <button>Apply</button></form>
+          <script>document.forms[0].addEventListener('formdata',({formData:d})=>{
+            for(const [key,old] of [['project_url','ctl00$Main$site'],['evidence_url','vendor_proof']]){
+              d.set(old,d.get(key))
+              d.delete(key)
+            }
+          })</script>`})
+      })
+      await page.goto(origin)
+      const keys=await page.evaluate(async()=>{
+        const t=(await document.modelContext.getTools()).find(x=>x.name==='propose_links')
+        return Object.keys((t.inputSchema||t.naturalLanguageProperties.inputSchema).properties)
+      })
+      assert(keys.includes('project_url')&&keys.includes('evidence_url'))
+      await page.getByLabel('Homepage').fill(entries[3].home)
+      await page.getByLabel('Evidence').fill(entries[3].proof)
+      await Promise.all([page.waitForResponse(origin+'/save'),page.getByRole('button',{name:'Apply'}).click()])
+      assert.deepEqual(body,{'ctl00$Main$site':entries[3].home,vendor_proof:entries[3].proof,revision:'7'})
+      console.log('WIRE',JSON.stringify({keys,body}))
       await page.close()
       for(const i of entries.keys())await trial(browser,i,null)
       fs.writeFileSync('audit-input.json',JSON.stringify(captures))
+      for(const i of [0,3])await trial(browser,i,null,true)
     }else for(const plan of replay) await trial(browser,plan.index,plan)
   }finally{await browser.close()}
 }
