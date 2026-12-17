@@ -46,7 +46,7 @@ A correctly routed OpenCV link changed by one character during generation. Test 
 
 ### Priority after the first study
 
-Give a supporting-link update one writable field. In the [3B run](2026-12-17_Agent-Usability-Results.md) seven proposals supplied private fields, including empty values. For the next test compare the full entry tool with the same tool restricted to a single supporting link. Remove any instruction to suggest a review date in this operation. Preserve private data via the application state, verify revision and field permissions on Apply, and treat an explicit clear as a separate action. Test the ordinary manual form and keyboard operation after any change. Hold public field names stable until a new cohort and stronger agent support a migration.
+Give a supporting-link update one writable field. In the [3B run](2026-12-17_Agent-Usability-Results.md) seven proposals supplied private fields, including empty values. The [first restricted trial](2026-12-17_Evidence-Only.md) produced ten exact calls across both Qwen sizes. The full tool lost private details in an approved replay. Repeat both conditions with fresh frontier contexts and report browser UI navigation, native execution and first-turn model choices separately. Remove any instruction to suggest a review date in this operation. Preserve private data via the application state, verify revision and field permissions on Apply, and treat an explicit clear as a separate action. Test the ordinary manual form and keyboard operation after any change. Hold public field names stable until a new cohort and stronger agent support a migration.
 
 ## Legacy forms and the proposed adapter
 

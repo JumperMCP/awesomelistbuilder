@@ -1,0 +1,224 @@
+{
+  "baseline": "21950c54c1f3885302b924ada116e7b75acd6bd1",
+  "models": {
+    "1.5B": {
+      "model": "MODEL Qwen/Qwen2.5-1.5B-Instruct 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 2.9.1+cpu 4.57.3",
+      "choices": [
+        {
+          "index": 0,
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"evidence\": \"https://gazebosim.org/docs/harmonic/sensors/\"}}\n</tool_call>",
+          "parsed": true,
+          "destination": true,
+          "extras": [],
+          "accepted": true,
+          "tokens": 300,
+          "generated": 35
+        },
+        {
+          "index": 1,
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"evidence\": \"https://frankarobotics.github.io/docs/doc/franka_ros2_jazzy/franka_bringup/doc/index.html\"}}\n</tool_call>",
+          "parsed": true,
+          "destination": true,
+          "extras": [],
+          "accepted": true,
+          "tokens": 318,
+          "generated": 46
+        },
+        {
+          "index": 2,
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"evidence\": \"https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html\"}}\n</tool_call>",
+          "parsed": true,
+          "destination": true,
+          "extras": [],
+          "accepted": true,
+          "tokens": 300,
+          "generated": 36
+        },
+        {
+          "index": 3,
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"evidence\": \"https://www.greenpointtattoo.com/faqs\"}}\n</tool_call>",
+          "parsed": true,
+          "destination": true,
+          "extras": [],
+          "accepted": true,
+          "tokens": 300,
+          "generated": 31
+        },
+        {
+          "index": 4,
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"evidence\": \"https://www.electriclotustattoo.com/faq\"}}\n</tool_call>",
+          "parsed": true,
+          "destination": true,
+          "extras": [],
+          "accepted": true,
+          "tokens": 304,
+          "generated": 32
+        }
+      ],
+      "job": 154517522963,
+      "commit": "5ceb37b28e73c7c8d44c4f686699e769fa5bf0d1",
+      "run": "https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50113809916"
+    },
+    "3B": {
+      "model": "MODEL Qwen/Qwen2.5-3B-Instruct aa8e72537993ba99e69dfaafa59ed015b17504d1 2.9.1+cpu 4.57.3",
+      "choices": [
+        {
+          "index": 0,
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"evidence\": \"https://gazebosim.org/docs/harmonic/sensors/\"}}\n</tool_call>",
+          "parsed": true,
+          "destination": true,
+          "extras": [],
+          "accepted": true,
+          "tokens": 300,
+          "generated": 35
+        },
+        {
+          "index": 1,
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"evidence\": \"https://frankarobotics.github.io/docs/doc/franka_ros2_jazzy/franka_bringup/doc/index.html\"}}\n</tool_call>",
+          "parsed": true,
+          "destination": true,
+          "extras": [],
+          "accepted": true,
+          "tokens": 318,
+          "generated": 46
+        },
+        {
+          "index": 2,
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"evidence\": \"https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html\"}}\n</tool_call>",
+          "parsed": true,
+          "destination": true,
+          "extras": [],
+          "accepted": true,
+          "tokens": 300,
+          "generated": 36
+        },
+        {
+          "index": 3,
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"evidence\": \"https://www.greenpointtattoo.com/faqs\"}}\n</tool_call>",
+          "parsed": true,
+          "destination": true,
+          "extras": [],
+          "accepted": true,
+          "tokens": 300,
+          "generated": 31
+        },
+        {
+          "index": 4,
+          "raw": "<tool_call>\n{\"name\": \"builder_entry\", \"arguments\": {\"evidence\": \"https://www.electriclotustattoo.com/faq\"}}\n</tool_call>",
+          "parsed": true,
+          "destination": true,
+          "extras": [],
+          "accepted": true,
+          "tokens": 304,
+          "generated": 32
+        }
+      ],
+      "job": 154517521661,
+      "commit": "5ceb37b28e73c7c8d44c4f686699e769fa5bf0d1",
+      "run": "https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50113809916"
+    }
+  },
+  "browser": {
+    "commit": "933b706052ea16e41963e9f8ccb465d881c99299",
+    "run": "https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50115104002",
+    "job": 154522050241,
+    "reader": [
+      {
+        "index": 0,
+        "from": "single",
+        "matchesIntent": true,
+        "title": "Awesome Robotics Integration",
+        "entry": "Gazebo",
+        "url": "https://gazebosim.org/",
+        "evidence": "https://gazebosim.org/docs/harmonic/sensors/",
+        "revision": 6
+      },
+      {
+        "index": 1,
+        "from": "single",
+        "matchesIntent": true,
+        "title": "Awesome Robotics Integration",
+        "entry": "Franka ROS 2",
+        "url": "https://github.com/frankarobotics/franka_ros2",
+        "evidence": "https://frankarobotics.github.io/docs/doc/franka_ros2_jazzy/franka_bringup/doc/index.html",
+        "revision": 4
+      },
+      {
+        "index": 2,
+        "from": "single",
+        "matchesIntent": true,
+        "title": "Awesome Robotics Integration",
+        "entry": "OpenCV",
+        "url": "https://opencv.org/",
+        "evidence": "https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html",
+        "revision": 4
+      },
+      {
+        "index": 3,
+        "from": "single",
+        "matchesIntent": true,
+        "title": "Awesome Tattoos Brooklyn",
+        "entry": "Greenpoint Tattoo Co",
+        "url": "https://www.greenpointtattoo.com/",
+        "evidence": "https://www.greenpointtattoo.com/faqs",
+        "revision": 5
+      },
+      {
+        "index": 4,
+        "from": "single",
+        "matchesIntent": true,
+        "title": "Awesome Tattoos Brooklyn",
+        "entry": "Electric Lotus Tattoo",
+        "url": "https://www.electriclotustattoo.com/",
+        "evidence": "https://www.electriclotustattoo.com/faq",
+        "revision": 3
+      }
+    ],
+    "control": {
+      "privateVisible": false,
+      "preview": {
+        "reason": "",
+        "revisit": ""
+      },
+      "receipt": true,
+      "reasonRetained": false,
+      "reminderRetained": false
+    },
+    "guards": [
+      "cancel",
+      "extra",
+      "stale",
+      "wrong",
+      "correct",
+      "undo"
+    ],
+    "version": "156.0.8078.4"
+  },
+  "chatgptUI": {
+    "nativeTools": 0,
+    "verified": 5,
+    "method": "Informed session on hosted Builder. Visible UI edits, reopened all nine fields and checked project and evidence hrefs in Preview. Recovery allowed. No native invocation.",
+    "entries": [
+      [
+        "https://gazebosim.org/",
+        "https://gazebosim.org/docs/harmonic/sensors/"
+      ],
+      [
+        "https://github.com/frankarobotics/franka_ros2",
+        "https://frankarobotics.github.io/docs/doc/franka_ros2_jazzy/franka_bringup/doc/index.html"
+      ],
+      [
+        "https://opencv.org/",
+        "https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html"
+      ],
+      [
+        "https://www.greenpointtattoo.com/",
+        "https://www.greenpointtattoo.com/faqs"
+      ],
+      [
+        "https://www.electriclotustattoo.com/",
+        "https://www.electriclotustattoo.com/faq"
+      ]
+    ]
+  }
+}

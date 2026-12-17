@@ -14,7 +14,9 @@ A reader asks, “Can I walk in?” The name [Greenpoint Tattoo Co](https://www.
 | Select an ID so the site retains the original URL | No copying errors. Qwen 1.5B chose the right page 5/5 times when listed first and 2/5 when listed second. |
 | Translate clean names when the browser builds the request | A manual edit and a WebMCP proposal sent identical legacy keys in our test form. |
 
-**The bigger risk.** Qwen 3B placed the exact supporting link correctly in 9/10 calls. Seven calls also proposed changes to private notes or reminders. Our test blocked them. Give a link-editing operation permission to change just that link.
+**The bigger risk.** Qwen 3B placed the exact supporting link correctly in 9/10 calls. Seven calls also proposed changes to private notes or reminders. Our scorer blocked them. In a separate browser replay, approving the right FAQ link with two blank arguments erased a saved note and reminder.
+
+**One link, one writable field.** [Restricting the edit](PRD/2026-12-17_Evidence-Only.md) gave both models 5/5 exact calls. All five links survived save and reload with private details intact. A stronger model might make fewer mistakes on the full form. The application can limit the damage regardless of model.
 
 **What an audit should prove.** An agent usability audit starts with a customer request and ends with the record the business received. Ask for the reverse change too. Check what stayed intact, where the reader lands and who can confirm the save. Retest the smallest fix on fresh cases. These are controlled tasks. Measure conversion and support costs separately.
 

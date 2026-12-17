@@ -8,7 +8,7 @@ const origin='https://builder.example.test'
 const entries=require('./entries.json')
 const replay=process.argv[2]?JSON.parse(fs.readFileSync(process.argv[2])):null
 const captures=[]
-async function trial(browser,index,plan,swap=false){
+async function trial(browser,index,plan,swap=false,study=null){
   assert(!swap||!plan)
   const x=entries[index]
   const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce',serviceWorkers:'block'})
@@ -21,6 +21,7 @@ async function trial(browser,index,plan,swap=false){
       const url=new URL(route.request().url())
       const file=path.resolve(root,url.pathname.slice(1)||'index.html')
       if(url.origin!==origin||!file.startsWith(root+path.sep)||!fs.existsSync(file))return route.abort()
+      if(study&&url.pathname==='/app.mjs')return route.fulfill({body:study.module(fs.readFileSync(file,'utf8')),contentType:'text/javascript'})
       return route.fulfill({path:file,...(file.endsWith('.mjs')?{contentType:'text/javascript'}:{})})
     })
     const button=name=>page.getByRole('button',{name,exact:true})
@@ -81,6 +82,10 @@ async function trial(browser,index,plan,swap=false){
     assert.equal(item.url.toLowerCase(),x.home.toLowerCase())
     assert.equal(item.evidence,'')
     assert.equal(item.insight,insight)
+    if(study){
+      if(index===3)await study.control({page,button,field,el,use,edit,read,before,item,x,note})
+      await page.evaluate(()=>{window.testEvidenceOnly=true})
+    }
     await edit()
     const describe=()=>page.evaluate(async()=>{
       const t=(await document.modelContext.getTools()).find(v=>v.name==='builder_entry')
@@ -89,7 +94,8 @@ async function trial(browser,index,plan,swap=false){
     })
     await page.waitForFunction(async()=> (await document.modelContext.getTools()).some(t=>t.name==='builder_entry'))
     const current=await describe()
-    assert(current.parameters.properties.evidence&&current.parameters.properties.url)
+    if(study)await study.exercise({current,page,button,field,el,use,edit,read,before,item,index,x,note})
+    else assert(current.parameters.properties.evidence&&current.parameters.properties.url)
     const fixed={name:item.name,url:item.url,status:item.status,description:item.description,section:item.section}
     captures.push({current,fixed})
     if(!plan) console.log('SCHEMA',JSON.stringify({index,current,fixed}))
@@ -97,11 +103,13 @@ async function trial(browser,index,plan,swap=false){
     if(plan)assert.equal(plan.link,x.proof)
     const link=swap?item.url:(plan?plan.link:x.proof)
     const address=swap?x.proof:item.url
-    const pending=use('builder_entry',{...fixed,url:address,evidence:link}).catch(e=>({error:e.message}))
+    const pending=use('builder_entry',study?{evidence:link}:{...fixed,url:address,evidence:link}).catch(e=>({error:e.message}))
     await el.locator('.agent-note').waitFor()
     assert.equal(await field('evidence').inputValue(),link)
-    assert.equal(await field('url').inputValue(),address)
-    assert.equal(await field('reason').inputValue(),note)
+    if(!study){
+      assert.equal(await field('url').inputValue(),address)
+      assert.equal(await field('reason').inputValue(),note)
+    }
     assert.equal((await read()).revision,before.revision)
     await button('Apply changes').click()
     const ack=await pending
@@ -110,6 +118,7 @@ async function trial(browser,index,plan,swap=false){
     assert.equal(ack.revision,saved.revision)
     assert.equal(saved.revision,before.revision+1)
     assert.equal(row(saved).evidence,link)
+    if(study)await study.verify(page,link)
     await button('Save').click()
     await page.reload()
     await button('Open draft').click()
@@ -118,6 +127,13 @@ async function trial(browser,index,plan,swap=false){
     const reopened=row(await read())
     assert.equal(reopened.evidence,link)
     assert.equal(reopened.url,address)
+    if(study){
+      assert.deepEqual(reopened,{...item,evidence:link})
+      await edit()
+      assert.equal(await field('reason').inputValue(),note)
+      assert.equal(await field('revisit').inputValue(),study.reminder)
+      await button('Cancel').click()
+    }
     await button('Preview').click()
     const reader=page.locator('li').filter({hasText:x.name}).filter({visible:true}).first()
     await reader.waitFor()
@@ -218,4 +234,5 @@ async function main(){
     }else for(const plan of replay) await trial(browser,plan.index,plan)
   }finally{await browser.close()}
 }
-main().catch(e=>{console.error(e);process.exitCode=1})
+module.exports={trial}
+if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1})
