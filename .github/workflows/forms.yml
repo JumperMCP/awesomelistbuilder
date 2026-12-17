@@ -18,7 +18,12 @@ jobs:
       - run: node tests/forms.cjs
       - name: Load CPU inference libraries
         run: |
-          python -m pip install -q torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          py=$(find "$RUNNER_TOOL_CACHE/Python" -path '*/3.12.*/x64/bin/python3.12' -print -quit)
+          "${py:-python3}" -m venv "$RUNNER_TEMP/model"
+          export PATH="$RUNNER_TEMP/model/bin:$PATH"
+          echo "$RUNNER_TEMP/model/bin" >> "$GITHUB_PATH"
+          python --version
+          python -m pip install -q torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -q transformers==4.57.3
       - name: Choose fields from browser menus
         run: python tests/choose_fields.py
