@@ -1,7 +1,7 @@
 name: Awesome List Builder
 on:
   push:
-    branches: [main]
+    branches: [main, builder/second-edition]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -19,5 +19,7 @@ jobs:
       - run: npm ci --ignore-scripts
       # Both browser suites launch the bundled headless shell on ubuntu-latest.
       - run: npx --no-install playwright install --only-shell chromium
+      - run: node tests/edition.cjs
       - run: node tests/native.cjs
       - run: node tests/audit/narrow.cjs
+      - run: node tests/live.cjs

@@ -221,7 +221,7 @@ export function instruments({d,index,locked,starter,changes,ranks,needs}){
      <div id="run"></div><div id="fillProgress"></div>
      ${!starter&&d?`<div class="issues">
        ${deploymentChoice(d,index)?tool('scope','Deployment rule','help',disabled):''}
-       ${changes?tool('refresh',changes+' source changes','repeat',disabled):''}
+       ${changes?tool('refresh',changes+' source change'+(changes===1?'':'s'),'repeat',disabled):''}
        ${needs.count?tool('resolve',jump?'Review '+h(jump.name):'Review '+needs.review.length+' entries','help',disabled,jump?.id||''):''}
      </div>`:''}
      ${summary?`<div class="decisions" aria-live="polite">
