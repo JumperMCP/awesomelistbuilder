@@ -2,6 +2,8 @@
 
 [Open Awesome List Builder](https://jumpermcp.github.io/awesomelistbuilder/) · [Read the robotics list](https://jumpermcp.github.io/webmcplet/robotics/) · [WebMCPlet](https://jumpermcp.dev/webmcplet/)
 
+[Product requirements](PRD/2026-12-16_Awesome-List-Builder.md) · [Form-first video](PRD/2026-12-17_Form-First-Video.md)
+
 **Writing an Awesome List takes a prompt.** Then comes the paperwork. Which projects still work? What does each link actually prove? If someone wants to put a robot on a factory floor, which guides will get them past the simulator?
 
 That last question is where an Expert earns a reader’s trust. The [Builder](https://jumpermcp.github.io/awesomelistbuilder/) puts the evidence, recommendations and publishing details on one sheet. WebMCP lets a browser agent look up sources and propose changes in the fields you use. The published guide carries its own WebMCPlet search so a reader or their agent can find the answer.
@@ -140,7 +142,7 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
 node --test tests/*.test.mjs
 ```
 
-The native test uses the repository's locked Playwright dependency, Chromium with WebMCP enabled and local test origins. From the repository root run `npm ci --ignore-scripts`, `npx --no-install playwright install chromium` and `node tests/native.cjs`. Run the [comparative pilot](https://github.com/awesomeopen/awesome-open/blob/e4476c088cb3b1f2653e1dd30d8b0bf39b38cf37/PRD/2026-12-16_Awesome-List-Builder.md#11-can-the-builder-beat-a-direct-frontier-agent-prompt) before drawing conclusions about effort or enjoyment.
+The native test uses the repository's locked Playwright dependency, Chromium with WebMCP enabled and local test origins. From the repository root run `npm ci --ignore-scripts`, `npx --no-install playwright install chromium` and `node tests/native.cjs`. Run the [comparative pilot](PRD/2026-12-16_Awesome-List-Builder.md#11-can-the-builder-beat-a-direct-frontier-agent-prompt) before drawing conclusions about effort or enjoyment.
 
 ## Dependencies
 
