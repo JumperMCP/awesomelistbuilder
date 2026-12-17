@@ -19,3 +19,4 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx --no-install playwright install --with-deps chromium
       - run: node tests/native.cjs
+      - run: node tests/audit/narrow.cjs

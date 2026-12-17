@@ -620,13 +620,14 @@ function edit(kind,k='',targetSection='',focusField='name'){
   },k)
   const form=$('#edit')
   if(entry)editorSize.observe(form)
-  editing={kind,k,rev,form,initial:JSON.stringify(formValues(form)),manual:new Set()}
+  editing={kind,k,rev,form,initial:JSON.stringify(formValues(form)),manual:new Set(),privateEdits:new Map()}
   channels()
   form.onreset=()=>{
     ray.abort()
     if(form.querySelector('[data-restore]')===document.activeElement){
       clearProposal(form)
       editing.manual.clear()
+      editing.privateEdits.clear()
       form.querySelectorAll('[data-corrected]').forEach(el=>delete el.dataset.corrected)
       return
     }
@@ -643,6 +644,15 @@ function edit(kind,k='',targetSection='',focusField='name'){
       input.scrollIntoView({block:'nearest'})
     }
   }else keepInView(entry?input:form)
+}
+// Keep private decisions out of a proposal. An empty reminder can still receive
+// its first suggestion. Only edits made in the open details dialog override us.
+function protectedDetails(){
+  const item=findItem(editing.k)
+  const kept={reason:item?.reason||''}
+  if(item?.revisit)kept.revisit=item.revisit
+  for(const [name,value] of editing.privateEdits)kept[name]=value
+  return kept
 }
 function apply(values,actor){
   const {kind,k,rev}=editing
@@ -672,6 +682,7 @@ function apply(values,actor){
       if(!k&&values.url&&d.items.some(x=>safe(x.url)===safe(values.url)))throw Error('This project already has an entry.')
       const x=findItem(k)||add(d,{name:values.name},findSection(values.section).title)
       key=x.id
+      if(actor!=='The Expert')Object.assign(values,protectedDetails())
       if(x.url!==values.url){x.misses=0;delete x.lastCheck;delete x.checked}
       const manual=new Set(k?manualFields(x):[])
       for(const name of entryKeys){
@@ -1196,6 +1207,9 @@ document.addEventListener('input',e=>{
         ray.note((editing.form.querySelector('.agent-note')?'Expert correction':'Local edit')+' · '+e.target.name)
       }
       editing.manual.add(e.target.name)
+      if(e.isTrusted&&e.target.closest('#entryInfo[open]')&&['reason','revisit'].includes(e.target.name)){
+        editing.privateEdits.set(e.target.name,e.target.value.trim())
+      }
     }
     const mark=e.target.closest('.cell')||e.target
     mark.dataset.corrected='1'
@@ -1286,6 +1300,11 @@ eventTarget(window,'toolactivated').addEventListener('toolactivated',e=>{
   if(f===create&&starter==='example')startPersonal()
   if(f===editing?.form&&editing.kind==='entry'){
     editing.manual.clear()
+    for(const [name,value] of Object.entries(protectedDetails())){
+      const field=f.elements.namedItem(name)
+      if(field)field.value=value
+      if(editing.privateEdits.has(name))editing.manual.add(name)
+    }
     f.querySelectorAll('[data-corrected]').forEach(el=>delete el.dataset.corrected)
   }
   ray.note('Browser · toolactivated · '+e.toolName+(ray.activating()?' · edit, apply or cancel':''))
