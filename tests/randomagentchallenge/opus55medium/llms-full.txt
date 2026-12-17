@@ -1,0 +1,344 @@
+# Awesome Robot Cell
+
+> A curated, integration-first Awesome List for engineers putting industrial robots into manufacturing cells. Eight projects split into Deployment (official setup guides for physical hardware: ros2_control, OpenCV), Simulation (Gazebo) and Supporting software (ROS 2, MoveIt 2, BehaviorTree.CPP, open62541, rmw_zenoh), with license guidance, LTS version pairings, a vendor driver matrix and known pitfalls.
+
+Curated by Your Agency (https://example.com). Canonical page: https://your-org.github.io/awesome-robot-cell/. Last verified 2026-12-17. License CC0-1.0.
+
+## Cell layers
+
+- Plant integration: How does the cell talk to the PLC, SCADA and MES?
+- Cell logic: What runs the job sequence and recovers from faults?
+- Motion planning: How does the arm get from A to B without hitting anything?
+- Perception: Where is the part, and is it the right part?
+- Hardware control: How do commands reach the robot controller and I/O?
+- Runtime and network: What carries messages between processes and machines?
+- Simulation: How do you test before the robot is on site?
+
+## Deployment
+
+Projects whose official documentation includes setup instructions for physical hardware (robots, sensors or I/O). Each entry links to that guide.
+
+### ros2_control
+
+A hardware abstraction layer and controller manager. Vendors and integrators write one hardware interface; standard controllers such as joint_trajectory_controller run on top of it.
+
+- Category: Deployment
+- Hardware setup guide: [Zenbedded getting started: flash a board and connect it to ros2_control](https://control.ros.org/jazzy/doc/zephyr-zenoh-integration/doc/getting_started.html) (Microcontroller boards (ESP32-S3 reference target))
+- Layer: Hardware control
+- License: Apache-2.0. Permissive. Your own hardware interface plugins can stay closed.
+- Versions: Branches maintained per distro (humble, jazzy, kilted, master for rolling)
+- Source: https://github.com/ros-controls/ros2_control
+- Docs: https://control.ros.org/
+- Pairs with: MoveIt 2, Gazebo
+
+Use it for:
+
+- Driving real arms: the official UR and FANUC drivers, and the main KUKA drivers, are ros2_control hardware interfaces.
+- Swapping the real robot for Gazebo or a mock_components system with a URDF change, without touching planning or cell logic.
+- Grippers, linear axes and turntables exposed as extra joints, so MoveIt plans the whole cell at once.
+
+Watch out for:
+
+- The hardware interface API changes between distros. Read the migration notes before upgrading.
+- Controller update rate and jitter depend on the host kernel and CPU isolation, not on ros2_control alone.
+- A misconfigured URDF ros2_control tag is the most common startup failure. Validate it against mock hardware first.
+
+First step:
+
+```bash
+sudo apt install ros-jazzy-ros2-control ros-jazzy-ros2-controllers
+```
+
+Further reading:
+
+- [Writing a hardware component (driver plugin tutorial)](https://control.ros.org/jazzy/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html)
+- [ros2_controllers (standard controllers)](https://github.com/ros-controls/ros2_controllers)
+- [Supported robots list](https://control.ros.org/jazzy/doc/supported_robots/supported_robots.html)
+- [gz_ros2_control (Gazebo bridge)](https://github.com/ros-controls/gz_ros2_control)
+
+### OpenCV
+
+The standard computer vision library: calibration, fiducial markers, 2D inspection and ONNX model inference.
+
+- Category: Deployment
+- Hardware setup guide: [Camera calibration with a live camera feed](https://docs.opencv.org/4.x/d4/d94/tutorial_camera_calibration.html) (Cameras)
+- Layer: Perception
+- License: Apache-2.0. Apache-2.0 since 4.5.0. Some opencv_contrib modules have their own terms; check before shipping them.
+- Versions: 5.1.0 (Nov 2026); 4.x line still maintained (4.14.0, Jul 2026)
+- Source: https://github.com/opencv/opencv
+- Docs: https://docs.opencv.org/5.x/
+- Pairs with: MoveIt 2, Gazebo
+
+Use it for:
+
+- Hand-eye calibration between camera and robot flange, the step most vision-guided cells get wrong.
+- ChArUco boards to locate fixtures and pallets without a CAD-matched model.
+- Presence, orientation and simple defect checks without a separate vision controller.
+
+Watch out for:
+
+- OpenCV 5 removed the legacy C API and moved G-API and the ML module to opencv_contrib. Pin the major version.
+- cv_bridge in a ROS distro is built against the system OpenCV. Installing a pip OpenCV 5 alongside it causes ABI clashes.
+- The new OpenCV 5 DNN engine runs on CPU only for now. Plan GPU inference separately.
+
+First step:
+
+```bash
+sudo apt install ros-jazzy-cv-bridge   # system OpenCV, matched to ROS
+```
+
+Further reading:
+
+- [Hand-eye calibration (calibrateHandEye)](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html)
+- [ArUco and ChArUco detection](https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html)
+- [cv_bridge (ROS 2 image conversion)](https://github.com/ros-perception/vision_opencv)
+
+
+## Simulation
+
+Tools for testing the cell in software before or without physical hardware.
+
+### Gazebo
+
+Physics and sensor simulation that runs the same ROS 2 stack you deploy, so the cell can be exercised before hardware arrives.
+
+- Category: Simulation
+- Hardware setup guide: none in the official docs
+- Layer: Simulation
+- License: Apache-2.0. Permissive.
+- Versions: Harmonic (LTS, pairs with Jazzy, to Sep 2028) and Jetty (LTS, pairs with Lyrical)
+- Source: https://github.com/gazebosim/gz-sim
+- Docs: https://gazebosim.org/docs/
+- Pairs with: ros2_control, OpenCV
+
+Use it for:
+
+- Testing controllers through gz_ros2_control with the same YAML you ship.
+- Simulated depth cameras and lidar to develop perception before the cell is built.
+- Headless regression tests in CI: replay a full job cycle on every pull request.
+
+Watch out for:
+
+- Gazebo Classic (gazebo11) reached end of life in January 2025. Many tutorials still target it.
+- Use the paired Gazebo release for your ROS distro. Other combinations need source builds.
+- Contact-rich tasks such as insertion or grasp slip are not reliable in simulation. Validate on hardware.
+
+First step:
+
+```bash
+sudo apt install ros-jazzy-ros-gz   # installs Gazebo Harmonic
+```
+
+Further reading:
+
+- [ROS and Gazebo version pairings](https://gazebosim.org/docs/latest/ros_installation/)
+- [ros_gz bridge](https://github.com/gazebosim/ros_gz)
+- [Gazebo release schedule](https://gazebosim.org/docs/latest/releases/)
+
+
+## Supporting software
+
+Libraries and middleware used in both real and simulated cells, whose official documentation has no setup instructions for physical hardware.
+
+### ROS 2
+
+The middleware and tooling that every other project here plugs into: nodes, topics, services, actions, parameters, launch files and lifecycle-managed startup.
+
+- Category: Supporting software
+- Hardware setup guide: none in the official docs
+- Layer: Runtime and network
+- License: Apache-2.0. Core packages are Apache-2.0. Third-party packages in a distro carry their own licenses, so audit the full dependency tree before shipping.
+- Versions: Jazzy Jalisco (LTS, Ubuntu 24.04, supported to May 2029) and Lyrical Luth (LTS, Ubuntu 26.04, supported to May 2031)
+- Source: https://github.com/ros2/ros2
+- Docs: https://docs.ros.org/en/jazzy/
+- Pairs with: ros2_control, rmw_zenoh
+
+Use it for:
+
+- One process model for drivers, planners, vision and cell logic, so each piece can be tested and replaced on its own.
+- Lifecycle (managed) nodes to bring a cell up in a known order and take it down cleanly on a fault.
+- rosbag2 recordings of real production runs to replay faults offline.
+
+Watch out for:
+
+- Pick one LTS distro and pin it for the life of the cell. Mixing distros across machines is unsupported.
+- Lyrical shipped in May 2026 with some popular packages still unreleased. Check ROS Index for every dependency before choosing it over Jazzy.
+- ROS 2 is not real-time by default. Keep safety and hard real-time loops on the robot controller or a PLC; use a PREEMPT_RT kernel for ros2_control loops.
+- Default DDS discovery uses multicast, which is often blocked on segmented OT networks. See rmw_zenoh.
+
+First step:
+
+```bash
+sudo apt install ros-jazzy-ros-base   # after adding the ROS apt repository
+```
+
+Further reading:
+
+- [REP 2000: distro and platform targets](https://www.ros.org/reps/rep-2000.html)
+- [ROS Index (check package availability per distro)](https://index.ros.org/)
+- [ROS-Industrial](https://rosindustrial.org/)
+
+### MoveIt 2
+
+Collision-aware motion planning, inverse kinematics and task planning for arms, plus real-time servoing.
+
+- Category: Supporting software
+- Hardware setup guide: none in the official docs
+- Layer: Motion planning
+- License: BSD-3-Clause. Permissive. MoveIt Pro is a separate commercial product from PickNik; the open-source project does not depend on it.
+- Versions: Branches maintained per distro (humble, jazzy, kilted, main)
+- Source: https://github.com/moveit/moveit2
+- Docs: https://moveit.picknik.ai/main/index.html
+- Pairs with: ros2_control, BehaviorTree.CPP, OpenCV
+
+Use it for:
+
+- Planning around fixtures, conveyors and guarding modelled in the planning scene.
+- Pilz planner for deterministic PTP, LIN and CIRC moves that robot programmers already know from teach pendants.
+- Task Constructor for pick-and-place with approach, grasp, lift and retreat stages planned as one unit.
+
+Watch out for:
+
+- Sampling planners (OMPL) return a different path each run. For validated cells or tight cycle times, prefer Pilz or fixed waypoints.
+- Planning is only as good as the collision model. Cable dress, clamps and tool changers missing from the URDF cause real crashes.
+- MoveIt is not a safety function. Speed and separation monitoring belongs in the robot's safety controller.
+- The official tutorials and how-to guides run the Panda arm in simulation or mock hardware. To drive a real arm, follow the robot vendor's driver guide (see the driver table).
+
+First step:
+
+```bash
+sudo apt install ros-jazzy-moveit
+```
+
+Further reading:
+
+- [Pilz industrial motion planner (PTP, LIN, CIRC)](https://moveit.picknik.ai/main/doc/how_to_guides/pilz_industrial_motion_planner/pilz_industrial_motion_planner.html)
+- [MoveIt Task Constructor](https://github.com/moveit/moveit_task_constructor)
+- [MoveIt Servo (real-time jogging)](https://moveit.picknik.ai/main/doc/examples/realtime_servo/realtime_servo_tutorial.html)
+
+### BehaviorTree.CPP
+
+A behavior tree engine for sequencing cell tasks with explicit fallback and retry branches, defined in XML and loaded at runtime.
+
+- Category: Supporting software
+- Hardware setup guide: none in the official docs
+- Layer: Cell logic
+- License: MIT. MIT. The Groot2 editor is a separate closed-source tool with a free tier and a paid tier.
+- Versions: 4.11.0 (Nov 2026)
+- Source: https://github.com/BehaviorTree/BehaviorTree.CPP
+- Docs: https://www.behaviortree.dev/
+- Pairs with: MoveIt 2, open62541
+
+Use it for:
+
+- The job sequence: wait for part, locate, pick, place, report, with a recovery branch for each failure.
+- Changing the sequence by editing XML on site, without recompiling.
+- Watching the live tree during commissioning to see exactly which step failed.
+
+Watch out for:
+
+- Keep safety interlocks and e-stop logic in the PLC and safety controller. A behavior tree is not a safety function.
+- Large flat trees become hard to read. Use subtrees per station.
+- Long-running actions must be asynchronous nodes, or the tree blocks.
+
+First step:
+
+```bash
+sudo apt install ros-jazzy-behaviortree-cpp
+```
+
+Further reading:
+
+- [Groot2 editor and live monitor](https://www.behaviortree.dev/groot/)
+- [Nav2 uses BehaviorTree.CPP (worked examples)](https://docs.nav2.org/jazzy/getting_started/navigation_concepts/behavior_trees/)
+
+### open62541
+
+An OPC UA client and server in C99, the practical bridge between a ROS 2 cell and PLCs, SCADA and MES.
+
+- Category: Supporting software
+- Hardware setup guide: none in the official docs
+- Layer: Plant integration
+- License: MPL-2.0. MPL-2.0 is file-level copyleft: changes to open62541's own files must be published, but your application code linked against it can stay closed.
+- Versions: 1.5.11 (Dec 2026); 1.4.x maintained in parallel
+- Source: https://github.com/open62541/open62541
+- Docs: https://www.open62541.org/doc/master/
+- Pairs with: BehaviorTree.CPP, ROS 2
+
+Use it for:
+
+- Reading and writing PLC tags on controllers that ship an OPC UA server, such as Siemens S7-1500, Beckhoff TwinCAT and B&R.
+- Publishing cell state, cycle counts and alarms to MES or SCADA without custom protocols.
+- Exposing robot information models that follow the OPC UA for Robotics companion spec.
+
+Watch out for:
+
+- Demos often use security policy None. On a plant network, build with encryption and manage certificates.
+- There is no official ROS 2 package. Budget for a bridge node that maps OPC UA nodes to topics and services.
+- Use subscriptions instead of polling for signals where latency matters.
+
+First step:
+
+```bash
+git clone --recursive https://github.com/open62541/open62541 && cmake -S open62541 -B build -DUA_ENABLE_ENCRYPTION=OPENSSL
+```
+
+Further reading:
+
+- [OPC UA for Robotics companion specification (OPC 40010)](https://reference.opcfoundation.org/specs/OPC-40010-1/full)
+- [OPC Foundation reference](https://reference.opcfoundation.org/)
+
+### rmw_zenoh
+
+A ROS 2 middleware built on Eclipse Zenoh. It replaces multicast DDS discovery with a router, which suits segmented factory networks.
+
+- Category: Supporting software
+- Hardware setup guide: none in the official docs
+- Layer: Runtime and network
+- License: Apache-2.0. rmw_zenoh is Apache-2.0. Eclipse Zenoh itself is dual-licensed EPL-2.0 or Apache-2.0.
+- Versions: Tier 1 middleware since ROS 2 Kilted; binaries for Humble, Jazzy and Lyrical. Fast DDS remains the default.
+- Source: https://github.com/ros2/rmw_zenoh
+- Docs: https://docs.ros.org/en/lyrical/Installation/RMW-Implementations/Non-DDS-Implementations/Working-with-Zenoh.html
+- Pairs with: ROS 2
+
+Use it for:
+
+- Running ROS 2 across VLANs and firewalls where IT blocks multicast.
+- Connecting a cell to an edge or cloud system through one routed endpoint.
+- Large systems where DDS discovery traffic becomes a problem.
+
+Watch out for:
+
+- Every node in the system must use the same middleware. Set RMW_IMPLEMENTATION everywhere, including launch files on remote machines.
+- The Zenoh router (rmw_zenohd) must be running before nodes start.
+- Vendor drivers are mostly tested on the default DDS. Validate your full stack before switching in production.
+
+First step:
+
+```bash
+sudo apt install ros-jazzy-rmw-zenoh-cpp && export RMW_IMPLEMENTATION=rmw_zenoh_cpp && ros2 run rmw_zenoh_cpp rmw_zenohd
+```
+
+Further reading:
+
+- [Eclipse Zenoh](https://zenoh.io/)
+- [About ROS 2 middleware implementations](https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Different-Middleware-Vendors.html)
+
+## Version pairings
+
+| ROS 2 | Ubuntu | ROS support ends | Gazebo | Advice |
+| --- | --- | --- | --- | --- |
+| Humble | 22.04 | May 2027 | Fortress | Existing cells only. Fortress support ended in Sep 2026; plan the move to Jazzy. |
+| Jazzy | 24.04 | May 2029 | Harmonic | Default for new cells in 2027. Widest vendor driver and package coverage. |
+| Lyrical | 26.04 | May 2031 | Jetty | Longest support. Choose it once every driver and package you need is released for it. |
+
+## Deployment: ROS 2 drivers for robot brands
+
+| Brand | Repository | Maintained by | Interface | License | Setup guide | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| Universal Robots | [UniversalRobots/Universal_Robots_ROS2_Driver](https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver) | Vendor | ros2_control | BSD-3-Clause | [Setup guide](https://docs.universal-robots.com/Universal_Robots_ROS2_Documentation/doc/ur_robot_driver/ur_robot_driver/doc/installation/robot_setup.html) | CB3 and e-Series controllers. Maintained by Universal Robots. |
+| FANUC | [FANUC-CORPORATION/fanuc_driver](https://github.com/FANUC-CORPORATION/fanuc_driver) | Vendor | ros2_control | Apache-2.0 | [Setup guide](https://fanuc-corporation.github.io/fanuc_driver_doc/main/index.html) | Streaming driver. The main branch targets Jazzy; the humble branch serves Humble. |
+| KUKA | [kroshu/kuka_drivers](https://github.com/kroshu/kuka_drivers) | KUKA developers (kroshu) | ros2_control | Apache-2.0 | [Setup guide](https://github.com/kroshu/kuka_drivers/wiki) | Covers several KUKA controller OSs. A separate kuka-ros/kuka_drivers repo targets iiQKA.OS2. |
+| ABB | [PickNikRobotics/abb_ros2](https://github.com/PickNikRobotics/abb_ros2) | Community (PickNik) | ros2_control over EGM | Apache-2.0 | [Setup guide](https://github.com/PickNikRobotics/abb_ros2/blob/rolling/docs/README.md) | Requires the EGM option on the controller. |
+| Yaskawa | [Yaskawa-Global/motoros2](https://github.com/Yaskawa-Global/motoros2) | Vendor | micro-ROS on the controller | Apache-2.0 | [Setup guide](https://github.com/Yaskawa-Global/motoros2#installation) | Runs on the robot controller itself and is not a ros2_control interface. |
+| Franka Robotics | [frankarobotics/franka_ros2](https://github.com/frankarobotics/franka_ros2) | Vendor | ros2_control | Apache-2.0 | [Setup guide](https://frankarobotics.github.io/docs/doc/franka_ros2_jazzy/franka_bringup/doc/index.html) | FR3 and FR3 Duo. This guide is for Jazzy; Humble users should use the franka_ros2 Humble documentation (frankarobotics.github.io/docs/doc/franka_ros2_humble/docs/index.html). |

@@ -1,0 +1,40 @@
+# Awesome Robot Cell
+
+> A curated, integration-first Awesome List for engineers putting industrial robots into manufacturing cells. Eight projects split into Deployment (official setup guides for physical hardware: ros2_control, OpenCV), Simulation (Gazebo) and Supporting software (ROS 2, MoveIt 2, BehaviorTree.CPP, open62541, rmw_zenoh), with license guidance, LTS version pairings, a vendor driver matrix and known pitfalls.
+
+Curated by Your Agency (https://example.com). Last verified 2026-12-17. License CC0-1.0.
+Each project entry covers: category, hardware setup guide (Deployment only), cell layer, license and commercial-use note, supported versions, what to use it for, known pitfalls, and a first install command.
+To connect a specific physical robot, use the vendor driver's setup guide listed in llms-full.txt (section: Deployment: ROS 2 drivers for robot brands).
+
+## Deployment
+
+Projects whose official documentation includes setup instructions for physical hardware (robots, sensors or I/O). Each entry links to that guide.
+
+- [ros2_control](https://your-org.github.io/awesome-robot-cell/#ros2_control): Hardware control. A hardware abstraction layer and controller manager. Vendors and integrators write one hardware interface; standard controllers such as joint_trajectory_controller run on top of it. License Apache-2.0. Hardware setup guide: https://control.ros.org/jazzy/doc/zephyr-zenoh-integration/doc/getting_started.html
+- [OpenCV](https://your-org.github.io/awesome-robot-cell/#opencv): Perception. The standard computer vision library: calibration, fiducial markers, 2D inspection and ONNX model inference. License Apache-2.0. Hardware setup guide: https://docs.opencv.org/4.x/d4/d94/tutorial_camera_calibration.html
+
+## Simulation
+
+Tools for testing the cell in software before or without physical hardware.
+
+- [Gazebo](https://your-org.github.io/awesome-robot-cell/#gazebo): Simulation. Physics and sensor simulation that runs the same ROS 2 stack you deploy, so the cell can be exercised before hardware arrives. License Apache-2.0.
+
+## Supporting software
+
+Libraries and middleware used in both real and simulated cells, whose official documentation has no setup instructions for physical hardware.
+
+- [ROS 2](https://your-org.github.io/awesome-robot-cell/#ros2): Runtime and network. The middleware and tooling that every other project here plugs into: nodes, topics, services, actions, parameters, launch files and lifecycle-managed startup. License Apache-2.0.
+- [MoveIt 2](https://your-org.github.io/awesome-robot-cell/#moveit2): Motion planning. Collision-aware motion planning, inverse kinematics and task planning for arms, plus real-time servoing. License BSD-3-Clause.
+- [BehaviorTree.CPP](https://your-org.github.io/awesome-robot-cell/#behaviortree_cpp): Cell logic. A behavior tree engine for sequencing cell tasks with explicit fallback and retry branches, defined in XML and loaded at runtime. License MIT.
+- [open62541](https://your-org.github.io/awesome-robot-cell/#open62541): Plant integration. An OPC UA client and server in C99, the practical bridge between a ROS 2 cell and PLCs, SCADA and MES. License MPL-2.0.
+- [rmw_zenoh](https://your-org.github.io/awesome-robot-cell/#rmw_zenoh): Runtime and network. A ROS 2 middleware built on Eclipse Zenoh. It replaces multicast DDS discovery with a router, which suits segmented factory networks. License Apache-2.0.
+
+## Data
+
+- [Full list as Markdown](https://your-org.github.io/awesome-robot-cell/llms-full.txt): every entry with pitfalls, version pairings and vendor drivers.
+- [JSON data](https://your-org.github.io/awesome-robot-cell/data/projects.json): projects, layers, ROS 2/Gazebo/Ubuntu pairings, vendor drivers.
+
+## Optional
+
+- [Source repository](https://github.com/your-org/awesome-robot-cell)
+- [Contribution guidelines](https://github.com/your-org/awesome-robot-cell/blob/main/CONTRIBUTING.md)

@@ -1,0 +1,11 @@
+{
+  "agency_name": "Your Agency",
+  "agency_url": "https://example.com",
+  "github_org": "your-org",
+  "repo": "awesome-robot-cell",
+  "site_url": "https://your-org.github.io/awesome-robot-cell",
+  "title": "Awesome Robot Cell",
+  "tagline": "Open-source software for putting industrial robots to work on the factory floor.",
+  "description": "A curated, integration-first Awesome List for engineers putting industrial robots into manufacturing cells. Eight projects split into Deployment (official setup guides for physical hardware: ros2_control, OpenCV), Simulation (Gazebo) and Supporting software (ROS 2, MoveIt 2, BehaviorTree.CPP, open62541, rmw_zenoh), with license guidance, LTS version pairings, a vendor driver matrix and known pitfalls.",
+  "last_verified": "2026-12-17"
+}

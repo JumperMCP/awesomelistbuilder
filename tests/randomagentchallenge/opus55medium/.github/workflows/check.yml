@@ -1,0 +1,27 @@
+name: Check list
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays: catch dead links and moved repos
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generated files are up to date
+        run: |
+          python3 scripts/build.py
+          git diff --exit-code || (echo "Run python3 scripts/build.py and commit the result." && exit 1)
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --max-retries 3 --accept 200,429 --exclude 'github\.io/awesome-robot-cell' --exclude 'docs\.opencv\.org' --exclude 'creativecommons\.org' --exclude-path 404.html --exclude-path .github .
+          fail: true
