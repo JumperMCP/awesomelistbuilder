@@ -23,7 +23,7 @@ async function main(){
     const hash=createHash('sha256').update(await response.body()).digest('hex')
     assert.equal(hash,approved['index.html'])
     for(const [path,digest] of Object.entries(approved)){
-      const res=await page.request.get(url+path,{maxRedirects:0})
+      const res=await page.request.get(path==='index.html'?url:url+path,{maxRedirects:0})
       assert.equal(res.status(),200,path)
       assert.equal(createHash('sha256').update(await res.body()).digest('hex'),digest,path)
       if(path==='list.json'){
