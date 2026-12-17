@@ -112,11 +112,11 @@ async function trial(browser,n,task,mode){
     },native)
     if(explain){
       help[mode]=await page.evaluate(async native=>{
-        const properties=native?(await document.modelContext.getTools()).find(t=>t.name==='builder_entry'):null
+        const tool=native?(await document.modelContext.getTools()).find(t=>t.name==='builder_entry'):null
         const form=document.querySelector('#edit')
         return Object.fromEntries(['url','evidence'].map(key=>{
           const el=form.elements[key]
-          return native?[key,(properties.inputSchema||properties.naturalLanguageProperties.inputSchema).properties[key].description]:[el.getAttribute('aria-label'),el.title]
+          return native?[key,(tool.inputSchema||tool.naturalLanguageProperties.inputSchema).properties[key].description]:[el.getAttribute('aria-label'),el.title]
         }))
       },native)
       if(!menus[mode])console.log('HELP',mode,JSON.stringify(help[mode]))
@@ -130,6 +130,10 @@ async function trial(browser,n,task,mode){
     stat.fields=fields
     stat.attempts++
     if(!Array.isArray(fields)||fields.length!==2||fields.some(k=>!menu.includes(k))||fields[0]===fields[1])throw Error('Invalid field choice')
+    // Only the two expected destinations can receive data. Misrouted
+    // suggestions are scored without typing into an unrelated field.
+    const expected=native?['description','evidence']:['Recommendation','Evidence URL']
+    if(fields.some((field,i)=>field!==expected[i]))throw Error('Wrong destination')
     // No navigation, arbitrary selectors or generated executable code.
     const proposal={[fields[0]]:task.text,[fields[1]]:item.url}
     const started=performance.now()
@@ -253,7 +257,8 @@ async function main(){
       const sample=rows.filter(x=>x.mode===mode)
       console.log('SUMMARY '+JSON.stringify({mode,policy,n:sample.length,success:sample.filter(x=>x.ok).length,receipts:sample.filter(x=>x.receipt).length}))
     }
-    if(rows.some(x=>!x.ok&&(!plans||x.failure!=='Invalid field choice')))process.exitCode=1
+    // Invalid model selections are measured outcomes. Driver failures fail CI.
+    if(rows.some(x=>!x.ok&&(!plans||!['Invalid field choice','Wrong destination'].includes(x.failure))))process.exitCode=1
   }finally{await browser.close()}
 }
 main().catch(err=>{console.error(err);process.exitCode=1})

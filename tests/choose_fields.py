@@ -22,10 +22,11 @@ for index, task in enumerate(data["tasks"]):
     plans[project] = {}
     modes = ["ordinary", "declarative"]
     for mode in (modes if index == 0 else modes[::-1]):
+        help_text = f"Field help: {json.dumps(data['help'][mode])}. " if data["help"] else ""
         prompt = (
             f"Edit the existing entry for {project}. Choose two field names from "
             f"{json.dumps(data['menus'][mode])}. "
-            f"Field help: {json.dumps(data['help'][mode])}. "
+            f"{help_text}"
             f"First choose the field for this short description recommending the project: {task['text']} "
             "Second choose the field for a link supporting that recommendation. "
             "Preserve the project homepage and the expert's personal advice. "

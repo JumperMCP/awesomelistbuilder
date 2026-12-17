@@ -3,6 +3,17 @@ on:
   push:
     branches: [experiment/form-comparison]
   workflow_dispatch:
+    inputs:
+      model:
+        description: Also run the Qwen field selection trial on CPU
+        required: false
+        type: boolean
+        default: false
+      help_text:
+        description: Add matching field help to both interfaces
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -10,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 14
     env:
-      FIELD_HELP: '1'
+      FIELD_HELP: ${{ inputs.help_text && '1' || '0' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -19,6 +30,7 @@ jobs:
       - run: npx --no-install playwright install --with-deps chromium
       - run: node tests/forms.cjs
       - name: Load CPU inference libraries
+        if: github.event_name == 'push' || inputs.model
         run: |
           py=$(find "$RUNNER_TOOL_CACHE/Python" -path '*/3.12.*/x64/bin/python3.12' -print -quit)
           "${py:-python3}" -m venv "$RUNNER_TEMP/model"
@@ -28,6 +40,8 @@ jobs:
           python -m pip install -q torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -q transformers==4.57.3
       - name: Choose fields from browser menus
+        if: github.event_name == 'push' || inputs.model
         run: python tests/choose_fields.py
       - name: Replay the model choices once
+        if: github.event_name == 'push' || inputs.model
         run: node tests/forms.cjs plans.json
