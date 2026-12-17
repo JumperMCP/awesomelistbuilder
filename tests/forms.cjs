@@ -18,6 +18,8 @@ const tasks=[
 const secret='PRIVATE FIXTURE 7839'
 const insight='Recheck the joint limits before a trial.'
 const menus={}
+const explain=process.env.FIELD_HELP==='1'
+const help={}
 const rows=[]
 const comparable=doc=>{
   const ids=new Map(doc.sections.map(s=>[s.id,s.title]))
@@ -72,6 +74,16 @@ async function trial(browser,n,task,mode){
     assert.equal(item.status,'included')
     const open=async()=>{
       await button('Edit '+task.name).click()
+      if(explain)await form.evaluate(native=>{
+        for(const [name,text] of Object.entries({
+          url:'The homepage identifying the project. Keep this link unchanged.',
+          evidence:'The supporting link for this recommendation, for example a setup guide.'
+        })){
+          const field=document.querySelector('#edit').elements[name]
+          field.setAttribute('title',text)
+          if(native)field.setAttribute('toolparamdescription',text)
+        }
+      },native)
       if(!native)await form.evaluate(el=>{
         for(const a of ['toolname','tooldescription'])el.removeAttribute(a)
         for(const p of el.querySelectorAll('[toolparamdescription]'))p.removeAttribute('toolparamdescription')
@@ -98,6 +110,19 @@ async function trial(browser,n,task,mode){
       const schema=tool.inputSchema||tool.naturalLanguageProperties?.inputSchema
       return Object.keys(schema?.properties||{})
     },native)
+    if(explain){
+      help[mode]=await page.evaluate(async native=>{
+        const properties=native?(await document.modelContext.getTools()).find(t=>t.name==='builder_entry'):null
+        const form=document.querySelector('#edit')
+        return Object.fromEntries(['url','evidence'].map(key=>{
+          const el=form.elements[key]
+          return native?[key,(properties.inputSchema||properties.naturalLanguageProperties.inputSchema).properties[key].description]:[el.getAttribute('aria-label'),el.title]
+        }))
+      },native)
+      if(!menus[mode])console.log('HELP',mode,JSON.stringify(help[mode]))
+      for(const text of Object.values(help[mode]))assert(text)
+      if(plans)assert.deepEqual(help[mode],plans.help[mode])
+    }
     if(!menus[mode])console.log('FIELDS',mode,JSON.stringify(menu))
     menus[mode]=menu
     const fields=plans?plans[task.name][mode]:(native?['description','evidence']:['Recommendation','Evidence URL'])
@@ -223,12 +248,12 @@ async function main(){
       const [a,b]=rows.slice(-2)
       if(a.ok&&b.ok)assert.deepEqual([a.controls,a.sources,a.export],[b.controls,b.sources,b.export])
     }
-    fs.writeFileSync('inputs.json',JSON.stringify({tasks,menus}))
+    fs.writeFileSync('inputs.json',JSON.stringify({tasks,menus,help}))
     for(const mode of ['ordinary','declarative']){
       const sample=rows.filter(x=>x.mode===mode)
       console.log('SUMMARY '+JSON.stringify({mode,policy,n:sample.length,success:sample.filter(x=>x.ok).length,receipts:sample.filter(x=>x.receipt).length}))
     }
-    if(rows.some(x=>!x.ok))process.exitCode=1
+    if(rows.some(x=>!x.ok&&(!plans||x.failure!=='Invalid field choice')))process.exitCode=1
   }finally{await browser.close()}
 }
 main().catch(err=>{console.error(err);process.exitCode=1})

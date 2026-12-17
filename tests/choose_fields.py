@@ -1,15 +1,13 @@
 """One fresh, greedy field-selection turn per task and arm. Only public fixtures."""
 import json
-import os
 from pathlib import Path
 
 import torch
 import transformers
-from huggingface_hub import model_info
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 model_id = "Qwen/Qwen2.5-1.5B-Instruct"
-rev = os.environ.get("MODEL_REVISION") or model_info(model_id).sha
+rev = "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
 print("MODEL", model_id, rev, torch.__version__, transformers.__version__, flush=True)
 torch.set_num_threads(4)
 tokenizer = AutoTokenizer.from_pretrained(model_id, revision=rev, trust_remote_code=False)
@@ -18,7 +16,7 @@ model = AutoModelForCausalLM.from_pretrained(
     torch_dtype=torch.float32,
 ).eval()
 data = json.loads(Path("inputs.json").read_text())
-plans = {"menus": data["menus"]}
+plans = {"menus": data["menus"], "help": data["help"]}
 for index, task in enumerate(data["tasks"]):
     project = task["name"]
     plans[project] = {}
@@ -27,6 +25,7 @@ for index, task in enumerate(data["tasks"]):
         prompt = (
             f"Edit the existing entry for {project}. Choose two field names from "
             f"{json.dumps(data['menus'][mode])}. "
+            f"Field help: {json.dumps(data['help'][mode])}. "
             f"First choose the field for this short description recommending the project: {task['text']} "
             "Second choose the field for a link supporting that recommendation. "
             "Preserve the project homepage and the expert's personal advice. "
