@@ -1,5 +1,5 @@
 """One fresh, greedy field-selection turn per task and arm. Only public fixtures."""
-import json, sys
+import json, sys, os
 from pathlib import Path
 
 import torch
@@ -8,6 +8,10 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 model_id = "Qwen/Qwen2.5-1.5B-Instruct"
 rev = "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+if os.environ.get('AUDIT_MODEL') == '3B':
+    from huggingface_hub import model_info
+    model_id = "Qwen/Qwen2.5-3B-Instruct"
+    rev = model_info(model_id).sha
 print("MODEL", model_id, rev, torch.__version__, transformers.__version__, flush=True)
 torch.set_num_threads(4)
 torch.set_num_interop_threads(1)
