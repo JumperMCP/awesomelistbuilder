@@ -152,7 +152,7 @@ async function main(){
       await page.route('**/*',route=>{
         if(route.request().url()===origin+'/save'){
           body=Object.fromEntries(new URLSearchParams(route.request().postData()))
-          return route.fulfill({status:204})
+          return route.fulfill({status:200,contentType:'text/html',body:'<p>Fixture received</p>'})
         }
         if(route.request().url()!==origin+'/')return route.abort()
         return route.fulfill({contentType:'text/html',body:`<form method="post" action="/save" toolname="propose_links" tooldescription="Prepare two links for review">
@@ -167,17 +167,31 @@ async function main(){
             }
           })</script>`})
       })
-      await page.goto(origin)
-      const keys=await page.evaluate(async()=>{
-        const t=(await document.modelContext.getTools()).find(x=>x.name==='propose_links')
-        return Object.keys((t.inputSchema||t.naturalLanguageProperties.inputSchema).properties)
-      })
-      assert(keys.includes('project_url')&&keys.includes('evidence_url'))
-      await page.getByLabel('Homepage').fill(entries[3].home)
-      await page.getByLabel('Evidence').fill(entries[3].proof)
-      await Promise.all([page.waitForResponse(origin+'/save'),page.getByRole('button',{name:'Apply'}).click()])
-      assert.deepEqual(body,{'ctl00$Main$site':entries[3].home,vendor_proof:entries[3].proof,revision:'7'})
-      console.log('WIRE',JSON.stringify({keys,body}))
+      for(const driver of ['manual','native']){
+        body=null
+        await page.goto(origin)
+        const keys=await page.evaluate(async()=>{
+          const t=(await document.modelContext.getTools()).find(x=>x.name==='propose_links')
+          return Object.keys((t.inputSchema||t.naturalLanguageProperties.inputSchema).properties)
+        })
+        assert(keys.includes('project_url')&&keys.includes('evidence_url'))
+        if(driver==='manual'){
+          await page.getByLabel('Homepage').fill(entries[3].home)
+          await page.getByLabel('Evidence').fill(entries[3].proof)
+        }else{
+          await page.evaluate(async links=>{
+            const mc=document.modelContext
+            const tool=(await mc.getTools()).find(x=>x.name==='propose_links')
+            window.action=mc.executeTool(tool,links).catch(()=>null)
+          },{project_url:entries[3].home,evidence_url:entries[3].proof})
+          await page.waitForFunction(home=>document.forms[0].elements.project_url.value===home,entries[3].home)
+          assert.equal(await page.getByLabel('Evidence').inputValue(),entries[3].proof)
+          assert.equal(body,null)
+        }
+        await Promise.all([page.waitForResponse(origin+'/save'),page.getByRole('button',{name:'Apply'}).click()])
+        assert.deepEqual(body,{'ctl00$Main$site':entries[3].home,vendor_proof:entries[3].proof,revision:'7'})
+        console.log('WIRE',JSON.stringify({driver,keys,body}))
+      }
       await page.close()
       for(const i of entries.keys())await trial(browser,i,null)
       fs.writeFileSync('audit-input.json',JSON.stringify(captures))
