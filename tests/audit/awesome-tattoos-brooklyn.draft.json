@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "id": "a168e7e3a44d84e53",
+  "rev": 1,
+  "brief": "Help someone in Brooklyn figure out whether to walk in or call ahead. Give each studio a link to its own walk-in policy.",
+  "title": "Awesome Tattoos Brooklyn",
+  "intro": "Have time for a tattoo today? These two Brooklyn studios explain how to check availability. Select a studio to explore its work or Evidence to read its policy.",
+  "audience": "People considering a walk-in tattoo in Brooklyn",
+  "eligibility": "Brooklyn studios that explain their own walk-in arrangements online.",
+  "cadence": "Verify each studio’s FAQ before the next edition.",
+  "exclusions": "",
+  "publisher": "",
+  "homepage": "",
+  "contact": "",
+  "license": "All rights reserved",
+  "contribution": "Suggest a Brooklyn studio with a link to its walk-in policy.",
+  "address": "",
+  "sections": [
+    {
+      "id": "a6e21beda9ebd40f1",
+      "title": "Walk in or call ahead?",
+      "rule": "Include a link to the studio’s own walk-in policy."
+    }
+  ],
+  "items": [
+    {
+      "id": "aa15a75b176f74392",
+      "name": "Greenpoint Tattoo Co",
+      "url": "https://www.greenpointtattoo.com/",
+      "description": "Greenpoint. The studio takes walk-ins in order of arrival.",
+      "section": "a6e21beda9ebd40f1",
+      "origin": "The Expert",
+      "status": "included",
+      "refs": [],
+      "evidence": "https://www.greenpointtattoo.com/faqs",
+      "insight": "",
+      "reason": "",
+      "revisit": "",
+      "date": "2026-12-17",
+      "seed": true,
+      "manual": [
+        "name",
+        "url",
+        "description",
+        "evidence"
+      ]
+    },
+    {
+      "id": "a15ca4b3b918c4e85",
+      "name": "Electric Lotus Tattoo",
+      "url": "https://www.electriclotustattoo.com/",
+      "description": "Park Slope. The studio suggests calling or emailing to check for an opening.",
+      "section": "a6e21beda9ebd40f1",
+      "origin": "The Expert",
+      "status": "included",
+      "refs": [],
+      "evidence": "https://www.electriclotustattoo.com/faq",
+      "insight": "",
+      "reason": "",
+      "revisit": "",
+      "date": "2026-12-17",
+      "seed": true,
+      "manual": [
+        "name",
+        "url",
+        "description",
+        "evidence"
+      ]
+    }
+  ],
+  "ignored": [],
+  "citations": [],
+  "audit": [],
+  "indexDate": "2026-12-17",
+  "history": [],
+  "checks": {}
+}

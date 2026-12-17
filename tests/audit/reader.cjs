@@ -34,6 +34,25 @@ async function trial(browser,index,plan,swap=false){
     await page.goto(origin)
     await page.waitForFunction(async()=> (await document.modelContext.getTools()).some(x=>x.name==='builder_sources'))
 
+    if(index===3&&!plan&&!swap){
+      await button('Open draft').click()
+      const [chooser]=await Promise.all([page.waitForEvent('filechooser'),button('Open a draft file').click()])
+      await chooser.setFiles(path.join(__dirname,'awesome-tattoos-brooklyn.draft.json'))
+      await button('Edit '+x.name).waitFor()
+      await button('Preview').click()
+      for(const studio of entries.filter(t=>t.topic==='brooklyn')){
+        const li=page.locator('#reader li').filter({hasText:studio.name})
+        assert.equal(await li.getByRole('link',{name:studio.name,exact:true}).getAttribute('href'),studio.home)
+        assert.equal(await li.getByRole('link',{name:'Evidence',exact:true}).getAttribute('href'),studio.proof)
+      }
+      const search=page.locator('#reader input[type=search]')
+      await search.fill('park slope')
+      assert.equal(await page.locator('#reader li:visible').count(),1)
+      assert.match(await page.locator('#reader li:visible').innerText(),/Electric Lotus/)
+      console.log('IMPORT',JSON.stringify({count:2,query:'park slope',match:'Electric Lotus Tattoo'}))
+      await button('Exit preview').click()
+      await page.reload()
+    }
     if(x.topic==='brooklyn'){
       await button('New list').click()
       await page.getByLabel('Publication title').fill('Awesome Tattoos Brooklyn')
