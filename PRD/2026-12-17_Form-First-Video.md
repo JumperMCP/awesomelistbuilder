@@ -30,6 +30,10 @@ A customer already has the information somewhere. A form owner needs complete, c
 
 Use the supplier shot after a working rehearsal with test data. Until then use a clearly illustrated example, or stay with the actual robotics guide. A brief return to onboarding or grant applications can replace the quote. Keep one concrete ending.
 
+## The comparison shot
+
+In the [paired test](2026-12-17_Form-Comparison.md), both methods delivered the same guide. Let the ordinary automation work. At 82–94 seconds use a matching crop of Project details. The same revision position reads **Edited by you** for ordinary input and **Agent proposal reviewed** for a browser proposal in the Builder. Keep the visible correction in both takes. Use X-Ray as the lead-in, with the submit handler and receipt available in the companion capture. A history label tells us how the edit came in. It cannot establish who wrote every word.
+
 ## Direction and assets
 
 - Keep the first 30 seconds free of technology terms. Let the repeated work establish the joke. “Feel like you’d rather do your taxes? Watch this.” is an optional alternate take after the pullback. Test it against silence.

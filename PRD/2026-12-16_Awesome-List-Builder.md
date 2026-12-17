@@ -397,6 +397,10 @@ Close with a business question. “If an agent prepared a supplier quote and you
 
 ### Controlled form comparison
 
+**[17 December results](2026-12-17_Form-Comparison.md)** · Eight paired browser trials yielded equivalent public records. On reopening, the same Builder showed **Edited by you** for ordinary input and **Agent proposal reviewed** after a declarative call. Film the pending proposal, the response, the independent read and the history. Keep the ordinary success in the story. These tests establish submission behavior. The participant and autonomous workflow studies remain open.
+
+**Field naming test.** In the small Qwen probe, the ordinary labels worked on both projects. The parameter menu led to a homepage mix-up and formatting errors. Adding the same URL explanations to both interfaces left the ambiguity unresolved. Next, compare `project_url` and `evidence_url` with the current `url` and `evidence` on fresh projects. Use schema-constrained output on both sides and measure routing separately from formatting. Preserve the existing contract while evaluating compatibility.
+
 Keep imperative research and draft reads enabled in both arms. Use the same browser build, project files, frozen index, viewport, input, model or policy, time budget, editor, submission and readback. In the ordinary arm remove the entry form’s declarative metadata and verify the tool is absent. Allow ordinary browser interaction by accessible name, including batched automation. In the other arm discover the actual browser tool, supply the equivalent values and wait for the Expert. Run in fresh contexts with alternating order.
 
 Give the agent a recommendation and evidence to enter. Make a person change the evidence before approval. Capture proposed field accuracy, preapproval state, prompt and retry counts, time to editable handoff, time to corrected readback, saved revision and normalized public export. Check that the Expert’s words survive reload and a second pass, and that private rationale stays private. A silently lost correction, unauthorized submission or private export fails the trial. Score both arms against the expected record as well as each other.

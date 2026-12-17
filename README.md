@@ -2,7 +2,7 @@
 
 [Open Awesome List Builder](https://jumpermcp.github.io/awesomelistbuilder/) · [Read the robotics list](https://jumpermcp.github.io/webmcplet/robotics/) · [WebMCPlet](https://jumpermcp.dev/webmcplet/)
 
-[Product requirements](PRD/2026-12-16_Awesome-List-Builder.md) · [Form-first video](PRD/2026-12-17_Form-First-Video.md)
+[Product requirements](PRD/2026-12-16_Awesome-List-Builder.md) · [Form-first video](PRD/2026-12-17_Form-First-Video.md) · [Ordinary and declarative forms compared](PRD/2026-12-17_Form-Comparison.md)
 
 **Writing an Awesome List takes a prompt.** Then comes the paperwork. Which projects still work? What does each link actually prove? If someone wants to put a robot on a factory floor, which guides will get them past the simulator?
 

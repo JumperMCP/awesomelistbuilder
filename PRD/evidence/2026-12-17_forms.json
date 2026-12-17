@@ -1,0 +1,943 @@
+{
+  "browser": {
+    "commit": "ae5706eb33615b16cec75c68abdcf7f31fd911d1",
+    "run": "https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50067529862",
+    "environment": "156.0.8078.4 1.64.0 6daecff7da4d769b13bd17937f073108b35680a75fd4b5a8596a6fe105e0a025",
+    "menus": [
+      "ordinary [\"Project\",\"Section\",\"Project URL\",\"Recommendation\",\"Evidence URL\",\"Expert insight\",\"Decision\\nIncluded\\nNeeds review\\nExcluded\\nDeferred\"]",
+      "declarative [\"name\",\"section\",\"url\",\"description\",\"evidence\",\"status\",\"reason\",\"revisit\"]"
+    ],
+    "choices": [],
+    "metrics": {
+      "fixed-ordinary": {
+        "n": 8,
+        "proposal": 8,
+        "pending": 8,
+        "corrected": 8,
+        "marker": 0,
+        "receipt": 0,
+        "reopened": 8,
+        "revised": 8,
+        "ok": 8,
+        "handoffMs": 16.5,
+        "readbackMs": 50.5
+      },
+      "fixed-declarative": {
+        "n": 8,
+        "proposal": 8,
+        "pending": 8,
+        "corrected": 8,
+        "marker": 8,
+        "receipt": 8,
+        "reopened": 8,
+        "revised": 8,
+        "ok": 8,
+        "handoffMs": 27,
+        "readbackMs": 48
+      }
+    },
+    "trials": [
+      {
+        "n": 1,
+        "project": "Gazebo",
+        "mode": "ordinary",
+        "policy": "fixed",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "Recommendation",
+          "Evidence URL"
+        ],
+        "handoffMs": 17,
+        "proposal": true,
+        "marker": false,
+        "pending": true,
+        "readbackMs": 61,
+        "submissions": [
+          false
+        ],
+        "corrected": true,
+        "receipt": false,
+        "reopened": true,
+        "history": "Edited by you",
+        "revised": true,
+        "export": "9d1fae2058abd02afd574d704776be231043f50df963734661d3472c44c30652",
+        "ok": true
+      },
+      {
+        "n": 1,
+        "project": "Gazebo",
+        "mode": "declarative",
+        "policy": "fixed",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "description",
+          "evidence"
+        ],
+        "handoffMs": 29,
+        "proposal": true,
+        "marker": true,
+        "pending": true,
+        "readbackMs": 47,
+        "submissions": [
+          true
+        ],
+        "corrected": true,
+        "receipt": true,
+        "reopened": true,
+        "history": "Agent proposal reviewed",
+        "revised": true,
+        "export": "9d1fae2058abd02afd574d704776be231043f50df963734661d3472c44c30652",
+        "ok": true
+      },
+      {
+        "n": 1,
+        "project": "Franka ROS 2",
+        "mode": "declarative",
+        "policy": "fixed",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "description",
+          "evidence"
+        ],
+        "handoffMs": 27,
+        "proposal": true,
+        "marker": true,
+        "pending": true,
+        "readbackMs": 49,
+        "submissions": [
+          true
+        ],
+        "corrected": true,
+        "receipt": true,
+        "reopened": true,
+        "history": "Agent proposal reviewed",
+        "revised": true,
+        "export": "4f722b9a33395356674b23880769e27e81311dcdeabe9412dfdcd27ca8b7093c",
+        "ok": true
+      },
+      {
+        "n": 1,
+        "project": "Franka ROS 2",
+        "mode": "ordinary",
+        "policy": "fixed",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "Recommendation",
+          "Evidence URL"
+        ],
+        "handoffMs": 13,
+        "proposal": true,
+        "marker": false,
+        "pending": true,
+        "readbackMs": 47,
+        "submissions": [
+          false
+        ],
+        "corrected": true,
+        "receipt": false,
+        "reopened": true,
+        "history": "Edited by you",
+        "revised": true,
+        "export": "4f722b9a33395356674b23880769e27e81311dcdeabe9412dfdcd27ca8b7093c",
+        "ok": true
+      },
+      {
+        "n": 2,
+        "project": "Gazebo",
+        "mode": "declarative",
+        "policy": "fixed",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "description",
+          "evidence"
+        ],
+        "handoffMs": 11,
+        "proposal": true,
+        "marker": true,
+        "pending": true,
+        "readbackMs": 48,
+        "submissions": [
+          true
+        ],
+        "corrected": true,
+        "receipt": true,
+        "reopened": true,
+        "history": "Agent proposal reviewed",
+        "revised": true,
+        "export": "9d1fae2058abd02afd574d704776be231043f50df963734661d3472c44c30652",
+        "ok": true
+      },
+      {
+        "n": 2,
+        "project": "Gazebo",
+        "mode": "ordinary",
+        "policy": "fixed",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "Recommendation",
+          "Evidence URL"
+        ],
+        "handoffMs": 24,
+        "proposal": true,
+        "marker": false,
+        "pending": true,
+        "readbackMs": 46,
+        "submissions": [
+          false
+        ],
+        "corrected": true,
+        "receipt": false,
+        "reopened": true,
+        "history": "Edited by you",
+        "revised": true,
+        "export": "9d1fae2058abd02afd574d704776be231043f50df963734661d3472c44c30652",
+        "ok": true
+      },
+      {
+        "n": 2,
+        "project": "Franka ROS 2",
+        "mode": "ordinary",
+        "policy": "fixed",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "Recommendation",
+          "Evidence URL"
+        ],
+        "handoffMs": 15,
+        "proposal": true,
+        "marker": false,
+        "pending": true,
+        "readbackMs": 57,
+        "submissions": [
+          false
+        ],
+        "corrected": true,
+        "receipt": false,
+        "reopened": true,
+        "history": "Edited by you",
+        "revised": true,
+        "export": "4f722b9a33395356674b23880769e27e81311dcdeabe9412dfdcd27ca8b7093c",
+        "ok": true
+      },
+      {
+        "n": 2,
+        "project": "Franka ROS 2",
+        "mode": "declarative",
+        "policy": "fixed",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "description",
+          "evidence"
+        ],
+        "handoffMs": 27,
+        "proposal": true,
+        "marker": true,
+        "pending": true,
+        "readbackMs": 48,
+        "submissions": [
+          true
+        ],
+        "corrected": true,
+        "receipt": true,
+        "reopened": true,
+        "history": "Agent proposal reviewed",
+        "revised": true,
+        "export": "4f722b9a33395356674b23880769e27e81311dcdeabe9412dfdcd27ca8b7093c",
+        "ok": true
+      },
+      {
+        "n": 3,
+        "project": "Gazebo",
+        "mode": "ordinary",
+        "policy": "fixed",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "Recommendation",
+          "Evidence URL"
+        ],
+        "handoffMs": 11,
+        "proposal": true,
+        "marker": false,
+        "pending": true,
+        "readbackMs": 56,
+        "submissions": [
+          false
+        ],
+        "corrected": true,
+        "receipt": false,
+        "reopened": true,
+        "history": "Edited by you",
+        "revised": true,
+        "export": "9d1fae2058abd02afd574d704776be231043f50df963734661d3472c44c30652",
+        "ok": true
+      },
+      {
+        "n": 3,
+        "project": "Gazebo",
+        "mode": "declarative",
+        "policy": "fixed",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "description",
+          "evidence"
+        ],
+        "handoffMs": 27,
+        "proposal": true,
+        "marker": true,
+        "pending": true,
+        "readbackMs": 48,
+        "submissions": [
+          true
+        ],
+        "corrected": true,
+        "receipt": true,
+        "reopened": true,
+        "history": "Agent proposal reviewed",
+        "revised": true,
+        "export": "9d1fae2058abd02afd574d704776be231043f50df963734661d3472c44c30652",
+        "ok": true
+      },
+      {
+        "n": 3,
+        "project": "Franka ROS 2",
+        "mode": "declarative",
+        "policy": "fixed",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "description",
+          "evidence"
+        ],
+        "handoffMs": 27,
+        "proposal": true,
+        "marker": true,
+        "pending": true,
+        "readbackMs": 47,
+        "submissions": [
+          true
+        ],
+        "corrected": true,
+        "receipt": true,
+        "reopened": true,
+        "history": "Agent proposal reviewed",
+        "revised": true,
+        "export": "4f722b9a33395356674b23880769e27e81311dcdeabe9412dfdcd27ca8b7093c",
+        "ok": true
+      },
+      {
+        "n": 3,
+        "project": "Franka ROS 2",
+        "mode": "ordinary",
+        "policy": "fixed",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "Recommendation",
+          "Evidence URL"
+        ],
+        "handoffMs": 16,
+        "proposal": true,
+        "marker": false,
+        "pending": true,
+        "readbackMs": 50,
+        "submissions": [
+          false
+        ],
+        "corrected": true,
+        "receipt": false,
+        "reopened": true,
+        "history": "Edited by you",
+        "revised": true,
+        "export": "4f722b9a33395356674b23880769e27e81311dcdeabe9412dfdcd27ca8b7093c",
+        "ok": true
+      },
+      {
+        "n": 4,
+        "project": "Gazebo",
+        "mode": "declarative",
+        "policy": "fixed",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "description",
+          "evidence"
+        ],
+        "handoffMs": 26,
+        "proposal": true,
+        "marker": true,
+        "pending": true,
+        "readbackMs": 48,
+        "submissions": [
+          true
+        ],
+        "corrected": true,
+        "receipt": true,
+        "reopened": true,
+        "history": "Agent proposal reviewed",
+        "revised": true,
+        "export": "9d1fae2058abd02afd574d704776be231043f50df963734661d3472c44c30652",
+        "ok": true
+      },
+      {
+        "n": 4,
+        "project": "Gazebo",
+        "mode": "ordinary",
+        "policy": "fixed",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "Recommendation",
+          "Evidence URL"
+        ],
+        "handoffMs": 18,
+        "proposal": true,
+        "marker": false,
+        "pending": true,
+        "readbackMs": 46,
+        "submissions": [
+          false
+        ],
+        "corrected": true,
+        "receipt": false,
+        "reopened": true,
+        "history": "Edited by you",
+        "revised": true,
+        "export": "9d1fae2058abd02afd574d704776be231043f50df963734661d3472c44c30652",
+        "ok": true
+      },
+      {
+        "n": 4,
+        "project": "Franka ROS 2",
+        "mode": "ordinary",
+        "policy": "fixed",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "Recommendation",
+          "Evidence URL"
+        ],
+        "handoffMs": 18,
+        "proposal": true,
+        "marker": false,
+        "pending": true,
+        "readbackMs": 51,
+        "submissions": [
+          false
+        ],
+        "corrected": true,
+        "receipt": false,
+        "reopened": true,
+        "history": "Edited by you",
+        "revised": true,
+        "export": "4f722b9a33395356674b23880769e27e81311dcdeabe9412dfdcd27ca8b7093c",
+        "ok": true
+      },
+      {
+        "n": 4,
+        "project": "Franka ROS 2",
+        "mode": "declarative",
+        "policy": "fixed",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "description",
+          "evidence"
+        ],
+        "handoffMs": 27,
+        "proposal": true,
+        "marker": true,
+        "pending": true,
+        "readbackMs": 45,
+        "submissions": [
+          true
+        ],
+        "corrected": true,
+        "receipt": true,
+        "reopened": true,
+        "history": "Agent proposal reviewed",
+        "revised": true,
+        "export": "4f722b9a33395356674b23880769e27e81311dcdeabe9412dfdcd27ca8b7093c",
+        "ok": true
+      }
+    ]
+  },
+  "modelTrial": {
+    "commit": "1870bbc4de49cb799ce0ec49f6d3ebf222afd76d",
+    "run": "https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50067377301",
+    "environment": "156.0.8078.4 1.64.0 6daecff7da4d769b13bd17937f073108b35680a75fd4b5a8596a6fe105e0a025",
+    "menus": [
+      "ordinary [\"Project\",\"Section\",\"Project URL\",\"Recommendation\",\"Evidence URL\",\"Expert insight\",\"Decision\\nIncluded\\nNeeds review\\nExcluded\\nDeferred\"]",
+      "declarative [\"name\",\"section\",\"url\",\"description\",\"evidence\",\"status\",\"reason\",\"revisit\"]"
+    ],
+    "model": "Qwen/Qwen2.5-1.5B-Instruct 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 2.9.1+cpu 4.57.3",
+    "choices": [
+      {
+        "project": "Gazebo",
+        "mode": "ordinary",
+        "raw": "[\"Recommendation\", \"Evidence URL\"]",
+        "tokens": 135,
+        "generated": 9
+      },
+      {
+        "project": "Gazebo",
+        "mode": "declarative",
+        "raw": "```json\n[\"description\", \"url\"]\n```",
+        "tokens": 126,
+        "generated": 11
+      },
+      {
+        "project": "Franka ROS 2",
+        "mode": "declarative",
+        "raw": "```json\n[\"description\", \"evidence\"]\n```",
+        "tokens": 129,
+        "generated": 12
+      },
+      {
+        "project": "Franka ROS 2",
+        "mode": "ordinary",
+        "raw": "[\"Recommendation\", \"Evidence URL\"]",
+        "tokens": 138,
+        "generated": 9
+      }
+    ],
+    "metrics": {
+      "model-ordinary": {
+        "n": 2,
+        "proposal": 2,
+        "pending": 2,
+        "corrected": 2,
+        "marker": 0,
+        "receipt": 0,
+        "reopened": 2,
+        "revised": 2,
+        "ok": 2,
+        "handoffMs": 13.5,
+        "readbackMs": 48.5
+      },
+      "model-declarative": {
+        "n": 2,
+        "proposal": 0,
+        "pending": 0,
+        "corrected": 0,
+        "marker": 0,
+        "receipt": 0,
+        "reopened": 0,
+        "revised": 0,
+        "ok": 0,
+        "handoffMs": null,
+        "readbackMs": null
+      }
+    },
+    "trials": [
+      {
+        "n": 1,
+        "project": "Gazebo",
+        "mode": "ordinary",
+        "policy": "model",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "Recommendation",
+          "Evidence URL"
+        ],
+        "handoffMs": 13,
+        "proposal": true,
+        "marker": false,
+        "pending": true,
+        "readbackMs": 47,
+        "submissions": [
+          false
+        ],
+        "corrected": true,
+        "receipt": false,
+        "reopened": true,
+        "revised": true,
+        "export": "9d1fae2058abd02afd574d704776be231043f50df963734661d3472c44c30652",
+        "ok": true
+      },
+      {
+        "n": 1,
+        "project": "Gazebo",
+        "mode": "declarative",
+        "policy": "model",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": null,
+        "ok": false,
+        "failure": "Invalid field choice"
+      },
+      {
+        "n": 1,
+        "project": "Franka ROS 2",
+        "mode": "declarative",
+        "policy": "model",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": null,
+        "ok": false,
+        "failure": "Invalid field choice"
+      },
+      {
+        "n": 1,
+        "project": "Franka ROS 2",
+        "mode": "ordinary",
+        "policy": "model",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "Recommendation",
+          "Evidence URL"
+        ],
+        "handoffMs": 14,
+        "proposal": true,
+        "marker": false,
+        "pending": true,
+        "readbackMs": 50,
+        "submissions": [
+          false
+        ],
+        "corrected": true,
+        "receipt": false,
+        "reopened": true,
+        "revised": true,
+        "export": "4f722b9a33395356674b23880769e27e81311dcdeabe9412dfdcd27ca8b7093c",
+        "ok": true
+      }
+    ]
+  },
+  "withHelp": {
+    "commit": "8713c6be410a22a78c21ccbc24bbc11a9a77c9b1",
+    "run": "https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50067878756",
+    "environment": "156.0.8078.4 1.64.0 6daecff7da4d769b13bd17937f073108b35680a75fd4b5a8596a6fe105e0a025",
+    "menus": [
+      "ordinary [\"Project\",\"Section\",\"Project URL\",\"Recommendation\",\"Evidence URL\",\"Expert insight\",\"Decision\\nIncluded\\nNeeds review\\nExcluded\\nDeferred\"]",
+      "declarative [\"name\",\"section\",\"url\",\"description\",\"evidence\",\"status\",\"reason\",\"revisit\"]"
+    ],
+    "model": "Qwen/Qwen2.5-1.5B-Instruct 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 2.9.1+cpu 4.57.3",
+    "choices": [
+      {
+        "project": "Gazebo",
+        "mode": "ordinary",
+        "raw": "[\"Recommendation\", \"Evidence URL\"]",
+        "tokens": 173,
+        "generated": 9
+      },
+      {
+        "project": "Gazebo",
+        "mode": "declarative",
+        "raw": "```json\n[\"description\", \"url\"]\n```",
+        "tokens": 163,
+        "generated": 11
+      },
+      {
+        "project": "Franka ROS 2",
+        "mode": "declarative",
+        "raw": "```json\n[\"description\", \"url\"]\n```",
+        "tokens": 166,
+        "generated": 11
+      },
+      {
+        "project": "Franka ROS 2",
+        "mode": "ordinary",
+        "raw": "[\"Recommendation\", \"Evidence URL\"]",
+        "tokens": 176,
+        "generated": 9
+      }
+    ],
+    "metrics": {
+      "model-ordinary": {
+        "n": 2,
+        "proposal": 2,
+        "pending": 2,
+        "corrected": 2,
+        "marker": 0,
+        "receipt": 0,
+        "reopened": 2,
+        "revised": 2,
+        "ok": 2,
+        "handoffMs": 16,
+        "readbackMs": 46
+      },
+      "model-declarative": {
+        "n": 2,
+        "proposal": 0,
+        "pending": 0,
+        "corrected": 0,
+        "marker": 0,
+        "receipt": 0,
+        "reopened": 0,
+        "revised": 0,
+        "ok": 0,
+        "handoffMs": null,
+        "readbackMs": null
+      }
+    },
+    "trials": [
+      {
+        "n": 1,
+        "project": "Gazebo",
+        "mode": "ordinary",
+        "policy": "model",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "Recommendation",
+          "Evidence URL"
+        ],
+        "handoffMs": 18,
+        "proposal": true,
+        "marker": false,
+        "pending": true,
+        "readbackMs": 47,
+        "submissions": [
+          false
+        ],
+        "corrected": true,
+        "receipt": false,
+        "reopened": true,
+        "history": "Edited by you",
+        "revised": true,
+        "export": "9d1fae2058abd02afd574d704776be231043f50df963734661d3472c44c30652",
+        "ok": true
+      },
+      {
+        "n": 1,
+        "project": "Gazebo",
+        "mode": "declarative",
+        "policy": "model",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": null,
+        "ok": false,
+        "failure": "Invalid field choice"
+      },
+      {
+        "n": 1,
+        "project": "Franka ROS 2",
+        "mode": "declarative",
+        "policy": "model",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": null,
+        "ok": false,
+        "failure": "Invalid field choice"
+      },
+      {
+        "n": 1,
+        "project": "Franka ROS 2",
+        "mode": "ordinary",
+        "policy": "model",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "Recommendation",
+          "Evidence URL"
+        ],
+        "handoffMs": 14,
+        "proposal": true,
+        "marker": false,
+        "pending": true,
+        "readbackMs": 45,
+        "submissions": [
+          false
+        ],
+        "corrected": true,
+        "receipt": false,
+        "reopened": true,
+        "history": "Edited by you",
+        "revised": true,
+        "export": "4f722b9a33395356674b23880769e27e81311dcdeabe9412dfdcd27ca8b7093c",
+        "ok": true
+      }
+    ],
+    "help": [
+      "ordinary {\"Project URL\":\"The homepage identifying the project. Keep this link unchanged.\",\"Evidence URL\":\"The supporting link for this recommendation, for example a setup guide.\"}",
+      "declarative {\"url\":\"The homepage identifying the project. Keep this link unchanged.\",\"evidence\":\"The supporting link for this recommendation, for example a setup guide.\"}"
+    ]
+  },
+  "reproduction": {
+    "commit": "aa8d6bc3acd8ada99b41262fc9ded22585d38070",
+    "run": "https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50068014071",
+    "environment": "156.0.8078.4 1.64.0 6daecff7da4d769b13bd17937f073108b35680a75fd4b5a8596a6fe105e0a025",
+    "menus": [
+      "ordinary [\"Project\",\"Section\",\"Project URL\",\"Recommendation\",\"Evidence URL\",\"Expert insight\",\"Decision\\nIncluded\\nNeeds review\\nExcluded\\nDeferred\"]",
+      "declarative [\"name\",\"section\",\"url\",\"description\",\"evidence\",\"status\",\"reason\",\"revisit\"]"
+    ],
+    "model": "Qwen/Qwen2.5-1.5B-Instruct 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 2.9.1+cpu 4.57.3",
+    "choices": [
+      {
+        "project": "Gazebo",
+        "mode": "ordinary",
+        "raw": "[\"Recommendation\", \"Evidence URL\"]",
+        "tokens": 135,
+        "generated": 9
+      },
+      {
+        "project": "Gazebo",
+        "mode": "declarative",
+        "raw": "```json\n[\"description\", \"url\"]\n```",
+        "tokens": 126,
+        "generated": 11
+      },
+      {
+        "project": "Franka ROS 2",
+        "mode": "declarative",
+        "raw": "```json\n[\"description\", \"evidence\"]\n```",
+        "tokens": 129,
+        "generated": 12
+      },
+      {
+        "project": "Franka ROS 2",
+        "mode": "ordinary",
+        "raw": "[\"Recommendation\", \"Evidence URL\"]",
+        "tokens": 138,
+        "generated": 9
+      }
+    ],
+    "metrics": {
+      "model-ordinary": {
+        "n": 2,
+        "proposal": 2,
+        "pending": 2,
+        "corrected": 2,
+        "marker": 0,
+        "receipt": 0,
+        "reopened": 2,
+        "revised": 2,
+        "ok": 2,
+        "handoffMs": 18.5,
+        "readbackMs": 49.5
+      },
+      "model-declarative": {
+        "n": 2,
+        "proposal": 0,
+        "pending": 0,
+        "corrected": 0,
+        "marker": 0,
+        "receipt": 0,
+        "reopened": 0,
+        "revised": 0,
+        "ok": 0,
+        "handoffMs": null,
+        "readbackMs": null
+      }
+    },
+    "trials": [
+      {
+        "n": 1,
+        "project": "Gazebo",
+        "mode": "ordinary",
+        "policy": "model",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "Recommendation",
+          "Evidence URL"
+        ],
+        "handoffMs": 20,
+        "proposal": true,
+        "marker": false,
+        "pending": true,
+        "readbackMs": 52,
+        "submissions": [
+          false
+        ],
+        "corrected": true,
+        "receipt": false,
+        "reopened": true,
+        "history": "Edited by you",
+        "revised": true,
+        "export": "9d1fae2058abd02afd574d704776be231043f50df963734661d3472c44c30652",
+        "ok": true
+      },
+      {
+        "n": 1,
+        "project": "Gazebo",
+        "mode": "declarative",
+        "policy": "model",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": null,
+        "ok": false,
+        "failure": "Invalid field choice"
+      },
+      {
+        "n": 1,
+        "project": "Franka ROS 2",
+        "mode": "declarative",
+        "policy": "model",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": null,
+        "ok": false,
+        "failure": "Invalid field choice"
+      },
+      {
+        "n": 1,
+        "project": "Franka ROS 2",
+        "mode": "ordinary",
+        "policy": "model",
+        "attempts": 1,
+        "sources": 9,
+        "controls": "86a755fee2",
+        "fields": [
+          "Recommendation",
+          "Evidence URL"
+        ],
+        "handoffMs": 17,
+        "proposal": true,
+        "marker": false,
+        "pending": true,
+        "readbackMs": 47,
+        "submissions": [
+          false
+        ],
+        "corrected": true,
+        "receipt": false,
+        "reopened": true,
+        "history": "Edited by you",
+        "revised": true,
+        "export": "4f722b9a33395356674b23880769e27e81311dcdeabe9412dfdcd27ca8b7093c",
+        "ok": true
+      }
+    ],
+    "help": []
+  }
+}
