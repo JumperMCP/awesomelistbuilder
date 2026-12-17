@@ -1,7 +1,7 @@
 name: Awesome List Builder
 on:
   push:
-    branches: [main, builder/second-edition]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -17,9 +17,8 @@ jobs:
       - run: node --test tests/*.test.mjs
       - run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - run: npm ci --ignore-scripts
-      # Both browser suites launch the bundled headless shell on ubuntu-latest.
+      # The browser suites launch the bundled headless shell on ubuntu-latest.
       - run: npx --no-install playwright install --only-shell chromium
       - run: node tests/edition.cjs
       - run: node tests/native.cjs
       - run: node tests/audit/narrow.cjs
-      - run: node tests/live.cjs

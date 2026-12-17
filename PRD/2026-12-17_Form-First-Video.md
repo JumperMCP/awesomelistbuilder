@@ -8,6 +8,16 @@ Give the audience time to recognize the job. Copying a project URL takes a momen
 
 This film starts with the paperwork. Keep the existing 75-second robotics walkthrough as the product tour. Keep the continuous browser capture as the technical record. [Builder requirements](2026-12-16_Awesome-List-Builder.md) · [Try the sheet](https://jumpermcp.github.io/awesomelistbuilder/) · [Read the list](https://jumpermcp.github.io/webmcplet/robotics/)
 
+## Finished cut
+
+**WebMCP-Form-First.mp4** runs 1 minute 55 seconds at 1920 × 1080 and 24 fps. The cut uses on-screen captions and an original instrumental score. It ends with the actual sensor guide and an 8.5-second link frame. The supplier story has its own rehearsal ahead of it.
+
+[Browser capture](https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50120377199) · [Sanitized trace](evidence/2026-12-17_form-film.json) · [Capture script](../tests/form-film.cjs) · [Release description and links](form-first/description.txt) · [Captions](form-first/WebMCP-Form-First.srt)
+
+The shots use Chromium 156 with WebMCP enabled and a fixed test driver. The empty sample demonstrates repetition. The personal brief starts a new draft. The Builder groups three simulators and two hardware projects after one decision. The ordinary take removes annotation attributes on the entry editor only. Each take starts the correction with a blank citation at r3, supplies the homepage and saves the sensor guide at r4. The ordinary path recorded **Edited by you** even though the initial entry was automated. The declarative path recorded **Agent proposal reviewed**. The receipt identifies the revision. A separate read checks the actual URL.
+
+The graphics summarize recorded values. Camera moves, cursor movement and timings are editorial. A fresh reader called WebMCPlet on the existing public robotics site and got the same guide. Production checks covered laptop-size frames, the ending, caption timings, audio, encoding and the trace. The three audience interviews below remain open.
+
 ## Who should recognize their problem?
 
 A customer already has the information somewhere. A form owner needs complete, comparable answers. A developer needs one place to maintain validation and approval. A curious viewer needs to understand which part the person contributed. Show the same field from all four perspectives.

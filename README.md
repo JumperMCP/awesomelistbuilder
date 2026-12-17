@@ -132,6 +132,22 @@ For an agent handoff, enter an account/project target and grant a compatible bro
 
 Run `node tests/live.cjs` from the repository root with the pinned Playwright and Chromium installed. The check visits the public Pages URL, verifies the approved HTML digest and calls the three native tools from an independent browser. Update the pinned digest after reviewing a new release.
 
+## Prepare a second edition
+
+After you download an export or verify a Pages edition, **Save** the private draft. It contains the comparison baseline. A Pages download records the reviewed HTML checksum. **Check live page** records verification separately.
+
+When someone contributes a better recommendation, open that draft and choose **Drafts → Compare README**. Select the export their work started from and paste the current Markdown. **Show changes** compares the recommendation in all three places.
+
+| What changed since export | What you see |
+| --- | --- |
+| Only the contributor changed the recommendation | The new wording is selected for the batch |
+| Only you changed it, or you both arrived at the same wording | Nothing to resolve |
+| You wrote different recommendations | Both versions and the previous wording. Yours stays selected unless you opt into the README wording |
+
+Use **Apply selected changes** once. **Undo** reverses that batch. The comparison stays in the browser. It reads top-level Builder project bullets with matching names and HTTPS destinations. It preserves private details, evidence, Expert insight and exclusions. Check new projects, removals, renames, unsupported Markdown and edits to other fields in the GitHub diff. The repository README stays in your hands.
+
+If the pinned source index changes, **Source changes** shows the old and new citations. **Update citation only** keeps your recommendation. Recheck the reviewed edition in Preview, then publish through the usual repository review. [Second-edition rehearsal](https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50122416879).
+
 ## Research and maintenance
 
 The snapshot samples 2,562 Markdown link rows across 39 pinned lists as of 16 December 2026. The sample includes 99 link labels and destinations extracted from [Awesome German Learning Tools](https://github.com/awesome-german/learning-tools/blob/090555f8857a19ce5797dc7cd232968a033ba9f5/README.md) by the awesome-german contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Open **Sources** for source dates, licenses, overlap, sampled and skipped counts. Matches by normalized name can refer to different projects. Verify identity and licensing at the primary destination. Eligibility, inclusion and per-section rules are editorial decisions. The browser records manual link observations. A 404 or 410 on two separate dates with no intervening success removes the project from export. Successful checks restore it. Preserve the draft when a source changes and compare the pinned rows before replacing a citation.

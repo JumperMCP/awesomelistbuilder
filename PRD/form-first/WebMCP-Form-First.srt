@@ -1,0 +1,116 @@
+1
+00:00:00,000 --> 00:00:02,900
+I just gave you the link.
+
+2
+00:00:02,900 --> 00:00:08,000
+Oh, you need the sensor guide too.
+
+3
+00:00:08,000 --> 00:00:15,000
+And I have to do that for every project?
+
+4
+00:00:15,000 --> 00:00:18,800
+The homepage tells me what Gazebo is.
+
+5
+00:00:18,800 --> 00:00:22,500
+The guide shows me how to add a sensor.
+
+6
+00:00:22,500 --> 00:00:25,000
+Drop that field and I lose the shortcut.
+
+7
+00:00:25,000 --> 00:00:28,000
+Keep both fields.
+
+8
+00:00:28,000 --> 00:00:32,000
+Just spare me the copying.
+
+9
+00:00:32,000 --> 00:00:36,000
+I’m making an Awesome List for robotics engineers.
+
+10
+00:00:36,000 --> 00:00:42,000
+I already know four tools I’d recommend.
+
+11
+00:00:42,000 --> 00:00:45,500
+The Builder starts with those four.
+
+12
+00:00:45,500 --> 00:00:49,500
+My agent checks the source lists for gaps.
+
+13
+00:00:49,500 --> 00:00:54,000
+Three simulators. Two guides for real robots.
+
+14
+00:00:54,000 --> 00:00:57,500
+I want Deployment to mean real hardware.
+
+15
+00:00:57,500 --> 00:01:01,000
+One decision sorts five projects.
+
+16
+00:01:01,000 --> 00:01:04,000
+An agent can already fill in this form.
+
+17
+00:01:04,000 --> 00:01:07,000
+I can fix the link and save it.
+
+18
+00:01:07,000 --> 00:01:10,000
+WebMCP tells the form an agent filled it in.
+
+19
+00:01:10,000 --> 00:01:13,500
+The agent put the homepage in both fields.
+
+20
+00:01:13,500 --> 00:01:17,000
+This is the guide I’d send a colleague.
+
+21
+00:01:17,000 --> 00:01:19,700
+The form reports which revision it saved.
+
+22
+00:01:19,700 --> 00:01:23,000
+A fresh read confirms the exact link.
+
+23
+00:01:23,000 --> 00:01:27,000
+The browser gets the tool inputs from the HTML.
+
+24
+00:01:27,000 --> 00:01:30,500
+I keep my advice outside the tool’s inputs.
+
+25
+00:01:30,500 --> 00:01:35,000
+Both saved the guide. The history shows how.
+
+26
+00:01:35,000 --> 00:01:38,000
+Now I’m the engineer looking for help.
+
+27
+00:01:38,000 --> 00:01:42,300
+I search for Gazebo and open Evidence.
+
+28
+00:01:42,300 --> 00:01:46,500
+Straight to the guide the maintainer chose.
+
+29
+00:01:46,500 --> 00:01:55,000
+WebMCP brings forms back to life.
+

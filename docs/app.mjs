@@ -104,8 +104,8 @@ function menu(){
 }
 function compareReadme(){
   const snapshot=d,rev=d.rev
-  const options=d.history.map((x,i)=>[String(i),'r'+x.rev+' · '+x.label]).reverse()
-  show('Compare README',`<p>Compare recommendations for included projects by name and URL. Your other fields stay in place.</p>
+  const options=d.history.map((x,i)=>[String(i),['r'+x.rev,x.date,x.target,x.label].filter(Boolean).join(' · ')]).reverse()
+  show('Compare README',`<p>Compare recommendations by project name and URL. Check additions and other changes in GitHub.</p>
     ${select('baseline','Previous export',options[0][0],options)}
     ${area('markdown','Paste the current README from GitHub','',5,2000000)}
     <button type="button" class="outline" id="compareText">Show changes</button>
@@ -131,9 +131,11 @@ function compareReadme(){
           ${yn('pick'+i,'Use README for '+x.name,!x.conflict)}
         </section>`).join('')}
         ${changes.length?'<small>Unchecked recommendations keep your draft text.</small><button type="button" class="primary" id="applyReadme">Apply selected changes</button>':''}`
+      diff.scrollIntoView({block:'nearest'})
       if(!changes.length)return
       const apply=$('#applyReadme')
-      const selected=()=>changes.filter((x,i)=>diff.querySelector('[name=pick'+i+']').checked)
+      const boxes=diff.querySelectorAll('input[type=checkbox]')
+      const selected=()=>changes.filter((x,i)=>boxes[i].checked)
       diff.onchange=()=>{apply.disabled=!selected().length}
       diff.onchange()
       apply.onclick=e=>{
