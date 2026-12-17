@@ -17,7 +17,9 @@ async function main(){
   try{
     const page=await browser.newPage({serviceWorkers:'block'})
     page.setDefaultTimeout(15000)
-    await page.route('**/*',route=>route.request().url()===url?route.continue():route.abort())
+    // The site ZIP loads its two scripts separately from the HTML.
+    const allowed=new Set([url,url+'webmcplet.js',url+'site.js'])
+    await page.route('**/*',route=>allowed.has(route.request().url())?route.continue():route.abort())
     const response=await page.goto(url)
     assert.equal(response.status(),200)
     const hash=createHash('sha256').update(await response.body()).digest('hex')
