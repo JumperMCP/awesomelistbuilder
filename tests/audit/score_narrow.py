@@ -1,7 +1,7 @@
 """Offline check of model outputs, browser runs and the frozen comparisons."""
 import json
 from pathlib import Path
-from narrow import entries, evaluate, task
+from narrow import cases, entries, evaluate, schemas, task
 
 folder=Path(__file__).resolve().parents[2]/'PRD/evidence'
 previous=json.loads((folder/'2026-12-17_audit.json').read_text())
@@ -35,3 +35,19 @@ assert study['chatgptUI']['nativeTools']==0
 print('Native controlled reader checks',len(rows))
 print('Separate UI observation',study['chatgptUI']['verified'])
 print('Wide-form control',study['browser']['control'])
+
+frontier=json.loads((folder/'2026-12-17_frontier.json').read_text())
+for case,response in zip(cases(),frontier['responses'],strict=True):
+    assert case['id']==response['id']
+    index,arm=case['id'].split('-')
+    i=int(index)
+    call=json.loads(response['raw'])
+    tool=case['tools'][0]['function']
+    assert call['name']==tool['name']
+    args=call['arguments']
+    assert set(tool['parameters']['required'])<=args.keys()<=tool['parameters']['properties'].keys()
+    assert args['evidence']==entries[i]['proof']
+    for k,v in args.items():
+        if k!='evidence':
+            assert schemas[i]['fixed'][k]==v
+    print('ChatGPT schema',case['id'],'exact, keys',list(args))

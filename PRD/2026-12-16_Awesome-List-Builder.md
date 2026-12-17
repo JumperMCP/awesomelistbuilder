@@ -397,7 +397,7 @@ Close with a business question. “If an agent prepared a supplier quote and you
 
 ### Controlled form comparison
 
-**Showcase scope.** Keep the guided example, expert correction and reader verification moving. [One link, one writable field](2026-12-17_Evidence-Only.md) exposed loss of private details after approving a wide proposal. Require preservation through save and reload for the native edit demonstration. Keep the experimental single-field tool isolated. Evaluate independent frontier calls and unassisted completion in the audit track.
+**Showcase scope.** Keep the guided example, expert correction and reader verification moving. [One link, one writable field](2026-12-17_Evidence-Only.md) exposed loss of private details after approving a wide proposal. Require preservation through save and reload for the native edit demonstration. Keep the experimental single-field tool isolated. Fresh ChatGPT agents produced five correct calls with each schema. Keep unassisted end-to-end evaluation in the audit track.
 
 The [agent usability audit](2026-12-17_Agent-Usability-Audit.md) extends this comparison with a reader task in robotics and Brooklyn tattoo studios. See the [paired results](2026-12-17_Agent-Usability-Results.md) before proposing any changes to the shipped form.
 

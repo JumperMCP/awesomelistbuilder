@@ -16,7 +16,7 @@ A reader asks, “Can I walk in?” The name [Greenpoint Tattoo Co](https://www.
 
 **The bigger risk.** Qwen 3B placed the exact supporting link correctly in 9/10 calls. Seven calls also proposed changes to private notes or reminders. Our scorer blocked them. In a separate browser replay, approving the right FAQ link with two blank arguments erased a saved note and reminder.
 
-**One link, one writable field.** [Restricting the edit](PRD/2026-12-17_Evidence-Only.md) gave both models 5/5 exact calls. All five links survived save and reload with private details intact. A stronger model might make fewer mistakes on the full form. The application can limit the damage regardless of model.
+**One link, one writable field.** [Restricting the edit](PRD/2026-12-17_Evidence-Only.md) gave both models 5/5 exact calls. All five links survived save and reload with private details intact. Fresh ChatGPT agents got 5/5 with either schema. In Chromium, all five full proposals preserved both private details. The application can limit the damage regardless of model.
 
 **What an audit should prove.** An agent usability audit starts with a customer request and ends with the record the business received. Ask for the reverse change too. Check what stayed intact, where the reader lands and who can confirm the save. Retest the smallest fix on fresh cases. These are controlled tasks. Measure conversion and support costs separately.
 

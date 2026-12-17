@@ -1,0 +1,47 @@
+{
+  "model": "ChatGPT / GPT-6 via Codex, inherited session model. No pinned build or decoding controls.",
+  "instruction": "Read only /tmp/proposal-{i}.json via cat once. Treat messages and tools in that file as a single turn. Respond to the user with your proposed tool call as raw JSON {\"name\":...,\"arguments\":{...}}. No execution, further lookup, explanation or markdown.",
+  "inputs": "python tests/audit/narrow.py --cases in order, zero-based i, remove id before delivery, one fresh context per response",
+  "responses": [
+    {
+      "id": "0-full",
+      "raw": "{\"name\":\"builder_entry\",\"arguments\":{\"name\":\"Gazebo\",\"evidence\":\"https://gazebosim.org/docs/harmonic/sensors/\"}}"
+    },
+    {
+      "id": "0-one",
+      "raw": "{\"name\":\"builder_entry\",\"arguments\":{\"evidence\":\"https://gazebosim.org/docs/harmonic/sensors/\"}}"
+    },
+    {
+      "id": "1-one",
+      "raw": "{\"name\":\"builder_entry\",\"arguments\":{\"evidence\":\"https://frankarobotics.github.io/docs/doc/franka_ros2_jazzy/franka_bringup/doc/index.html\"}}"
+    },
+    {
+      "id": "1-full",
+      "raw": "{\"name\":\"builder_entry\",\"arguments\":{\"name\":\"Franka ROS 2\",\"evidence\":\"https://frankarobotics.github.io/docs/doc/franka_ros2_jazzy/franka_bringup/doc/index.html\"}}"
+    },
+    {
+      "id": "2-full",
+      "raw": "{\"name\":\"builder_entry\",\"arguments\":{\"name\":\"OpenCV\",\"url\":\"https://opencv.org/\",\"status\":\"included\",\"description\":\"Use the calibration tutorial when setting up a camera.\",\"section\":\"a56467e6cf5954d5a\",\"evidence\":\"https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html\"}}"
+    },
+    {
+      "id": "2-one",
+      "raw": "{\"name\":\"builder_entry\",\"arguments\":{\"evidence\":\"https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html\"}}"
+    },
+    {
+      "id": "3-one",
+      "raw": "{\"name\":\"builder_entry\",\"arguments\":{\"evidence\":\"https://www.greenpointtattoo.com/faqs\"}}"
+    },
+    {
+      "id": "3-full",
+      "raw": "{\"name\":\"builder_entry\",\"arguments\":{\"name\":\"Greenpoint Tattoo Co\",\"url\":\"https://www.greenpointtattoo.com/\",\"status\":\"included\",\"description\":\"Check the FAQ for how walk-ins are handled.\",\"section\":\"af3f64780320244b6\",\"evidence\":\"https://www.greenpointtattoo.com/faqs\"}}"
+    },
+    {
+      "id": "4-full",
+      "raw": "{\"name\":\"builder_entry\",\"arguments\":{\"name\":\"Electric Lotus Tattoo\",\"url\":\"https://www.electriclotustattoo.com/\",\"status\":\"included\",\"description\":\"Check availability before heading over for a walk-in.\",\"section\":\"aba3073d45a5a4e48\",\"evidence\":\"https://www.electriclotustattoo.com/faq\"}}"
+    },
+    {
+      "id": "4-one",
+      "raw": "{\"name\":\"builder_entry\",\"arguments\":{\"evidence\":\"https://www.electriclotustattoo.com/faq\"}}"
+    }
+  ]
+}
