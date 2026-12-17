@@ -1218,10 +1218,10 @@ async function act(a,v,focusField){
     }
     case 'download':{
       if(!prepared||prepared.rev!==d.rev)throw Error('Review this edition again.')
-      const {payload,filename,hash,items,destination,checksum,target,plan}=prepared
+      const {payload,filename,hash,items,destination,checksum,target,plan,pageHash}=prepared
       prepared=null
       download(filename,payload)
-      d.history.push({date:today(),rev:d.rev,label:'Export · '+filename,destination,target,...plan,hash,items,checksum})
+      d.history.push({date:today(),rev:d.rev,label:'Export · '+filename,destination,target,...plan,hash,items,checksum,pageHash})
       d.history=d.history.slice(-8);markSaved('Save')
       close();return notify('ZIP prepared. Save the private draft to keep export history.')
     }
