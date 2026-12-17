@@ -53,6 +53,46 @@ const study={
       window.studyWrong=()=>{editing.k=d.items.find(x=>x.id!==selected).id}
     `
   },
+  async control({page,button,field,el,use,edit,read,before,item,x,note}){
+    // A fixed negative control on the original form, local test data only.
+    // Recreate the two blank private arguments observed on Greenpoint.
+    await edit()
+    await page.waitForFunction(async()=> (await document.modelContext.getTools()).some(t=>t.name==='builder_entry'))
+    assert.equal(await field('reason').inputValue(),note)
+    const reminder=await field('revisit').inputValue()
+    assert(reminder)
+    const initial=await page.evaluate(()=>window.studyRead())
+    const request=use('builder_entry',{name:item.name,url:item.url,section:item.section,
+      description:item.description,status:item.status,evidence:x.proof,reason:'',revisit:''})
+    await el.locator('.agent-note').waitFor()
+    const preview={reason:await field('reason').inputValue(),revisit:await field('revisit').inputValue()}
+    const privateVisible=await field('reason').isVisible()
+    assert.deepEqual(await page.evaluate(()=>window.studyRead()),initial)
+    await button('Apply changes').click()
+    const ack=await request
+    assert(ack.ok)
+    const changed=(await page.evaluate(()=>window.studyRead())).find(a=>a.id===item.id)
+    assert.equal(changed.evidence,x.proof)
+    await button('Save').click()
+    await page.reload()
+    await button('Open draft').click()
+    await button(before.title).click()
+    await page.waitForFunction(async()=> (await document.modelContext.getTools()).some(t=>t.name==='builder_draft'))
+    const reopened=(await page.evaluate(()=>window.studyRead())).find(a=>a.id===item.id)
+    assert.deepEqual(reopened,changed)
+    console.log('CONTROL',JSON.stringify({privateVisible,preview,receipt:ack.ok,reasonRetained:reopened.reason===note,reminderRetained:reopened.revisit===reminder}))
+    // Restore the synthetic fixture by ordinary manual editing.
+    await edit()
+    await field('evidence').fill('')
+    await button('Project details').click()
+    await field('reason').fill(note)
+    await field('revisit').fill(reminder)
+    await button('Close details').click()
+    await button('Apply changes').click()
+    const fresh=await read()
+    assert.deepEqual(fresh.rows,before.rows)
+    before.revision=fresh.revision
+  },
   async exercise({current,page,button,field,el,use,edit,read,before,item,index,x,note}){
     assert.deepEqual(current,{name:'builder_entry',description,parameters:{
       type:'object',properties:{evidence:schemas[index].current.parameters.properties.evidence},required:['evidence']

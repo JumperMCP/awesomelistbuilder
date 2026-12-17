@@ -82,7 +82,10 @@ async function trial(browser,index,plan,swap=false,study=null){
     assert.equal(item.url.toLowerCase(),x.home.toLowerCase())
     assert.equal(item.evidence,'')
     assert.equal(item.insight,insight)
-    if(study)await page.evaluate(()=>{window.testEvidenceOnly=true})
+    if(study){
+      if(index===3)await study.control({page,button,field,el,use,edit,read,before,item,x,note})
+      await page.evaluate(()=>{window.testEvidenceOnly=true})
+    }
     await edit()
     const describe=()=>page.evaluate(async()=>{
       const t=(await document.modelContext.getTools()).find(v=>v.name==='builder_entry')
