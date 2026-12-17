@@ -81,6 +81,9 @@ const study={
     const reopened=(await page.evaluate(()=>window.studyRead())).find(a=>a.id===item.id)
     assert.deepEqual(reopened,changed)
     console.log('CONTROL',JSON.stringify({privateVisible,preview,receipt:ack.ok,reasonRetained:reopened.reason===note,reminderRetained:reopened.revisit===reminder}))
+    assert.deepEqual(preview,{reason:note,revisit:reminder})
+    assert.equal(reopened.reason,note)
+    assert.equal(reopened.revisit,reminder)
     // Restore the synthetic fixture by ordinary manual editing.
     await edit()
     await field('evidence').fill('')
