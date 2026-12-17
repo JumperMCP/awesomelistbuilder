@@ -103,7 +103,27 @@ async function trial(browser,index,plan,swap=false,study=null){
     if(plan)assert.equal(plan.link,x.proof)
     const link=swap?item.url:(plan?plan.link:x.proof)
     const address=swap?x.proof:item.url
-    const pending=use('builder_entry',study?{evidence:link}:{...fixed,url:address,evidence:link}).catch(e=>({error:e.message}))
+    let args=study?{evidence:link}:{...fixed,url:address,evidence:link}
+    let reminder
+    if(plan?.arm==='frontier-full'){
+      // Validate against the archived input before rebinding ephemeral section IDs.
+      const original=require('./schemas.json')[index].fixed
+      const call=JSON.parse(plan.raw)
+      assert.equal(call.name,'builder_entry')
+      args=call.arguments
+      assert.equal(args.name,original.name)
+      assert.equal(args.evidence,x.proof)
+      for(const [key,val] of Object.entries(args)){
+        if(key==='evidence')continue
+        assert(Object.hasOwn(original,key))
+        assert.equal(val,original[key])
+        if(key==='section')args.section=fixed.section
+        else assert.equal(val,fixed[key])
+      }
+      reminder=await field('revisit').inputValue()
+      assert(reminder)
+    }
+    const pending=use('builder_entry',args).catch(e=>({error:e.message}))
     await el.locator('.agent-note').waitFor()
     assert.equal(await field('evidence').inputValue(),link)
     if(!study){
@@ -127,11 +147,11 @@ async function trial(browser,index,plan,swap=false,study=null){
     const reopened=row(await read())
     assert.equal(reopened.evidence,link)
     assert.equal(reopened.url,address)
-    if(study){
+    if(study||reminder){
       assert.deepEqual(reopened,{...item,evidence:link})
       await edit()
       assert.equal(await field('reason').inputValue(),note)
-      assert.equal(await field('revisit').inputValue(),study.reminder)
+      assert.equal(await field('revisit').inputValue(),reminder||study.reminder)
       await button('Cancel').click()
     }
     await button('Preview').click()
@@ -231,6 +251,10 @@ async function main(){
       for(const i of entries.keys())await trial(browser,i,null)
       fs.writeFileSync('audit-input.json',JSON.stringify(captures))
       for(const i of [0,3])await trial(browser,i,null,true)
+    }else if(replay.responses){
+      const full=replay.responses.filter(v=>v.id.endsWith('-full'))
+      assert.deepEqual(full.map(v=>v.id),entries.map((_,i)=>i+'-full'))
+      for(const [index,v] of full.entries())await trial(browser,index,{arm:'frontier-full',link:entries[index].proof,raw:v.raw})
     }else for(const plan of replay) await trial(browser,plan.index,plan)
   }finally{await browser.close()}
 }

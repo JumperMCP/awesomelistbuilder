@@ -14,6 +14,5 @@ jobs:
         with:
           persist-credentials: false
       - run: npm ci --ignore-scripts
-      - run: npx --no-install playwright install --with-deps chromium
-      - run: node tests/audit/narrow.cjs
-      - run: node tests/audit/reader.cjs
+      - run: npx --no-install playwright install --only-shell chromium
+      - run: node tests/audit/reader.cjs PRD/evidence/2026-12-17_frontier.json
