@@ -6,26 +6,14 @@ on:
 permissions:
   contents: read
 jobs:
-  calls:
-    strategy:
-      fail-fast: false
-      matrix:
-        model: ['1.5B', '3B']
-    env:
-      AUDIT_MODEL: ${{ matrix.model }}
+  browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Load CPU inference libraries
-        run: |
-          py=$(find "$RUNNER_TOOL_CACHE/Python" -path '*/3.12.*/x64/bin/python3.12' -print -quit)
-          "${py:-python3}" -m venv "$RUNNER_TEMP/model"
-          export PATH="$RUNNER_TEMP/model/bin:$PATH"
-          echo "$RUNNER_TEMP/model/bin" >> "$GITHUB_PATH"
-          python --version
-          python -m pip install -q torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install -q transformers==4.57.3
-      - run: python -u tests/audit/narrow.py
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: node tests/audit/narrow.cjs
+      - run: node tests/audit/reader.cjs
