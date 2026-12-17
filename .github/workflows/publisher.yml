@@ -1,0 +1,20 @@
+name: Verify public Publisher edition
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tests/publisher.cjs']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts
+      # The browser suites launch the bundled headless shell on ubuntu-latest.
+      - run: npx --no-install playwright install --only-shell chromium
+      - run: node tests/publisher.cjs
