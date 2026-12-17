@@ -531,6 +531,11 @@ async function main(){
     assert.equal(await page.getByLabel(/Revisit when/).inputValue(),'Private reminder')
     await page.getByLabel(/Why include this/).fill('')
     await btn('Close details').click()
+    // Simulate a late prefill after review. Apply must use the deliberate
+    // clear and the saved reminder, even if both controls change again.
+    await page.locator('#entryInfo [name]').evaluateAll(fields=>{
+      for(const field of fields)field.value='Late replacement'
+    })
     await btn('Apply changes').click()
     assert.ok((await overwrite).ok)
     await project.click()
