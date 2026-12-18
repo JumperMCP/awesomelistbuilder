@@ -163,7 +163,7 @@ export function xray(getState,openEntry,reads,keepInView){
     if(!exercise)return
     exercise.abort()
     exercise=null
-    note('Native cancelled · draft unchanged')
+    note('WebMCP run cancelled · draft unchanged')
   }
   function reset(doc){
     abort()
@@ -204,7 +204,7 @@ export function xray(getState,openEntry,reads,keepInView){
       return result
     }
     try{
-      note('Native · finding robotics sources…','builder_sources')
+      note('WebMCP · finding robotics sources…','builder_sources')
       const sources=await invoke('builder_sources',{query:'robotics'})
       const state=getState()
       if(!sources.total||doc!==state.doc||doc.rev!==1||state.editing||state.playing||$('dialog[open]'))throw Error()
@@ -218,7 +218,7 @@ export function xray(getState,openEntry,reads,keepInView){
       if(read.edition!==doc.id||read.revision!==result.revision||!saved||saved.description!==expected)throw Error()
       note(calls+' WebMCP calls · '+(saved.description===proposal.description?'proposal':'your correction')+' read back · r'+read.revision)
     }catch{
-      if(!signal.aborted)note('Native run interrupted · check the current form or replay the example.')
+      if(!signal.aborted)note('WebMCP run interrupted · check the current form or replay the example.')
     }finally{
       if(exercise===ctrl)exercise=null
       refresh()
