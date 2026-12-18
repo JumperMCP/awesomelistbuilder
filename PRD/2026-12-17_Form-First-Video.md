@@ -2,6 +2,33 @@
 
 **Film brief · 17 December 2026 · 115 seconds · desktop, 16∶9**
 
+## Published videos
+
+| Watch on YouTube | What to follow |
+| --- | --- |
+| [Expert knowledge – meet robots](https://www.youtube.com/watch?v=_LzQx7sM2Q4) | How a visitor uses the Expert’s work |
+| [You bring knowledge, your agent handles the boring parts](https://www.youtube.com/watch?v=cWc6EO0yO9s) | How the Expert sorts five projects and adds advice about lidar |
+
+[Search the film edition on Pages](https://jumpermcp.github.io/awesomelistbuilder/awesome-list/) · [Try the restored Publisher edition](https://awesome-robotics.snlr308.workers.dev/) · [Give feedback](https://github.com/JumperMCP/awesomelistbuilder/issues/new?template=showcase-feedback.yml)
+
+## First-viewing check
+
+Ask three people who were independent of production to watch once, separately, before reading the technical notes. Send the video and the [blank response form](https://github.com/JumperMCP/awesomelistbuilder/issues/new?template=showcase-feedback.yml) together. Offer a private reply for anyone who prefers it. A public issue should contain only comments they want to share publicly.
+
+> What did the person do? What did the software do? What was each link for? Where did the correction end up? What could you use in your own work? A timestamp for anything confusing would help.
+
+For each viewer, record the film, an unprompted answer in their words, the first point of confusion and any follow-up after a replay. Obtain permission before quoting a private reply. Use the prompts below only after the first answer.
+
+| Reviewer | Follow-up | First viewing |
+| --- | --- | --- |
+| List maintainer | What would you check before recommending the project? | Pending |
+| Developer | Which work came from the browser, the Builder and the reader? | Pending |
+| Form owner | What information must survive the edit, and who should approve it? | Pending |
+
+Check whether each viewer can describe the human decision and find the result a reader receives. If someone needs coaching, record the point of confusion, revise the relevant caption or walkthrough and retest it. Report the three answers separately.
+
+## Original film brief
+
 > People don’t hate forms any less when they’re short. The trick is to let agents fill out the boring parts. People bring their knowledge.
 
 Give the audience time to recognize the job. Copying a project URL takes a moment. Finding a guide that backs up a recommendation, doing it again for every project and fixing the same mistake in several places takes real work. Show one of those repetitions in full.
@@ -16,7 +43,9 @@ This film starts with the paperwork. Keep the existing 75-second robotics walkth
 
 The shots use Chromium 156 with WebMCP enabled and a fixed test driver. The empty sample demonstrates repetition. The personal brief starts a new draft. The Builder groups three simulators and two hardware projects after one decision. The ordinary take removes annotation attributes on the entry editor only. Each take starts the correction with a blank citation at r3, supplies the homepage and saves the sensor guide at r4. The ordinary path recorded **Edited by you** even though the initial entry was automated. The declarative path recorded **Agent proposal reviewed**. The receipt identifies the revision. A separate read checks the actual URL.
 
-The graphics summarize recorded values. Camera moves, cursor movement and timings are editorial. A fresh reader called WebMCPlet on the existing public robotics site and got the same guide. Production checks covered laptop-size frames, the ending, caption timings, audio, encoding and the trace. The three audience interviews below remain open.
+The graphics summarize recorded values. Camera moves, cursor movement and timings are editorial. A fresh reader called WebMCPlet on the existing public robotics site and got the same guide. Production checks covered laptop-size frames, the ending, caption timings, audio, encoding and the trace.
+
+The [Random Agent Challenge](../tests/randomagentchallenge/) confirmed how much a direct agent can produce from a brief. Keep the story focused on what the viewer can inspect. Follow the Expert’s decision into the publication and ask the reader to find it.
 
 ## Who should recognize their problem?
 

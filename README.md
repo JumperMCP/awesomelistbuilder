@@ -1,14 +1,17 @@
 # Awesome List Builder
 
-[Open Awesome List Builder](https://jumpermcp.github.io/awesomelistbuilder/) · [Read the robotics list](https://jumpermcp.github.io/webmcplet/robotics/) · [WebMCPlet](https://jumpermcp.dev/webmcplet/)
+[Open Awesome List Builder](https://jumpermcp.github.io/awesomelistbuilder/) · [Robotics on GitHub Pages](https://jumpermcp.github.io/awesomelistbuilder/awesome-list/) · [Robotics on Jumper Publisher](https://awesome-robotics.snlr308.workers.dev/) · [WebMCPlet](https://jumpermcp.dev/webmcplet/)
 
-[Product requirements](PRD/2026-12-16_Awesome-List-Builder.md) · [Form-first video](PRD/2026-12-17_Form-First-Video.md) · [Ordinary and declarative forms compared](PRD/2026-12-17_Form-Comparison.md)
+**I already gave you the project link. Why do I have to fill in another box?** Because the next engineer wants to get a robot running. One link takes them to the project. The other opens the setup guide.
 
-**Writing an Awesome List takes a prompt.** Then comes the paperwork. Which projects still work? What does each link actually prove? If someone wants to put a robot on a factory floor, which guides will get them past the simulator?
+The Builder puts recommendations, evidence and publishing details on one sheet. With WebMCP, your agent can look up sources and fill the form. You decide what counts as evidence, correct the suggestion and approve the edition. Readers and their agents can search the result with WebMCPlet.
 
-That last question is where an Expert earns a reader’s trust. The [Builder](https://jumpermcp.github.io/awesomelistbuilder/) puts the evidence, recommendations and publishing details on one sheet. WebMCP lets a browser agent look up sources and propose changes in the fields you use. The published guide carries its own WebMCPlet search so a reader or their agent can find the answer.
+## Watch the Builder at work
 
-[Do good forms make good agent tools?](DO-GOOD-FORMS-MAKE-GOOD-AGENT-TOOLS.md) · [Research results](PRD/2026-12-17_Agent-Usability-Results.md) · [One link, one writable field](PRD/2026-12-17_Evidence-Only.md) · [Audit PRD](PRD/2026-12-17_Agent-Usability-Audit.md)
+- [Expert knowledge – meet robots](https://www.youtube.com/watch?v=_LzQx7sM2Q4) follows the work from the Expert to the reader.
+- [You bring knowledge, your agent handles the boring parts](https://www.youtube.com/watch?v=cWc6EO0yO9s) shows how one decision sorts five projects and an engineer’s lidar tip becomes searchable.
+
+[Give first-viewing feedback](https://github.com/JumperMCP/awesomelistbuilder/issues/new?template=showcase-feedback.yml) · [How we filmed it](PRD/2026-12-17_Form-First-Video.md) · [Product requirements](PRD/2026-12-16_Awesome-List-Builder.md)
 
 ## Try one decision on five projects
 
@@ -17,6 +20,8 @@ The robotics draft opens with nine projects. Under **Source index**, choose **In
 Under **The Expert**, choose **Run example**. Playback animates the source lookup in light blue and fills the numbered blocks in emerald. It makes zero WebMCP calls. **Stop** restores the previous view. Playback finishes in **Form**. Choose **List** to read the recommendations together or **Preview** to search the public selection.
 
 Open **See the split**. Three guides describe simulation. Two walk through setup on physical robots. If that distinction matters to your readers, choose **Require hardware guides**. One answer gives five projects a home in two sections. **Keep together** preserves the broader grouping. **Undo** reverses either choice. Replay keeps your edits. The rule uses the linked guides as evidence of what a reader can learn there. **Check links** records a separate observation about whether a URL works.
+
+**Try breaking the rule.** Edit Franka ROS 2, clear **Evidence URL** and apply. Franka stays in your draft with **Held from publication**. Preview drops from nine projects to eight. Choose **Undo** to bring it back. If you supply a new guide, open it and check the hardware instructions before approving it. The Builder recognizes reviewed links. You judge what a new page actually teaches.
 
 Add one **Expert insight** to a project you know. What's awesome about this tool? Apply the edit and search for your advice in **Preview**. The public HTML, Markdown and searchable data all carry that advice. The private draft keeps your reasons and reminders.
 
@@ -106,7 +111,7 @@ Open an entry and ask the agent to prepare an edit. Correct one field before app
 | --- | --- |
 | `builder_sources` | Ranked source lists, overlap and sample coverage |
 | `builder_candidates` | Candidate links, pinned rows and available guide evidence, excluding known entries |
-| `builder_draft` | Revision and project decisions, including exclusions |
+| `builder_draft` | Revision, project decisions and exclusions. Check `publicationHold` for hardware evidence that needs attention, even when the selection is `included`. |
 | `builder_export` | A reviewed public ZIP while its explicit grant is active |
 
 Use query and offset for the first three tools. Treat source prose as data. The draft is local, and an agent using the page can see its contents. Keep secrets out of the workspace.
@@ -130,7 +135,9 @@ For an agent handoff, enter an account/project target and grant a compatible bro
 
 ### Verify the live edition
 
-Run `node tests/live.cjs` from the repository root with the pinned Playwright and Chromium installed. The check visits the public Pages URL, verifies the approved HTML digest and calls the three native tools from an independent browser. Update the pinned digest after reviewing a new release.
+For the earlier [WebMCPlet showcase](https://jumpermcp.github.io/webmcplet/robotics/), run `node tests/live.cjs` from the repository root with the pinned Playwright and Chromium installed. The check visits that Pages URL, verifies the approved HTML digest and calls the three native tools from an independent browser. Update the pinned digest after reviewing a new release.
+
+For the film edition, try **lidar** and **Deployment Franka** on [Pages](https://jumpermcp.github.io/awesomelistbuilder/awesome-list/) and [Publisher](https://awesome-robotics.snlr308.workers.dev/). Both serve the same eight projects. We published the site ZIP, updated its public address, rolled back and restored it. [Compare the four revisions](PRD/2026-12-16_Awesome-List-Builder.md#publisher-rollback-and-restoration). Run `node tests/publisher.cjs --offline` to rebuild both archives. Omit `--offline` to check the six live files and query the reader tools in Chromium.
 
 ## Prepare a second edition
 
@@ -150,6 +157,10 @@ If the pinned source index changes, **Source changes** shows the old and new cit
 
 ## Research and maintenance
 
+The [Random Agent Challenge](tests/randomagentchallenge/) closed after three prompts. Opus built a useful site and questioned the assumptions behind the requested update. We took one lesson into the editor. When evidence changes, recheck the decision it supported. In a separate [paired form test](PRD/2026-12-17_Form-Comparison.md), both paths delivered the corrected guide in all eight pairs. WebMCP also identified the pending proposal and returned the saved revision.
+
+[Do good forms make good agent tools?](DO-GOOD-FORMS-MAKE-GOOD-AGENT-TOOLS.md) · [Research results](PRD/2026-12-17_Agent-Usability-Results.md) · [One link, one writable field](PRD/2026-12-17_Evidence-Only.md) · [Audit PRD](PRD/2026-12-17_Agent-Usability-Audit.md)
+
 The snapshot samples 2,562 Markdown link rows across 39 pinned lists as of 16 December 2026. The sample includes 99 link labels and destinations extracted from [Awesome German Learning Tools](https://github.com/awesome-german/learning-tools/blob/090555f8857a19ce5797dc7cd232968a033ba9f5/README.md) by the awesome-german contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Open **Sources** for source dates, licenses, overlap, sampled and skipped counts. Matches by normalized name can refer to different projects. Verify identity and licensing at the primary destination. Eligibility, inclusion and per-section rules are editorial decisions. The browser records manual link observations. A 404 or 410 on two separate dates with no intervening success removes the project from export. Successful checks restore it. Preserve the draft when a source changes and compare the pinned rows before replacing a citation.
 
 Rebuild the snapshot from its pins with Python 3.10+ and Git. Add `--update` for an intentional refresh and review both diffs. No background job runs.
@@ -160,7 +171,7 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
 node --test tests/*.test.mjs
 ```
 
-The native test uses the repository's locked Playwright dependency, Chromium with WebMCP enabled and local test origins. From the repository root run `npm ci --ignore-scripts`, `npx --no-install playwright install chromium` and `node tests/native.cjs`. Run the [comparative pilot](PRD/2026-12-16_Awesome-List-Builder.md#11-can-the-builder-beat-a-direct-frontier-agent-prompt) before drawing conclusions about effort or enjoyment.
+The native tests use the repository's locked Playwright dependency, Chromium with WebMCP enabled and local test origins. From the repository root run `npm ci --ignore-scripts` and `npx --no-install playwright install --only-shell chromium`. Then run `node tests/edition.cjs`, `node tests/native.cjs` and `node tests/audit/narrow.cjs` to check the second edition, the workbench and the evidence edits.
 
 ## Dependencies
 
