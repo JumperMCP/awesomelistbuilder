@@ -1,4 +1,4 @@
-import {editorial,knownGuide} from './guides.mjs'
+import {editorial,conflictsWithGuide} from './guides.mjs'
 import {validate,canonical,esc as h,safe,slug} from './model.mjs'
 import {icon} from './icons.mjs'
 import {digest} from './archive.mjs'
@@ -15,12 +15,13 @@ export const replacementGuide='Check the replacement guide.'
 export function guideIssue(d,x){
   if(d.deploymentPolicy!=='hardware'||!available(x)||
      !d.sections.some(s=>s.id===x.section&&s.rule===hardwareRule))return
-  const guide=editorial(canonical(x.url))
+  const key=canonical(x.url)
+  const guide=editorial(key)
   const url=safe(x.evidence)
   if(guide.kind==='hardware'&&url===guide.evidence)return
-  if(!url||canonical(url)===canonical(x.url)||new URL(url).pathname==='/')
+  if(!url||canonical(url)===key||new URL(url).pathname==='/')
     return 'Add a direct hardware setup guide.'
-  if(knownGuide(url))return 'Choose a hardware setup guide for this project.'
+  if(conflictsWithGuide(url,guide))return 'Choose a hardware setup guide for this project.'
   if(x.hardwareApproval!==binding(x))return replacementGuide
 }
 export function confirmGuide(d,x){

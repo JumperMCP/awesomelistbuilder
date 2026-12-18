@@ -211,7 +211,10 @@ export function draft(brief,data,attachments='',explicitTitle=''){
 }
 export function merge(d,from,to){
   if(from===to||![from,to].every(v=>d.sections.some(s=>s.id===v)))throw Error('Choose two different sections.')
-  d.items.filter(x=>x.section===from).forEach(x=>x.section=to)
+  for(const x of d.items)if(x.section===from){
+    delete x.hardwareApproval
+    x.section=to
+  }
   d.sections=d.sections.filter(s=>s.id!==from)
 }
 export const entryKeys=['name','section','url','description','evidence','reason','revisit']
