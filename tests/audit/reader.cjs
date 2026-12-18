@@ -82,6 +82,10 @@ async function trial(browser,index,plan,swap=false,study=null){
     assert.equal(item.url.toLowerCase(),x.home.toLowerCase())
     assert.equal(item.evidence,'')
     assert.equal(item.insight,insight)
+    // A held row stays selected. The draft reports the current reason separately.
+    const hardware=x.name==='Franka ROS 2'
+    assert.equal(item.status,'included')
+    assert.equal(item.publicationHold,hardware?'Add a direct hardware setup guide.':undefined)
     if(study){
       if(index===3)await study.control({page,button,field,el,use,edit,read,before,item,x,note})
       await page.evaluate(()=>{window.testEvidenceOnly=true})
@@ -130,7 +134,9 @@ async function trial(browser,index,plan,swap=false,study=null){
       assert.equal(await field('url').inputValue(),address)
       assert.equal(await field('reason').inputValue(),note)
     }
-    assert.equal((await read()).revision,before.revision)
+    const proposed=await read()
+    assert.equal(proposed.revision,before.revision)
+    assert.deepEqual(row(proposed),item)
     await button('Apply changes').click()
     const ack=await pending
     assert(ack.ok,JSON.stringify(ack))
@@ -138,6 +144,7 @@ async function trial(browser,index,plan,swap=false,study=null){
     assert.equal(ack.revision,saved.revision)
     assert.equal(saved.revision,before.revision+1)
     assert.equal(row(saved).evidence,link)
+    assert.equal(row(saved).publicationHold,undefined)
     if(study)await study.verify(page,link)
     await button('Save').click()
     await page.reload()
@@ -147,8 +154,12 @@ async function trial(browser,index,plan,swap=false,study=null){
     const reopened=row(await read())
     assert.equal(reopened.evidence,link)
     assert.equal(reopened.url,address)
+    assert.deepEqual(reopened,row(saved))
     if(study||reminder){
-      assert.deepEqual(reopened,{...item,evidence:link})
+      // Restoring the reviewed guide clears the derived hold on Franka.
+      const expected={...item,evidence:link}
+      if(hardware)delete expected.publicationHold
+      assert.deepEqual(reopened,expected)
       await edit()
       assert.equal(await field('reason').inputValue(),note)
       assert.equal(await field('revisit').inputValue(),reminder||study.reminder)

@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import {specimen,deploymentChoice,decideDeployment,personal,decisions,sheetRow,subjects,entryFields} from '../docs/workbench.mjs'
-import {validate,add,revisitHint,rankSources,suggest,sourceEvidence} from '../docs/model.mjs'
+import {specimen,deploymentChoice,decideDeployment,personal,decisions,sheetRow,subjects,entryFields,applyGroup} from '../docs/workbench.mjs'
+import {validate,add,merge,revisitHint,rankSources,suggest,sourceEvidence} from '../docs/model.mjs'
 import {project,publication,confirmGuide} from '../docs/output.mjs'
 
 const index=JSON.parse(fs.readFileSync(new URL('../docs/sources.json',import.meta.url),'utf8'))
@@ -198,7 +198,8 @@ test('hardware decision survives changes, reopen and bulk inclusion without losi
     x.insight='Preserve this note'
     d.sections.find(s=>s.id===x.section).title='Hardware'
     const before=project(d)
-    for(const link of ['',x.url,'https://example.org/',other.evidence,d.items.find(y=>y.name==='Gazebo').evidence]){
+    const simulation=d.items.find(y=>y.name==='Gazebo').evidence
+    for(const link of ['',x.url,'https://example.org/',other.evidence,other.evidence+'#setup',simulation,simulation.replace(/\/$/,'')+'#lidar']){
       x.evidence=link
       const copy=validate(JSON.parse(JSON.stringify(d)))
       assert.equal(decisions(copy).count,1)
@@ -216,6 +217,38 @@ test('hardware decision survives changes, reopen and bulk inclusion without losi
     assert.deepEqual(project(d),before)
     assert.equal(decisions(d).count,0)
   }
+})
+
+test('a group cannot release a held entry or carry approval back through a merge',()=>{
+  const d=specimen('robotics',index)
+  decideDeployment(d,true,index)
+  const x=d.items.find(x=>x.name==='Franka ROS 2')
+  const deployment=x.section
+  const ids=d.items.filter(y=>y.section===deployment).map(y=>y.id)
+  x.evidence='https://example.org/revised'
+  const group=()=>applyGroup(d,d.rev,'New group','Review the guides',ids)
+  const before=structuredClone(d)
+  assert.throws(group,/at least two included/)
+  assert.deepEqual(d,before)
+  confirmGuide(d,x)
+  assert.equal(group(),2)
+  assert.equal(x.hardwareApproval,undefined)
+  merge(d,x.section,deployment)
+  assert.deepEqual(decisions(d).guides,[x])
+  assert.equal(project(d).doc.items.length,8)
+  confirmGuide(d,x)
+  merge(d,deployment,d.sections[0].id)
+  assert.equal(x.hardwareApproval,undefined)
+})
+
+test('the hardware section rejects a simulator tutorial even on its own project',()=>{
+  const d=specimen('robotics',index)
+  decideDeployment(d,true,index)
+  const x=d.items.find(x=>x.name==='Gazebo')
+  x.section=d.items.find(y=>y.name==='Franka ROS 2').section
+  x.evidence+='#lidar'
+  assert.throws(()=>confirmGuide(d,x))
+  assert.deepEqual(decisions(d).guides,[x])
 })
 
 test('a replacement guide needs one explicit decision bound to this project and section',()=>{

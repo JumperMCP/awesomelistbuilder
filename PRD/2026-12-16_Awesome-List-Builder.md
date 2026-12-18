@@ -2,7 +2,11 @@
 
 **Product requirements · 16 December 2026 · updated 17 December 2026**
 
-[Open the Builder](https://jumpermcp.github.io/awesomelistbuilder/) · [Published robotics list](https://jumpermcp.github.io/webmcplet/robotics/) · [Form-first film](2026-12-17_Form-First-Video.md)
+[Open the Builder](https://jumpermcp.github.io/awesomelistbuilder/) · [GitHub Pages](https://jumpermcp.github.io/awesomelistbuilder/awesome-list/) · [Jumper Publisher](https://awesome-robotics.snlr308.workers.dev/)
+
+**Builder 1 scope.** Keep the current authoring sheet, guided WebMCP demonstration, reader tools and publication paths stable. The [Random Agent Challenge](../tests/randomagentchallenge/) is closed. The remaining showcase check is [independent feedback](2026-12-17_Form-First-Video.md#first-viewing-check) from a list maintainer, a developer and a form owner. Address any problems their answers reveal before the final freeze.
+
+Watch [Expert knowledge – meet robots](https://www.youtube.com/watch?v=_LzQx7sM2Q4) and [You bring knowledge, your agent handles the boring parts](https://www.youtube.com/watch?v=cWc6EO0yO9s).
 
 This repository owns the Builder and its requirements. The [original design record](https://github.com/awesomeopen/awesome-open/blob/e4476c088cb3b1f2653e1dd30d8b0bf39b38cf37/PRD/2026-12-16_Awesome-List-Builder.md) includes the GitHub-first decisions from [draft #517](https://github.com/awesomeopen/awesome-open/pull/517). The [public release](https://github.com/JumperMCP/awesomelistbuilder/actions/runs/49985632162) serves this repository’s docs folder. The reader edition ships independently through WebMCPlet.
 
@@ -37,7 +41,7 @@ The first deliverable is **Awesome Robotics Integration**. The title, example se
 | [Awesome Open*](https://awesomeopen.github.io/awesome-open/) | Inspect evidence and arrange an ordered comparison in the [Cabinet](https://github.com/awesomeopen/awesome-open/blob/main/site/WEBMCP-CABINET.md) | A person and agent operate one interactive catalog |
 | Awesome List Builder | Research across lists, edit a collection and publish an edition | A person and agent complete the same visible forms |
 
-Jumper Publisher is a potential deployment service beneath the Builder. The Builder owns the editorial draft. WebMCPlet serves the approved public records. A hosting integration owns the delivery of a particular revision to a particular destination.
+The Builder owns the editorial draft. WebMCPlet serves the approved public records. GitHub Pages is the default destination. [Jumper Publisher](https://github.com/JumperMCP/jumper-publisher) can host the reviewed site on Cloudflare and restore an earlier revision at the same address.
 
 This PRD covers the standalone Builder. The Catalog, Cabinet, Composio showcase and WebMCPlet runtime have their own release decisions.
 
@@ -208,6 +212,10 @@ Each row contains name, canonical project URL, section, short original descripti
 
 For a rejected candidate, optionally capture one **Revisit when** condition, such as “official self-hosting instructions are published.” On a later pass, present the new evidence next to the original decision. The Expert decides whether to reopen it. Preserve decisions across sessions through explicit save or export.
 
+**Enforcing the hardware decision.** After the Expert accepts the built-in hardware rule, evaluate the current project and evidence whenever the draft is read, previewed or exported. A missing guide, homepage or recognized guide for a different project keeps the entry in the draft and out of the publication. A reviewed match clears the hold. A different direct link needs an explicit check by the Expert. Bind that approval to the entry, project URL, section and evidence URL. Clear it on a move, including grouping and merging. Free-form rules still rely on editorial review.
+
+Use the same check for pending decisions, eligible groups, public records and credits. A draft read distinguishes the selection (`status`) from a guide problem (`publicationHold`). The [regression tests](../tests/workbench.test.mjs) and [browser replay](https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50189516593) cover edits, approval, cancellation, Undo, reopening and reader output.
+
 ### E. Publication and deployment
 
 Opening **Publish** previews the proposed settings and the effect of the action. The Expert can export a coherent edition at any point, even while research continues elsewhere. Show which pending items the export omits. Keep private draft export available for unfinished work. If a hosting provider requires external authorization, return to the same draft and panel. Require a separate **Confirm publication** action for the exact edition and destination.
@@ -321,13 +329,30 @@ The Builder prepares a local review. An explicit, revocable grant lets a connect
 
 The Builder generated both editions from a fresh robotics brief and the hardware rule. Eight projects carry eight guide links and fifteen pinned source references. An authorized GitHub connection delivered the files through the existing WebMCPlet workflow alongside Composio and CFE. The Builder’s native tests exercise the editable brief, readback, grouping and revocable archive handoff with controlled destinations. The public release uses a separate GitHub operation. The [continuous capture](https://github.com/awesomeopen/awesome-open/actions/runs/49974989577) used a fixed policy and native Chromium tools. It matched eight projects, five sections and fifteen references with the existing publication. A local revert and restore reproduced the files. The owner’s approval and deployment occurred separately.
 
+### Publisher rollback and restoration
+
+The [film edition on Pages](https://jumpermcp.github.io/awesomelistbuilder/awesome-list/) and [the Publisher site](https://awesome-robotics.snlr308.workers.dev/) share eight projects, five sections, fifteen pinned references and the Gazebo lidar tip. The earlier [WebMCPlet showcase](https://jumpermcp.github.io/webmcplet/robotics/) has its own publication history.
+
+On 17 December we compared all six files in each of the four retained Publisher revisions. The exercise changed the permanent address inside the data. Both the HTML and the separate JSON carry that value. The public Worker address stayed fixed.
+
+| Revision in order | Action | Result across the six files |
+| --- | --- | --- |
+| 1 | Publish the reviewed site ZIP | A. The records still name the Pages address |
+| 2 | Set the records’ public address to the Worker URL | B. Only `index.html` and `list.json` changed |
+| 3 | Roll back to the first snapshot | Exact match to A |
+| 4 | Restore the Worker edition | Exact match to B, now live |
+
+The [offline check](../tests/publisher.cjs) rebuilds the film page and both deterministic ZIPs from the public records, credits and bundled assets. Run `node tests/publisher.cjs --offline`. The original ZIP is 107,749 bytes. The Worker edition is 107,719 bytes. The test pins both SHA-256 digests. The [public check](https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50184973516) read all six files over HTTPS, verified their hashes, called `list_sections`, `list_find` and `list_get`, and found both Franka’s hardware guide and Gazebo’s lidar advice.
+
+For a future recovery, read the current project and history. Select the exact retained snapshot and call [`restore_revision`](https://github.com/JumperMCP/jumper-publisher/blob/e336b6f5a6cf8b6e220c52288128049affbb531b/src/projects.ts#L569-L582) with the current head as the base. Check the resulting public URL, file hashes and reader results. Restore creates another revision. Refresh the head before the next operation.
+
 ## 9. Delivery and acceptance
 
 **17 December · Showcase checks.** The [form-first take](2026-12-17_Form-First-Video.md) follows a correction to the reader. [Private-field protection](https://github.com/JumperMCP/awesomelistbuilder/pull/1) passed the approved blank-field replay. The [second-edition rehearsal](https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50122416879) uses two complete Pages exports in an isolated Git repository. Reopening eight included projects and one excluded project required zero decisions. A fixture changed a pinned source section. A contributor changed Webots and Gazebo, while the maintainer independently corrected Gazebo. The comparison selected Webots, protected Gazebo and left YARP excluded. A single Undo reversed the batch. Four fresh WebMCPlet reader contexts verified the original, update, Git revert and restoration. The hashes matched in both directions. The published robotics page passed its independent read-only check.
 
 The private draft retains up to eight export and verification records. Compare the current README to the selected baseline by entry ID in the draft and matching project name and URL in Builder Markdown. Review unmatched rows and changes outside recommendation text in GitHub. A Pages download records a checksum. Only a matching live response records a verified deployment.
 
-Keep the guided showcase bounded to this evidence. Live provider rollback needs an isolated authorized target. Independent audience review, practitioner effort, unassisted end-to-end completion and a supplier quote remain separate studies.
+The [hosted recovery check](#publisher-rollback-and-restoration) completes the publication pilot’s rollback step. Independent audience review remains open. Measuring practitioner effort and unassisted completion would require separate trials.
 
 | Milestone | Exit test |
 | --- | --- |
@@ -343,7 +368,7 @@ Keep the guided showcase bounded to this evidence. Live provider rollback needs 
 | Review effort | Repeat with 10 and 100 entries, holding rules, exceptions and destination fixed. Require the same number of Expert decisions and mandatory confirmations, including batch approvals. Count repeated prompts and clicks. Check that the disputed item remains discoverable and all affected records remain inspectable. |
 | Publication pilot | Publish to one authorized test destination. Verify the returned URL, open a source link, retrieve a seed through a fresh browser agent and confirm that private material stayed private. Retry and roll back |
 | Maintenance pilot | Reopen an unchanged edition and verify zero required reviews. Then change an upstream record and a human-authored entry independently. Review only the changes and their effects, resolve conflicts, publish and verify that exclusions persist |
-| Demonstration release | Pass the comparison in chapter 11, identify any mixed results, and use only claims supported by the recorded trials |
+| Demonstration release | Follow a corrected field through approval, readback and publication. Check that three independent viewers can explain the human decision and the reader outcome. Keep claims tied to the recorded trials |
 
 Prototype the transition from ruled form to readable list first. Test whether people recognize the output, notice what disappeared and can identify the remaining decision without coaching. An initial static prototype can use a prebuilt index, in-memory editing, explicit local saves and client-side downloads. Label a simulation as an example. Verify actual browser-agent reads and native prefills separately. Connected hosting requires an authenticated integration. Automatic background publication, universal ingestion of every Awesome List and paid hosting plans are separate product decisions.
 
@@ -369,10 +394,9 @@ Measure both parties on the same task. Count usable submissions on the first pas
 
 ### Sequence of work
 
-1. The form-first cut is complete. Test comprehension with the three audiences in the film brief.
-2. Isolate declarative entry in the controlled comparison below. Keep the broader frontier-agent pilot separate.
-3. The isolated Git rehearsal passed. Repeat rollback and restoration with an authorized provider test deployment before promising hosted recovery.
-4. Try a supplier quote as a second case. Prefill part numbers, change quantity once, recalculate against the edited value and require the buyer to approve the exact order. Use test data. Measure the vendor’s record quality and the buyer’s effort.
+1. Both videos are public. Collect the [three independent first impressions](2026-12-17_Form-First-Video.md#first-viewing-check) and revisit any confusing moment.
+2. Keep the [paired form results](2026-12-17_Form-Comparison.md), the [Git rehearsal](https://github.com/JumperMCP/awesomelistbuilder/actions/runs/50122416879) and the [Publisher restoration](#publisher-rollback-and-restoration) reproducible.
+3. Freeze Builder 1 after the audience check. Keep new authoring experiments and the supplier example in Builder 2.
 
 ### One continuous take
 
@@ -395,9 +419,11 @@ Hold the correction long enough for a viewer to read it and recognize it in the 
 
 Close with a business question. “If an agent prepared a supplier quote and you changed the quantity, could it recalculate from your edit and leave the order for you to approve?” Ask viewers which decision they would keep in their own onboarding, quotation or grant forms.
 
-## 11. Can the Builder beat a direct frontier-agent prompt?
+## 11. What the comparison taught us
 
-**The product must earn the extra interface.** A credible win is a better publication at comparable effort, or a comparably good publication that founders enjoy making more. Test whether the Builder removes clerical work or shifts it into prompting, configuration and approvals.
+The [Random Agent Challenge](../tests/randomagentchallenge/) closed after three prompts. Opus produced a deployable guide and found the Franka documentation. When asked to tighten the rule it reported reclassifying OpenCV and ros2_control and correcting ABB. It also spotted that the stated three months had yet to pass and the colleague’s changes were missing. The saved site rebuilds exactly. Its proposed second edition and rollback tags remain unverified.
+
+The lesson for Builder 1 was to keep the editorial decision visible and recheck it when evidence changes. The launch story follows a person correcting a form and a reader retrieving the result. The challenge supplies a case study. A claim about relative quality, time or enjoyment would require a paired study.
 
 ### Controlled form comparison
 
@@ -415,7 +441,9 @@ Give the agent a recommendation and evidence to enter. Make a person change the 
 
 Report browser mechanics, model-directed work and participant experience separately. Count one batched browser command as one agent action. Distinguish underlying field writes from model turns. Timings from automated input measure the test driver and browser. Keep failed attempts, pin the model and source versions, and report ties. A useful result may be an explicit pending proposal and a structured response even when both approaches produce identical records.
 
-### Comparisons
+### Archived proposal for a separate comparative pilot
+
+The following design records how we would test comparative claims if that question returns. The five arms, practitioner sessions and thresholds below are proposals. The Random Agent Challenge used one direct-agent conversation.
 
 | Arm | Task and purpose |
 | --- | --- |
@@ -456,3 +484,11 @@ Then require either of the following across paired sessions.
 - **Experience win.** Median quality within five points of the direct agent or better, median enjoyment at least one point higher, and at least six of eight founders choosing the Builder for their next edition. Median active work may rise by at most 10%.
 
 Publish the paired scores, sample size, failures, model version and representative corrections. Treat the pilot as directional. If direct prompting wins, identify where the editor costs more than it saves. If the Builder wins and native form annotations add little, attribute the gain to the editor, evidence or publishing workflow. Rework the losing step before making a broader claim about declarative WebMCP.
+
+## 12. Builder 2 research
+
+**The publication can be public while the evidence behind it stays confidential.** An engineer might publish “Check the controller firmware before integration.” The service reports that prompted the advice can identify customers, suppliers and incidents. Start with synthetic reports on an isolated workstation. Ask a local model to propose one publishable sentence, retain the internal rationale locally and require the Expert to approve the exact public copy. Check network traffic, logs, tool responses, previews and exports for identifying details. A local inference endpoint alone cannot provide those guarantees.
+
+The [five evidence tasks](2026-12-17_Evidence-Only.md) motivate testing a narrow authoring interface. Both small models submitted five correct proposals when given one writable field and the correct link. A separate trial must establish whether a model can extract accurate, safe advice from unfamiliar reports. Keep the reader’s optional on-device assistant separate from this authoring experiment.
+
+**Supplier quotation.** Use fictional line items. Have an agent enter part numbers, let the buyer change a quantity, recalculate the total from that edit and require approval of the exact quote. Check the supplier’s saved record and the effort required from both parties.

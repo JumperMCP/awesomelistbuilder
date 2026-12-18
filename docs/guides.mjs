@@ -52,9 +52,12 @@ const evidenceTypes=new Map([
   ['github.com/universalrobots/universal_robots_ros2_driver','hardware'],
   ['github.com/frankarobotics/franka_ros2','hardware']
 ])
-// A reviewed URL already attached to another project cannot serve as a replacement.
-export function knownGuide(url){
-  return [...guides.keys(),...picks.keys()].some(key=>editorial(key).evidence===url)
+// An anchor on a known guide still points to the same document.
+const guidePage=url=>url.split('#')[0].replace(/\/+$/,'')
+const reviewedPages=new Set([...guides.keys(),...picks.keys()].map(key=>guidePage(editorial(key).evidence)))
+export function conflictsWithGuide(url,guide){
+  const page=guidePage(url)
+  return reviewedPages.has(page)&&(guide.kind!=='hardware'||page!==guidePage(guide.evidence))
 }
 export function editorial(key){
   const pick=picks.get(key)

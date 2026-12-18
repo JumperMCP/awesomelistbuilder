@@ -1,0 +1,48 @@
+name: Builder film feedback
+description: Tell us what came across on the first viewing.
+title: "Builder film feedback"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Watch once before reading the discussion. A few sentences in your own words are plenty. “I couldn't tell” helps us find the confusing part.
+        This issue will be public. Keep customer details, private examples and drafts out of your answers.
+  - type: dropdown
+    id: role
+    attributes:
+      label: Which perspective are you bringing?
+      options:
+        - List maintainer
+        - Developer
+        - Form owner
+        - Other viewer
+    validations:
+      required: true
+  - type: dropdown
+    id: film
+    attributes:
+      label: Which film did you watch first?
+      options:
+        - Expert knowledge - meet robots
+        - You bring knowledge, your agent handles the boring parts
+    validations:
+      required: true
+  - type: textarea
+    id: decisions
+    attributes:
+      label: What work did the person do? What did the software do?
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: What did each link do for the reader? Where did the correction end up?
+    validations:
+      required: true
+  - type: textarea
+    id: reuse
+    attributes:
+      label: What could you reuse in your own list, code or form?
+      description: If anything was unclear, a timestamp helps.
+    validations:
+      required: true

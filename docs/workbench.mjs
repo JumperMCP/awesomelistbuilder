@@ -116,12 +116,13 @@ export function applyGroup(d,revision,title,rule,ids){
   if(!title.trim()||title.length>110||!rule.trim()||rule.length>500)throw Error('Give this section a name and an inclusion rule.')
   if(d.sections.some(s=>s.title.toLowerCase()===title.trim().toLowerCase()))throw Error('Choose a new section name.')
   const chosen=new Set(ids)
-  const rows=d.items.filter(x=>chosen.has(x.id)&&available(x))
+  const rows=d.items.filter(x=>chosen.has(x.id)&&publishable(d,x))
   if(rows.length<2||rows.length!==chosen.size)throw Error('Choose at least two included projects from this edition.')
   const target=section(d,title.trim())
   d.sections.find(s=>s.id===target).rule=rule.trim()
   for(const x of rows){
     x.manual=[...new Set([...manualFields(x),'section'])]
+    delete x.hardwareApproval
     x.section=target
   }
   return rows.length
