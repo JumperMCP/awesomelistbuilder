@@ -86,7 +86,7 @@ Open [Awesome Robotics Integration](https://jumpermcp.github.io/webmcplet/roboti
 
 ### Check a change from input to export
 
-Choose **Run native** in X-Ray on a fresh robotics draft. Use a browser with WebMCP registration, discovery and execution enabled. Both buttons use the same snapshot of public Awesome Lists. The difference is who executes each step.
+Choose **Run with WebMCP** in X-Ray on a fresh robotics draft. Use a browser with WebMCP registration, discovery and execution enabled. Both buttons use the same snapshot of public Awesome Lists. The difference is who executes each step.
 
 1. The Builder supplies the robotics query. The browser calls `builder_sources` to look up lists.
 2. The Builder opens Gazebo. The browser calls the declarative `builder_entry` tool with a suggested recommendation. Add a phrase of your own and choose **Apply changes**. **Cancel** discards the proposal.

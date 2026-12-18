@@ -160,8 +160,8 @@ window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.retu
 function runHelp(){
   show('Two ways to run the draft',`
     <div><h3>Run example</h3><p>Watch the current draft fill in, one project at a time. Playback makes zero WebMCP calls. Your edits stay in the draft.</p></div>
-    <div><h3>Run native</h3><p>The Builder supplies a Gazebo suggestion. The browser runs <code>builder_sources</code> to find lists and <code>builder_entry</code> to open the suggestion for editing. After you apply changes, <code>builder_draft</code> reads back the saved text and revision.</p></div>
-    <p>Both use the same snapshot of public Awesome Lists. For Run native, open X-Ray on a fresh robotics draft in a browser with WebMCP tool execution. A connected agent can bring its own suggestions.</p>
+    <div><h3>Run with WebMCP</h3><p>The browser makes real WebMCP calls using a prepared Gazebo example. No AI model is required. The browser runs <code>builder_sources</code> to find lists and <code>builder_entry</code> to open the suggestion for editing. After you apply changes, <code>builder_draft</code> reads back the saved text and revision.</p></div>
+    <p>Both use the same snapshot of public Awesome Lists. To try the WebMCP example, open X-Ray on a fresh robotics draft in a browser with WebMCP enabled. A connected agent can bring its own suggestions.</p>
     <div class="divide"><h3>Try your own wording</h3><p>Put a distinctive phrase in the recommendation and apply it. Search for it in Preview. Under Publish → Review files, open Public files and find it in the HTML. The portable ZIP also includes <code>site/list.json</code>.</p></div>`)
 }
 function inspectSources(){
@@ -184,7 +184,7 @@ function inspectSources(){
     </div>`).join('')}`)
 }
 function help(){
-  show('How it works',`<p><b>Run example</b> animates this draft in Form. <b>Run native</b> in X-Ray uses the browser’s WebMCP tools to open a Gazebo proposal and read back your changes.</p>
+  show('How it works',`<p><b>Run example</b> animates this draft in Form. <b>Run with WebMCP</b> in X-Ray uses the browser’s WebMCP tools to open a Gazebo proposal and read back your changes.</p>
     <p>Form shows each project’s fields. Click a field to edit it in place. The information button opens sources, review timing and history. Press Escape to return. List folds the fields into readable recommendations. Switch views while editing to see the surrounding projects at either scale.</p>
     <p>Turn on X-Ray over List or Form. Select a recommendation to see the HTML and tool parameter. Compare it with Expert insight, where you write public advice in your own words.</p>
     <p>Light blue marks research, emerald marks form activity and purple marks the agent. A yellow question needs your judgment. Use the pink glasses to preview the public selection.</p>
@@ -1054,7 +1054,7 @@ async function submit(f,v,submitter,actor){
 document.addEventListener('submit',e=>{
   e.preventDefault()
   if(e.agentInvoked)ray.note('Browser · submit · '+e.target.getAttribute('toolname'))
-  const actor=ray.activating()&&e.target===editing?.form?'Native proposal reviewed':e.agentInvoked?'Agent proposal reviewed':'The Expert'
+  const actor=ray.activating()&&e.target===editing?.form?'WebMCP proposal reviewed':e.agentInvoked?'Agent proposal reviewed':'The Expert'
   const task=submit(e.target,formValues(e.target),e.submitter,actor)
     .catch(err=>{problem(err);return {ok:false,error:err.message}})
   if(e.agentInvoked&&e.respondWith)e.respondWith(task)
@@ -1390,7 +1390,7 @@ eventTarget(window,'toolactivated').addEventListener('toolactivated',e=>{
   clearProposal(f)
   const note=document.createElement('small')
   note.className='tag agent-note'
-  note.textContent=ray.activating()?'Native proposal · try changing the recommendation':'Agent proposal · review before applying'
+  note.textContent=ray.activating()?'WebMCP proposal · try changing the recommendation':'Agent proposal · review before applying'
   f.prepend(note)
   if(f.id==='groupProjects')f.oninput()
   const initial=f===editing?.form?JSON.parse(editing.initial):{}
